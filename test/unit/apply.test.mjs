@@ -26,7 +26,7 @@ test('JSON-LD JobPosting is read from plain script tags and from Next.js flight 
 
 test('internship words in titles, not "international" or "internal"', () => {
   for (const s of ['Stagiaire PFE', 'Summer Intern', 'Internship – Process', 'Praktikum Verfahrenstechnik', 'Stage de fin d’études']) assert.ok(INTERN_TITLE.test(s), s);
-  for (const s of ['International Sales Manager', 'Internal Auditor', 'Ingénieur procédés confirmé']) assert.ok(!INTERN_TITLE.test(s), s);
+  for (const s of ['International Sales Manager', 'Internal Auditor', 'Analista de Controles Internos', 'Internet Engineer', 'Ingénieur procédés confirmé']) assert.ok(!INTERN_TITLE.test(s), s);
 });
 
 test('rank keeps internships about the student\'s field, in the student\'s regions', () => {
@@ -75,4 +75,18 @@ test('applying: ledger row tracked in Suivi with an outcome; an offer address be
   assert.equal(c.email, 'stages@phos.ma');
   assert.match(c.subject, /Phos SA/);
   assert.throws(() => A.getOffer('../../x'), /bad offer id/);
+});
+
+import { ruleAnswer, MANUAL } from '../../engine/apply/answers.mjs';
+test('form answers seen on real Greenhouse / Lever forms (Mirakl, Pigment 2026-12-06)', () => {
+  const ctx = { profile: { ...profile, personal: { ...profile.personal, city: 'Rabat' }, pfe: { from: '2027-02', to: '2027-07' } }, offer: { region: 'EU' }, lang: 'fr', learned: {} };
+  const a = (label, kind, options) => ruleAnswer({ label, kind, options, required: true }, ctx)?.value;
+  assert.equal(a('Privacy*', 'combobox', ['Acknowledge']), 'Acknowledge');
+  assert.equal(a('Are you fluent in French? *', 'combobox', ['Yes', 'No']), 'Yes');
+  assert.equal(a('What is your level in English? *', 'checkbox-group', ['Beginner', 'Intermediate', 'Fluent', 'Bilingual']), undefined, 'English level: the student answers');
+  assert.equal(a('Are you able to start your internship in January, February or March 2027? *', 'combobox', ['Yes', 'No']), 'Yes');
+  assert.equal(a('Are you able to start your internship in September 2027? *', 'combobox', ['Yes', 'No']), undefined);
+  assert.equal(a('Are you currently enrolled at a university in France, and are you able to commit to our internship program for 6 months? ✱', 'radio', ['Yes', 'No']), 'No');
+  assert.equal(a('Current location ✱', 'text'), 'Rabat');
+  assert.equal(a('LinkedIn URL ✱', 'text'), MANUAL);
 });

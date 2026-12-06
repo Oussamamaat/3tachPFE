@@ -112,7 +112,10 @@ export async function fillOffer(id, { profile, llmCfg, actor, headless = false, 
   await page.screenshot({ path: path.join(d, 'formulaire.png'), fullPage: true }).catch(() => {});
   audit(actor, 'fill', { offer: id, fields: rows.length });
   if (!rows.length) return hand('no-form');
-  const missing = rows.filter((r) => r.required && !r.ok).map((r) => ({ label: String(r.label).slice(0, 200), why: String(r.error || r.source || '').replace(/^MANUAL: /, '').slice(0, 120) }));
+  const missing = rows.filter((r) => r.required && !r.ok).map((r) => ({ label: String(r.label).slice(0, 200), why: String(r.error || r.source || '').replace(/^MANUAL: /, '').slice(0, 120),
+    kind: r.kind, options: (r.options || []).slice(0, 30).map((x) => String(x).slice(0, 120)) }));
+  const report = rows.map((r) => ({ label: String(r.label).slice(0, 120), value: r.value == null ? null : String(r.value).slice(0, 120), source: r.source, ok: r.ok, required: !!r.required }));
+  writeJson(`apply/packets/${path.basename(d)}/fill-report.json`, report);
   if (await captchaVisible(page)) return hand('captcha', missing);
   if (missing.length) return hand('missing', missing);
   armedPages.add(page);
@@ -168,5 +171,5 @@ export async function submitOffer(id, { actor, batch = null, dry = false }) {
     // failed = nothing went out, safe to retry; anything else needs the student's eyes on the tab
     setFill(id, { ...o.fill, state: r.state === 'failed' ? 'ready' : 'needs-you', reason: r.reason });
   }
-  return { state: r.state, reason: r.reason, evidence: r.evidence };
+  return { state: r.state, reason: r.reason, evidence: r.evidence, button: r.button };
 }

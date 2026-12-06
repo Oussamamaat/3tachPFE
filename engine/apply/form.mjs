@@ -34,7 +34,9 @@ const SCAN = () => {
         const l = a.getAttribute("aria-label") || byIds(a.getAttribute("aria-labelledby")) || txt(a.querySelector("legend"));
         if (l) return l;
       }
-      if (lg && !lg.contains(e) && txt(lg).length > 2 && !/^(attach|upload|browse|choose file|select file|parcourir|t[ée]l[ée]charger|joindre|ajouter|enter manually|dropbox|google drive|accepted file|max(imum)? (file )?size|formats? accept)/i.test(txt(lg))) return txt(lg);
+      // an option's own label ("Beginner" next to its checkbox) is not the question (Greenhouse language-level groups, Mirakl 2026-12-06)
+      const optionLabel = lg && lg.tagName === "LABEL" && lg.control && /^(checkbox|radio)$/.test(lg.control.type);
+      if (lg && !optionLabel && !lg.contains(e) && txt(lg).length > 2 && !/^(attach|upload|browse|choose file|select file|parcourir|t[ée]l[ée]charger|joindre|ajouter|enter manually|dropbox|google drive|accepted file|max(imum)? (file )?size|formats? accept)/i.test(txt(lg))) return txt(lg);
     }
     return "";
   };
@@ -193,6 +195,16 @@ async function setValue(page, f, value) {
         await loc.click({ timeout: 3000 }).catch(() => {});
         await loc.press("Control+A").catch(() => {});
         await loc.pressSequentially(v, { delay: 25, timeout: 6000 });
+      }
+      // location autocompletes (Lever .dropdown-location, others role=option): the typed city counts only once a suggestion is picked (Pigment 2026-12-06)
+      if (/location|localisation|city|ville/i.test(f.label || "")) {
+        await page.waitForTimeout(1500);
+        const sug = page.locator(".dropdown-location:visible, [role=option]:visible");
+        // some widgets search on key events only: type it like a person when fill() showed no suggestion
+        if (!(await sug.count())) { await loc.fill("").catch(() => {}); await loc.pressSequentially(v, { delay: 40 }).catch(() => {}); await page.waitForTimeout(2000); }
+        const st = await texts(sug);
+        const pick = st.length ? pickOption(st, v) : null;
+        if (pick) { await sug.nth(st.indexOf(pick)).click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(400); return /\S/.test(await loc.inputValue({ timeout: 2000 }).catch(() => "")); }
       }
       await loc.blur().catch(() => {});
       // Workday re-renders the input after blur: our data-pfe tag is gone and a bare inputValue() waited 30 s per field
@@ -355,13 +367,20 @@ export async function fillForm(page, ctx, { passes = 2 } = {}) {
         for (const f of llmQs) plan.push({ f, value: f.required ? MANUAL : SKIP, source: "llm failed: " + e.message.slice(0, 80) });
       }
     }
+    // Files first: uploading the CV makes Lever/Ashby parse it and rewrite fields in the background, which wiped a typed
+    // LinkedIn URL (Pigment 2026-12-06). Attach, give the parser time, then type the rest.
+    const isFile = (x) => x.f.kind === "file" && typeof x.value === "string";
+    plan.sort((a, b) => isFile(b) - isFile(a));
+    let uploaded = false;
     for (const { f, value, source } of plan) {
+      if (uploaded && f.kind !== "file") { await page.waitForTimeout(3500); uploaded = false; }
+      if (f.kind === "file" && typeof value === "string") uploaded = true;
       done.add(f.fid);
-      if (value === MANUAL) { rows.push({ label: f.label, kind: f.kind, value: null, source: "MANUAL: " + source.replace(/^MANUAL: /, ""), ok: false, required: f.required }); continue; }
+      if (value === MANUAL) { rows.push({ label: f.label, kind: f.kind, options: f.options, value: null, source: "MANUAL: " + source.replace(/^MANUAL: /, ""), ok: false, required: f.required }); continue; }
       if (value === SKIP || value == null || value === "") { rows.push({ label: f.label, kind: f.kind, value: null, source: "left empty: " + source, ok: !f.required, required: f.required }); continue; }
       let ok = false, err = null;
       try { ok = await setValue(page, f, value); } catch (e) { err = e.message.split("\n")[0].slice(0, 100); }
-      rows.push({ fid: f.fid, label: f.label, kind: f.kind, value: f.kind === "file" ? String(value).split(/[\\/]/).pop() : show(value), source, ok, ...(err ? { error: err } : {}), required: f.required });
+      rows.push({ fid: f.fid, label: f.label, kind: f.kind, options: f.options, value: f.kind === "file" ? String(value).split(/[\\/]/).pop() : show(value), source, ok, ...(err ? { error: err } : {}), required: f.required });
     }
     await page.waitForTimeout(800); // conditional fields appear after answers → second pass picks them up
   }

@@ -89,7 +89,12 @@ export function ruleAnswer(f, ctx) {
   const saved = (ctx.learned || {})[k];
   if (saved != null) return r(f.options ? pickOption(f.options, saved) || MANUAL : f.kind === 'checkbox' ? /^(yes|oui|true|1)$/i.test(saved) : saved, 'your saved answer');
 
-  if (yesNo && (f.kind === 'radio' || f.kind === 'select') && /^(i hereby (consent|agree|confirm|declare)|i (consent|agree|accept|acknowledge|certify|confirm|declare)|j accepte|je consens|je certifie)\b/.test(L)) return yes('consent to apply');
+  // A privacy / terms dropdown whose only real choice is "Acknowledge" / "I accept" (Greenhouse, Mirakl 2026-12-06)
+  if (f.options?.length && f.kind !== 'checkbox' && has(/privacy|confidentialit|gdpr|rgpd|data protection|donnees personnelles|terms|conditions/)) {
+    const ok = f.options.find((o) => /acknowledge|accept|agree|consent|j.accepte|je reconnais|^yes$|^oui$/i.test(String(o)) && !/not|pas|decline|refuse/i.test(String(o)));
+    if (ok) return r(ok, 'privacy notice acknowledged to apply');
+  }
+  if (yesNo && (f.kind === 'radio' || f.kind === 'select' || f.kind === 'combobox') && /^(i hereby (consent|agree|confirm|declare)|i (consent|agree|accept|acknowledge|certify|confirm|declare)|j accepte|je consens|je certifie)\b/.test(L)) return yes('consent to apply');
 
   // identity and contact
   if (has(/\b(first|given|pre) ?name\b|\bprenom\b/) && me.first_name) return r(me.first_name);
@@ -103,9 +108,24 @@ export function ruleAnswer(f, ctx) {
   if (has(/linkedin/)) return me.linkedin ? r(me.linkedin) : f.required ? r(MANUAL, 'LinkedIn link') : r(SKIP, 'no LinkedIn in profile');
   if (has(/github|twitter|\bx com\b|facebook|instagram|pronoun|portfolio|website|site web/) && !f.required) return r(SKIP, 'not provided');
   if (has(/rate (your|the|this) ?(experience|visit)|[ée]valuer votre exp|notez votre exp|feedback about (the|your)/)) return r(SKIP, 'site survey, not part of the application');
-  if (short && !isQuestion && has(/\bcity\b|\bville\b|current location|^location$|localisation|lieu de residence/)) return me.city ? r(f.kind === 'combobox' ? me.city : `${me.city}, Maroc`) : r(MANUAL, 'your city');
+  if (short && !isQuestion && has(/\bcity\b|\bville\b|current location|^location$|localisation|lieu de residence/)) return me.city ? r(me.city) : r(MANUAL, 'your city');
   if (short && has(/\bcountry\b|\bpays\b/) && !has(/authori|work|eligible|sponsor|visa|citizen|living|reside|code/)) return r(f.kind === 'select' ? pickOption(f.options, MOROCCO) : MOROCCO);
   if (has(/18 years|over 18|majeur|age of 18|at least 18/)) return yes('final-year engineering student');
+
+  // languages: ENSMR teaches in French, so French is a fact; any other language comes from the profile or the student
+  const LANG = { french: /\b(french|francais)\b/, english: /\b(english|anglais)\b/, arabic: /\b(arabic|arabe)\b/, spanish: /\b(spanish|espagnol)\b/, german: /\b(german|allemand)\b/ };
+  const lang = Object.keys(LANG).find((k) => LANG[k].test(L));
+  const knows = (k) => k === 'french' || (p.languages || []).some((x) => LANG[k]?.test(norm(x)));
+  if (lang && yesNo && has(/fluent|speak|proficien|parlez|couramment|maitris/)) return knows(lang) ? yes(`${lang}: yes`) : r(MANUAL, `${lang}: you answer`);
+  if (lang === 'french' && f.options && has(/level|niveau|proficien/)) return r(pickOption(f.options, ['Fluent', 'Courant', 'C1', 'Bilingual', 'Advanced', 'Avancé']) || MANUAL, 'French: studies in French at ENSMR');
+  // "are you enrolled at a university in <country>?": the student is enrolled at ENSMR, in Morocco
+  const COUNTRY = /\b(france|germany|allemagne|spain|espagne|italy|italie|belgium|belgique|netherlands|pays bas|switzerland|suisse|united kingdom|uk|usa|united states|canada|portugal|ireland|uae|emirates|saudi|qatar)\b/;
+  if (yesNo && has(/(enrolled|studying|student|inscrit|etudiant).{0,40}(universit|school|ecole|institution)/)) {
+    if (has(/\b(morocco|maroc)\b/)) return yes('enrolled at ENSMR, Morocco');
+    if (COUNTRY.test(L)) return no('enrolled at ENSMR, in Morocco');
+  }
+  // "able to start in January, February or March 2027?": yes when the PFE start month is one of them
+  if (yesNo && has(/start|commencer|debut/) && L.includes(String(fy)) && (L.includes(norm(MONTHS.en[fm - 1])) || L.includes(norm(MONTHS.fr[fm - 1])))) return yes('PFE start (profile)');
 
   // education
   if (short && !isQuestion && has(/school|university|universit|ecole|institution|college|etablissement|hochschule/)) return r(f.kind === 'select' ? pickOption(f.options, SCHOOL) || MANUAL : f.kind === 'combobox' ? SCHOOL : SCHOOL[0], 'ENSMR');

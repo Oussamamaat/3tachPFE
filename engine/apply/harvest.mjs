@@ -10,7 +10,7 @@ import { relevant, fold } from '../outreach/find.mjs';
 const SOURCES = JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; 3tachPFE/0.1; student internship search)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-export const INTERN_TITLE = /\b(stage|stages|stagiaire|stagiaires|pfe|intern(?!ational|al\b|et\b)|interns|internship|praktikum|praktikant|trainee|werkstudent|graduation project|end[- ]of[- ]stud|fin d.[ée]tudes)/i;
+export const INTERN_TITLE = /\b(stage|stages|stagiaire|stagiaires|pfe|intern(?![a-z])|interns|internship|praktikum|praktikant|trainee|werkstudent|graduation project|end[- ]of[- ]stud|fin d.[ée]tudes)/i;
 
 async function text(url, opts = {}) {
   const r = await request(url, { headers: UA, timeout: 30000, ...opts });
