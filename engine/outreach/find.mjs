@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { promises as dns } from 'node:dns';
 import { json, request, allowHost } from '../net.mjs';
 import { readJson, writeJson } from '../store.mjs';
-import { isGeneric } from './names.mjs';
+import { isGeneric, displayName } from './names.mjs';
 
 const SEED = JSON.parse(fs.readFileSync(new URL('../../seed/companies.json', import.meta.url), 'utf8')).companies;
 export const seed = () => SEED;
@@ -68,28 +68,65 @@ export async function search(queries, key) {
 
 const ROLE = /\b(ing[ée]nieur|engineer|responsable|manager|directeur|directrice|director|head|chef|lead|charg[ée]e?|recruteu?r|recruiter|talent|rh\b|hr\b|drh|ceo|cto|coo|g[ée]rant|fondat|founder|superviseur|technicien|consultant|analyst|sp[ée]cialiste|officer)/i;
 
-/** One LinkedIn result -> { name, title, company } (or null when it isn't a person profile). */
-export function parseProfile({ title, link, snippet }) {
-  if (!/linkedin\.com\/in\//.test(link)) return null;
+// Bidi marks and isolates that Google adds around names when its interface is in Arabic.
+const BIDI = /[‎‏‪-‮⁦-⁩]/g;
+// Students and interns cannot take an intern: skip them.
+const STUDENT = /(?<!\p{L})([ée]l[èe]ve|student|[ée]tudiant|futur[e]? ing|stagiaire|intern(ship)?(?!\p{L})|en recherche|looking for|pfe(?!\p{L}))/iu;
+// A "company" that is really a school, a club, a job description or a follower count.
+const NOT_COMPANY = /(?<!\p{L})([ée]cole|school|universit|facult|institut|ensmr|enim|forum|club|cpge|lyc[ée]e|[ée]tudiant|student|professeur|teacher|abonn[ée]s|followers|talent acquisition|hr development|recrutement|ing[ée]nierie des)|^imt$/iu;
+const NOT_PERSON = /(?<!\p{L})(alumni|club|association|groupe|group|page|official|officiel|recrutement|careers|jobs)(?!\p{L})/iu;
+
+/**
+ * One LinkedIn result -> { name, title, company, url } (or null when it isn't a usable person profile).
+ * Serper sometimes returns Google redirect links (google.com/goto?url=...): the caller passes fromPeopleSearch
+ * when the query was site:linkedin.com/in, so those still count as profiles.
+ */
+export function parseProfile({ title, link, snippet }, { fromPeopleSearch = false } = {}) {
+  const isProfile = /linkedin\.com\/in\//.test(link) || (fromPeopleSearch && /^https:\/\/www\.google\.com\/goto\?/.test(link));
+  if (!isProfile) return null;
+  title = String(title).replace(BIDI, ''); snippet = String(snippet || '').replace(BIDI, '');
   const parts = title.replace(/\s*\|\s*LinkedIn.*$/i, '').split(/\s+[-–—|]\s+/).map((s) => s.trim()).filter(Boolean);
-  const name = parts[0] || '';
-  if (!/^[\p{L}][\p{L}' .-]{2,48}$/u.test(name) || name.split(/\s+/).length < 2 || name.split(/\s+/).length > 5 || ROLE.test(name)) return null;
+  const name = (parts[0] || '').replace(/,.*$/, '').trim();
+  const toks = name.split(/\s+/);
+  if (!/^[\p{L}][\p{L}' .-]{2,48}$/u.test(name) || toks.length < 2 || toks.length > 5 || ROLE.test(name) || NOT_PERSON.test(name) || toks.some((t) => /^\p{L}\.?$/u.test(t))) return null; // "Amine E." can't be guessed
   let headline = '', company = '';
   if (parts.length >= 3) { headline = parts[1]; company = parts[2]; }
   else if (parts.length === 2) (ROLE.test(parts[1]) ? (headline = parts[1]) : (company = parts[1]));
-  const exp = snippet.match(/Exp[ée]rience\s*:\s*([^·|\n]+)/i) || snippet.match(/Experience\s*:\s*([^·|\n]+)/i);
+  if (STUDENT.test(headline) || STUDENT.test(snippet.slice(0, 160))) return null;
+  // "Expérience : X", "Experience: X", Arabic "الخبرة: X"
+  const exp = snippet.match(/(?:Exp[ée]rience|الخبرة)\s*:\s*([^·|\n]+?)(?:\s*·|\s*$|\s{2})/i);
   if (exp) company = exp[1].trim();
-  const at = headline.match(/\s(?:chez|at|@)\s+(.+)$/i);
+  // Google often shows "Headline. Company School…" with no label: take the chunk after the first sentence.
+  if (!company) {
+    const m = snippet.match(/^[^.·]{3,140}\.\s+([^.·]{2,90})/);
+    if (m) company = m[1].split(/\s(?:[ÉE]cole|Universit|University|Institut|Facult|ENSMR|ENIM|CPGE|Lyc[ée]e)/)[0].trim();
+  }
+  const at = headline.match(/\s(?:chez|at|@|à|au sein de)\s+(.+)$/i);
   if (at) { company = company || at[1].trim(); headline = headline.slice(0, at.index).trim(); }
-  if (!company || company.length > 80) return null;
-  return { name, title: headline.slice(0, 120), company: company.replace(/\.\.\.$/, '').trim(), url: link.split('?')[0] };
+  company = company.replace(/\.\.\.$|…$/, '').trim();
+  if (NOT_COMPANY.test(company) || ROLE.test(company) || !/[a-z]{2}/i.test(company)) company = ''; // also dates like "٢٠٢٠ - ٢٠٢٣"
+  if (!company || company.length > 80 || /^confidential|^confidentiel|freelance|ind[ée]pendant|self.employed/i.test(company)) return null;
+  return { name: displayName(name), title: headline.replace(/\s*\.\.\.$/, '').slice(0, 120), company, url: link.split('?')[0] === 'https://www.google.com/goto' ? link : link.split('?')[0] };
 }
 
-/** Published addresses in a result text: company-domain or shared-inbox addresses only, never free mailboxes. */
-export function publishedEmails(text) {
-  return [...new Set((String(text).match(EMAIL_RE) || []).map((e) => e.toLowerCase().replace(/\.$/, '')))]
-    .filter((e) => !FREE.test(e.split('@')[1]) && !/example|domain\.com|exemple|email\.com|sentry|wixpress|\.(png|jpe?g|gif|svg|webp)$/.test(e));
+/** Does this text talk about what the student wants? (any sector, title or keyword word of the targeting) */
+export function relevant(text, targeting, { titles = true } = {}) {
+  const t = fold(text);
+  const terms = [...(targeting?.sectors || []), ...(titles ? targeting?.titles || [] : []), ...(targeting?.keywords || [])].map(fold).filter((x) => x.length >= 4);
+  // whole words only ("mines" must not match the first name "Elalamine"); singular or plural
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return terms.some((x) => new RegExp(`(^|[^a-z0-9])${esc(x.replace(/[sx]$/, ''))}[sx]?([^a-z0-9]|$)`).test(t));
 }
+
+/**
+ * Published addresses in a result text: company-domain addresses. A free mailbox (gmail…) is kept only when
+ * allowFree is set: a recruiting post that itself says "send your CV to x@gmail.com".
+ */
+export function publishedEmails(text, { allowFree = false } = {}) {
+  return [...new Set((String(text).match(EMAIL_RE) || []).map((e) => e.toLowerCase().replace(/\.$/, '')))]
+    .filter((e) => (allowFree || !FREE.test(e.split('@')[1])) && !/example|domain\.com|exemple|email\.com|sentry|wixpress|\.(png|jpe?g|gif|svg|webp)$/.test(e));
+}
+export const ASKS_FOR_CV = /(envoy\w* (votre|vos|ton) cv|cv (à|a|au|par mail)|adresse(r)? (votre|vos) (cv|candidature)|send (your|us your) (cv|resume)|candidatures? (à|a)\s)/i;
 
 /** Company name -> domain, from the seed first; otherwise one Serper search for the official website. */
 const words = (s) => fold(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !/^(maroc|morocco|group|groupe|sa|sarl|ltd|inc|the|de|du|des|la|le|et|and|company|corporation)$/.test(w));

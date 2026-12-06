@@ -32,7 +32,10 @@ const OPTOUT = { fr: 'Si vous préférez ne plus recevoir de message de ma part,
 export function template(p, c, { lang = langFor(c.region), extra = '' } = {}) {
   const k = c.email || c.name || c.company;
   const who = c.name ? displayName(c.name) : '';
-  const topics = (p.targeting?.keywords || []).slice(0, 3).join(', ');
+  // What the student asked for comes first; the course name itself is already in the intro.
+  const f = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const kw = (p.targeting?.keywords || []).filter((x) => f(x) !== f(p.course));
+  const topics = [...kw.filter((x) => f(x).split(' ').filter((w) => w.length > 3).every((w) => f(p.wish).includes(w))), ...kw].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3).join(', ');
   const project = p.featured_project ? (lang === 'fr' ? `Pendant ma formation, j'ai travaillé sur ${p.featured_project.replace(/\.$/, '')}.` : `During my studies I worked on ${p.featured_project.replace(/\.$/, '')}.`) : '';
   const year = String(p.pfe?.from || '2027').slice(0, 4);
   let subject, paras;

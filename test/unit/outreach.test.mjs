@@ -128,3 +128,30 @@ test('dry run sends every email to the student instead', async () => {
   assert.equal(sent[0].to, 'me@x.ma');
   assert.equal(C.contacts()[0].status, 'approved', 'a test does not count as sent: the company still gets it later');
 });
+
+// Cases seen in the live run of 2026-12-06 (Google in Arabic, redirect links, students, homonym words).
+test('live shapes: Google redirect links, Arabic labels and bidi marks still give a person', async () => {
+  const { parseProfile } = await import('../../engine/outreach/find.mjs');
+  const p = parseProfile({ title: '‏Khalid MANSOUR‏ - ‏Directeur d\'exploitation', link: 'https://www.google.com/goto?url=CAES123', snippet: 'Directeur d\'exploitation‏ · الخبرة: ‏Marsa Maroc‏ · الموقع: المغرب' }, { fromPeopleSearch: true });
+  assert.equal(p.name, 'Khalid Mansour');
+  assert.equal(p.company, 'Marsa Maroc');
+  const q = parseProfile({ title: 'Omar OUZOUHOU - Ingénieur en Mines & Carrières', link: 'https://www.google.com/goto?url=x', snippet: 'Ingénieur mines. Imerys Talc Luzenac France. mai 2022 - oct. 2022' }, { fromPeopleSearch: true });
+  assert.equal(q.company, 'Imerys Talc Luzenac France');
+  assert.equal(parseProfile({ title: 'Ahmed Bour - Élève ingénieur en genie industriel', link: 'https://www.google.com/goto?url=x', snippet: '' }, { fromPeopleSearch: true }), null, 'students are skipped');
+  assert.equal(parseProfile({ title: 'Mines-Rabat Alumni - ENSMR', link: 'https://ma.linkedin.com/in/x', snippet: '' }), null, 'pages are not people');
+  assert.equal(parseProfile({ title: 'Yassine Essaidi - Ingénieur mines', link: 'https://www.google.com/goto?url=x', snippet: 'Ingénieur. ٢٠٢٠ - ٢٠٢٣. CPGE' }, { fromPeopleSearch: true }), null, 'a date is not a company');
+  assert.equal(parseProfile({ title: 'Sara Alami - Ingénieure', link: 'https://www.google.com/goto?url=x', snippet: '' }), null, 'redirect links count only in people searches');
+});
+
+test('relevance: whole words only, titles optional', async () => {
+  const { relevant } = await import('../../engine/outreach/find.mjs');
+  const t = { sectors: ['mines', 'cimenterie'], titles: ["directeur d'exploitation"], keywords: ['flottation'] };
+  assert.equal(relevant('Elalamine Bouassam, port de Casablanca', t), false, '"mine" inside a first name');
+  assert.equal(relevant('Ingénieur mine souterraine', t), true, 'singular');
+  assert.equal(relevant("Directeur d'exploitation au port", t, { titles: false }), false);
+});
+
+test('emails lead with what the student asked for, not the course name', () => {
+  const p = { ...profile, wish: 'traitement du minerai', targeting: { keywords: ['génie des procédés', 'traitement des eaux', 'traitement minerai'] } };
+  assert.match(template(p, { kind: 'rh', company: 'X', region: 'MA' }).text, /le plus\s?: traitement minerai, traitement des eaux\./u);
+});

@@ -8,7 +8,7 @@ import { audit, log } from '../audit.mjs';
 import * as gates from '../gates.mjs';
 import { send as smtpSend, imap, isEmail } from '../mail.mjs';
 import { guessEmails, isGeneric } from './names.mjs';
-import { plan, search, parseProfile, publishedEmails, resolveDomain, crawlInboxes, seed, seedMatch, fold } from './find.mjs';
+import { plan, search, parseProfile, publishedEmails, relevant, ASKS_FOR_CV, resolveDomain, crawlInboxes, seed, seedMatch, fold } from './find.mjs';
 import { verifyContact, domainState } from './verify.mjs';
 import { compose, followup, lint } from './compose.mjs';
 
@@ -40,29 +40,41 @@ export const isOptedOut = (email, l = lists()) => l.optout.includes(String(email
 /** Searches people from the student's targeting, plus shared inboxes of seed companies in the student's sectors. */
 export async function discover({ profile, keys, max = 24, crawl = 8 }) {
   const rows = contacts();
-  const seen = new Set(rows.flatMap((r) => [r.url, r.email].filter(Boolean)));
   const added = [];
+  // One person = one row, whatever link form the search returned (Google redirect links change).
+  const key = (c) => (c.email ? c.email.toLowerCase() : `${fold(c.name)}|${fold(c.company)}`);
+  const seen = new Set(rows.map(key));
   const add = (c) => {
-    const k = c.url || c.email;
-    if (!k || seen.has(k)) return;
+    const k = key(c);
+    if (seen.has(k)) return;
     seen.add(k);
     const row = { id: id(), status: 'new', emailStatus: c.email ? 'published' : 'none', created: new Date().toISOString(), ...c };
     rows.push(row); added.push(row);
   };
 
+  const t = profile.targeting;
   const results = keys.serper ? await search(plan(profile, { max }), keys.serper) : [];
   for (const q of results) for (const res of q.results) {
-    const text = `${res.title} ${res.snippet}`;
-    for (const e of publishedEmails(text)) {
-      const d = e.split('@')[1];
-      const s = seedMatch(d.split('.')[0]) || seed().find((x) => x.domain === d);
-      add({ kind: isGeneric(e) ? 'inbox' : 'rh', name: '', title: '', company: s?.name || d, domain: d, region: q.region, email: e, source: res.link });
+    const text = `${res.title} ${res.snippet}`.replace(/[‎‏‪-‮⁦-⁩]/g, '');
+    // Addresses published in a recruiting post, only when the post is about what the student wants.
+    if (relevant(text, t) && (q.kind === 'posts' || ASKS_FOR_CV.test(text))) {
+      for (const e of publishedEmails(text, { allowFree: ASKS_FOR_CV.test(text) })) {
+        const d = e.split('@')[1];
+        const s = seed().find((x) => x.domain === d) || seedMatch(d.split('.')[0]);
+        const free = /^(gmail|yahoo|hotmail|outlook|live)\./.test(d);
+        add({ kind: isGeneric(e) || free ? 'inbox' : 'rh', name: '', title: '', company: s?.name || (free ? res.title.replace(/^(Post de|منشور)\s*/i, '').slice(0, 60) : d), domain: d, region: q.region, email: e, source: res.link });
+      }
     }
-    const pr = parseProfile(res);
+    if (q.kind === 'posts') continue;
+    const pr = parseProfile(res, { fromPeopleSearch: true });
     if (!pr) continue;
-    let kind = q.kind === 'posts' ? 'rh' : q.kind;
+    let kind = q.kind;
     if (kind === 'alumni' && !/ensmr|enim|mines de rabat/i.test(text)) kind = 'field'; // only call someone an alumnus when the result says so
-    if (kind === 'rh' && !/\b(rh|hr|recrut|talent|ressources humaines|human resources|people)\b/i.test(text)) kind = 'field';
+    // The person must be in the student's sectors: the text says so, or the company is a seed company of those sectors.
+    // (A job title alone is not enough: "directeur d'exploitation" also means port or logistics manager.)
+    const sm = seedMatch(pr.company);
+    const inSector = relevant(text, t, { titles: false }) || (sm && sm.sectors.some((x) => (t?.sectors || []).map(fold).includes(fold(x))));
+    if (!inSector && kind !== 'alumni') continue;
     add({ kind, name: pr.name, title: pr.title, company: pr.company, domain: '', region: q.region, email: '', url: pr.url, source: res.link });
   }
 
