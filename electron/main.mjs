@@ -131,7 +131,12 @@ async function toggleHelper(on) {
 app.whenReady().then(async () => {
   setDataDir(app.getPath('userData'));
   const secrets = createSecrets();
-  api = createApi({ secrets, hooks: { runWorker: runWorkerElectron } });
+  api = createApi({ secrets, hooks: {
+    runWorker: runWorkerElectron,
+    // The engine already checked the offer URL against the egress allowlist; https only here too.
+    openExternal: (url) => { if (/^https:\/\//.test(url)) shell.openExternal(url); },
+    showFolder: (d) => { shell.openPath(d); },
+  } });
   // Background work while the app runs (or sits in the tray): read the inbox, send what the gates allow.
   if (!TEST && !process.env.TACH_SHOT) {
     const tick = () => dispatch(api, 'autoRun', {}, 'ui').then((r) => {

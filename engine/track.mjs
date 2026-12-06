@@ -1,7 +1,8 @@
-// Tracking: one list for everything sent (emails now, applications in Phase 4), the student's outcome marks,
+// Tracking: one list for everything sent (emails and applications), the student's outcome marks,
 // and the "this week" events on the home screen. Reads outreach/contacts.json; writes only the outcome fields.
 import { contacts, update } from './outreach/campaign.mjs';
 import { audit } from './audit.mjs';
+import { ledger, markLedger, OFFER_ID } from './apply/applications.mjs';
 
 // Stage shown to the student. A mark set by the student (interview / refused) wins over what the inbox says.
 export function stageOf(r) {
@@ -22,7 +23,8 @@ export function rows() {
     else if (stage === 'optout') note = { key: 'tr.n.optout' };
     return { id: r.id, route: 'email', company: r.company, who: r.name || '', title: r.title || '', email: r.email, sentAt: r.sentAt, last, stage, note,
       reply: r.reply || null, subject: r.subject };
-  }).sort((a, b) => String(b.last).localeCompare(String(a.last)));
+  }).concat(ledger().map((a) => ({ id: a.id, route: 'application', company: a.company, who: '', title: a.title, sentAt: a.appliedAt,
+    last: a.outcomeAt || a.appliedAt, stage: a.outcome || 'sent', note: null, reply: null, subject: '' }))).sort((a, b) => String(b.last).localeCompare(String(a.last)));
 }
 
 export function counts(list = rows()) {
@@ -34,6 +36,12 @@ export function counts(list = rows()) {
 /** The student says what a reply was. outcome: 'interview' | 'refused' | null (undo). */
 export function markOutcome(id, outcome, actor) {
   if (![null, 'interview', 'refused'].includes(outcome)) throw new Error('outcome must be interview, refused or null');
+  if (OFFER_ID.test(id)) {
+    const a = markLedger(id, outcome);
+    if (!a) throw new Error('nothing was sent to this contact');
+    audit(actor, 'outcome', { offer: id, outcome });
+    return { id, stage: a.outcome || 'sent' };
+  }
   const r = contacts().find((x) => x.id === id);
   if (!r || !r.sentAt) throw new Error('nothing was sent to this contact');
   // An interview or a refusal also stops the follow-up.
@@ -52,6 +60,10 @@ export function events(now = new Date(), limit = 6) {
     if (r.repliedAt >= since) out.push({ tone: 'green', key: 'ev.reply', vars: { co: r.company }, at: r.repliedAt });
     if (r.status === 'bounced' && r.sentAt >= since) out.push({ tone: 'madder', key: 'ev.bounced', vars: { co: r.company }, at: r.sentAt });
     if (r.sentAt >= since) (sentByDay[r.sentAt.slice(0, 10)] ||= []).push(r.sentAt);
+  }
+  for (const a of ledger()) {
+    if (a.outcome === 'interview' && a.outcomeAt >= since) out.push({ tone: 'clay', key: 'ev.interview', vars: { co: a.company }, at: a.outcomeAt });
+    if (a.appliedAt >= since) out.push({ tone: 'blue', key: 'ev.applied', vars: { co: a.company }, at: a.appliedAt });
   }
   for (const [day, list] of Object.entries(sentByDay)) out.push({ tone: 'blue', key: 'ev.sent', vars: { n: list.length }, at: list.sort().at(-1), day });
   return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);

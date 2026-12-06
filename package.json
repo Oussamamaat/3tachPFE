@@ -72,7 +72,13 @@
       "owner": "Oussamamaat",
       "repo": "3tachPFE",
       "releaseType": "release"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "bin/tectonic.exe",
+        "to": "bin/tectonic.exe"
+      }
+    ]
   },
   "allowScripts": {
     "electron-winstaller@5.4.0": true

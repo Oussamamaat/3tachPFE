@@ -36,6 +36,16 @@ export function isExcluded(r, l = lists()) {
 }
 export const isOptedOut = (email, l = lists()) => l.optout.includes(String(email).toLowerCase()) || l.optout.includes('@' + String(email).split('@')[1]);
 
+/** One contact from elsewhere in the app (an offer that publishes an address). Same row shape as discover(). */
+export function addContact(c) {
+  const rows = contacts();
+  const dup = rows.find((r) => r.email && r.email.toLowerCase() === String(c.email).toLowerCase());
+  if (dup) return dup;
+  const row = { id: id(), status: 'new', created: new Date().toISOString(), ...c };
+  rows.push(row); save(rows);
+  return row;
+}
+
 // ---------- 1. discover ----------
 /** Searches people from the student's targeting, plus shared inboxes of seed companies in the student's sectors. */
 export async function discover({ profile, keys, max = 24, crawl = 8 }) {

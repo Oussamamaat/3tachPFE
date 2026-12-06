@@ -14,6 +14,11 @@ import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
 import * as out from './outreach/campaign.mjs';
 import * as track from './track.mjs';
 import { log } from './audit.mjs';
+import fs from 'node:fs';
+import { isAllowed } from './net.mjs';
+import { harvest as harvestRun, offers as offersList } from './apply/harvest.mjs';
+import { buildPacket, packetDir } from './apply/packet.mjs';
+import * as apps from './apply/applications.mjs';
 
 const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
 
@@ -59,7 +64,7 @@ export function createApi({ secrets, hooks = {} }) {
         caps: g.caps,
         window: g.window,
         // replies = answers the student still has to qualify (interview or refusal)
-        counts: { applications: 0, offers: 0, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
+        counts: { applications: apps.ledger().length, offers: offersList().filter((o) => ['new', 'ready'].includes(o.status)).length, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
         events: track.events(),
         busy,
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
@@ -172,7 +177,43 @@ export function createApi({ secrets, hooks = {} }) {
     watchInbox: { fn: (_a, ctx) => job('watch', async () => { const r = await out.watch(mailAccount()); audit(ctx.actor, 'watch', r); return r; }) },
     // ---- Tracking (Phase 3) ----
     track: { fn: () => ({ rows: track.rows(), counts: track.counts() }) },
-    markOutcome: { fn: ({ id, outcome }, ctx) => track.markOutcome(idList([id])[0], outcome ?? null, ctx.actor) },
+    markOutcome: { fn: ({ id, outcome }, ctx) => track.markOutcome(apps.OFFER_ID.test(String(id)) ? id : idList([id])[0], outcome ?? null, ctx.actor) },
+
+    // ---- Auto-apply (Phase 4a): harvest, packet, then the student applies on the site or by email ----
+    harvestOffers: { fn: ({ only } = {}, ctx) => job('harvest', async () => {
+      const p = profile.getProfile();
+      if (!p.targeting?.keywords?.length && !p.targeting?.sectors?.length) throw new Error('add keywords or sectors in your profile first');
+      const r = await harvestRun(p, { only: Array.isArray(only) ? only.filter((x) => typeof x === 'string').slice(0, 10) : null });
+      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, errors: r.errors.length });
+      return { found: r.found, kept: r.kept, errors: r.errors.length };
+    }) },
+    // url is kept for display; the app opens it only through openOffer (stored URL, allowlisted host).
+    offers: { fn: () => offersList().map((o) => {
+      const f = packetDir(o.id) + '/lettre.txt';
+      return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
+    }) },
+    buildPacket: { fn: ({ id }, ctx) => job('packet', async () => {
+      const r = await buildPacket(profile.getProfile(), apps.getOffer(id), { llmCfg: optLlm() });
+      audit(ctx.actor, 'packet', { offer: id, errors: r.errors.length });
+      return { letter: r.letter, files: Object.keys(r.files), errors: r.errors };
+    }) },
+    openOffer: { fn: ({ id }, ctx) => {
+      const o = apps.getOffer(id);
+      if (!isAllowed(o.url) || !hooks.openExternal) throw new Error('this offer link cannot be opened from the app');
+      hooks.openExternal(o.url);
+      audit(ctx.actor, 'open_offer', { offer: id });
+      return { ok: true };
+    } },
+    showPacket: { uiOnly: true, fn: ({ id }) => {
+      apps.getOffer(id);
+      const d = packetDir(id);
+      if (!fs.existsSync(d)) throw new Error('prepare the packet first');
+      hooks.showFolder?.(d);
+      return { ok: true };
+    } },
+    markApplied: { fn: ({ id }, ctx) => apps.markApplied(id, ctx.actor) },
+    dismissOffer: { fn: ({ id, on }, ctx) => apps.dismiss(id, ctx.actor, on !== false) },
+    emailOffer: { fn: ({ id }, ctx) => apps.emailOffer(id, profile.getProfile(), { llmCfg: optLlm(), actor: ctx.actor }) },
 
     // Called by the app's timer: inbox every run, sending when there is something due.
     autoRun: { uiOnly: true, fn: async () => {
@@ -213,7 +254,7 @@ function idList(ids) {
 }
 function listArgs({ contact, email, domain, company } = {}) {
   const str = (v, re, n) => (v === undefined ? undefined : typeof v === 'string' && v.length <= n && re.test(v) ? v : (() => { throw new Error('bad value'); })());
-  return { contact: contact && idList([contact])[0], email: str(email, /^[^s@]+@[^s@]+$/, 254), domain: str(domain, /^[a-z0-9.-]+.[a-z]{2,}$/i, 253), company: str(company, /./, 120) };
+  return { contact: contact && idList([contact])[0], email: str(email, /^[^\s@]+@[^\s@]+$/, 254), domain: str(domain, /^[a-z0-9.-]+\.[a-z]{2,}$/i, 253), company: str(company, /./, 120) };
 }
 
 function pickNumbers(obj, keys) {

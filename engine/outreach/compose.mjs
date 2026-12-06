@@ -53,6 +53,11 @@ export function template(p, c, { lang = langFor(c.region), extra = '' } = {}) {
       paras = [hello, intro, extra || focus,
         `${c.title ? `Votre poste ${deTitle(c.title)} chez ${c.company}` : `Votre équipe chez ${c.company}`} correspond au domaine dans lequel je veux faire mon PFE. Auriez-vous un sujet dans votre équipe, ou pourriez-vous m'indiquer la bonne personne à contacter ? Mon CV est en pièce jointe.`,
         pick(["Merci d'avance pour votre temps.", 'Je vous remercie par avance pour votre attention.'], k)];
+    } else if (c.kind === 'offer') {
+      subject = `Candidature – ${c.offerTitle} – ${c.company}`;
+      paras = [hello, intro, extra || focus,
+        `Votre offre « ${c.offerTitle} » chez ${c.company} correspond à ce que je cherche pour mon PFE. Vous trouverez mon CV en pièce jointe, et je serais heureux d'en parler avec vous.`,
+        pick(["Merci d'avance pour votre temps.", 'Je vous remercie par avance pour votre attention.'], k)];
     } else {
       subject = `Candidature PFE ${year} – ${p.course} – ${c.company}`;
       paras = [hello, intro, extra || focus,
@@ -65,9 +70,10 @@ export function template(p, c, { lang = langFor(c.region), extra = '' } = {}) {
   const hello = who ? `Dear ${who},` : 'Dear Hiring Team,';
   const intro = `I am a final-year engineering student in ${p.course} at the École Nationale Supérieure des Mines de Rabat (ENSMR, Morocco), looking for ${pfeLine(p.pfe, 'en')}.`;
   const focus = topics ? `The topics I care most about: ${topics}. ${project}` : project;
-  subject = c.kind === 'alumni' ? `An ENSMR student curious about your work at ${c.company}` : `Final-year internship (${p.course}) – ${c.company}`;
+  subject = c.kind === 'alumni' ? `An ENSMR student curious about your work at ${c.company}` : c.kind === 'offer' ? `Application – ${c.offerTitle} – ${c.company}` : `Final-year internship (${p.course}) – ${c.company}`;
   paras = [hello, intro, extra || focus,
-    c.kind === 'rh' || c.kind === 'inbox' ? `Would ${c.company} have an internship opening, or could you forward my application to the right team? My CV is attached.`
+    c.kind === 'offer' ? `Your "${c.offerTitle}" opening at ${c.company} matches what I am looking for. My CV is attached, and I would be glad to discuss it.`
+      : c.kind === 'rh' || c.kind === 'inbox' ? `Would ${c.company} have an internship opening, or could you forward my application to the right team? My CV is attached.`
       : `Would your team have a project I could work on, or could you point me to the right person? My CV is attached.`,
     'Thank you for your time.', OPTOUT.en];
   return { subject, text: paras.filter(Boolean).join('\n\n') + '\n\n' + signature(p, 'en'), lang };
