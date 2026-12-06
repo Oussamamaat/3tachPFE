@@ -1,0 +1,34 @@
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url(fonts/eb-garamond-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2-variations"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
+
+:root {
+  --paper:#F6F1E7; --vellum:#EFE8DA; --sheet:#FFFDF8;
+  --rule:#E2D9C6;  --rule-strong:#CFC3AA;
+  --ink:#1C1A17;   --ink-2:#57524A;  --ink-3:#6B6458;
+  --clay:#A2462C;  --clay-hover:#8A3A24; --clay-wash:#F1DFD5;
+  --green:#2E5E50; --green-wash:#DCE7E1;
+  --blue:#3E5C82;
+  --saffron:#9A6412;
+  --madder:#A12B22;
+  --gilt:#A88A4A;
+  --on-clay:#FFFDF8;
+  --serif:"EB Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r-ctl:6px; --r-card:10px; --nav:232px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --paper:#1B1A17; --vellum:#151412; --sheet:#24221E;
+  --rule:#36332D; --rule-strong:#4A463E; --ink:#EFE8DA; --ink-2:#BDB4A3; --ink-3:#A39A8A;
+  --clay:#D0775A; --clay-hover:#DB8A6F; --clay-wash:#3A2A23; --green:#7FB09E; --green-wash:#22312C;
+  --blue:#8FA9CC; --saffron:#D4A257; --madder:#E07A70; --on-clay:#1B1A17;
+  color-scheme: dark;
+} }
