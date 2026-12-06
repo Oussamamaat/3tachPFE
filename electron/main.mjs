@@ -1,6 +1,8 @@
 import { app, BrowserWindow, ipcMain, protocol, session, shell, Tray, Menu, nativeImage, nativeTheme, Notification } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { setDataDir, readJson } from '../engine/store.mjs';
 import { createApi, dispatch } from '../engine/api.mjs';
@@ -8,14 +10,24 @@ import { closeBrowser } from '../engine/apply/browser.mjs';
 import { log } from '../engine/audit.mjs';
 import { createSecrets } from './secrets.mjs';
 import { startHelper } from '../server/helper.mjs';
+import { writeHelperFiles } from '../mcp/setup.mjs';
 import { runWorkerElectron } from './worker.mjs';
 import { CSP, resolveAppPath, isSafeExternal } from './security.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEST = process.env.TACH_TEST === '1'; // security tests drive the app
-if (process.env.TACH_DATA_DIR) app.setPath('userData', process.env.TACH_DATA_DIR);
+// `3tachPFE.exe --mcp <helper.json>`: Claude Code starts the app's own exe as its MCP server (students have no Node).
+// No window, no lock, its own scratch profile; it only relays tool calls to the running app over the helper API.
+const MCP = process.argv.indexOf('--mcp');
+if (MCP > 0) {
+  app.setPath('userData', path.join(app.getPath('temp'), '3tachpfe-mcp'));
+  app.disableHardwareAcceleration();
+  const { runMcp } = await import('../mcp/server.mjs');
+  // Electron's process.stdin closes at once on Windows; reading fd 0 directly works.
+  runMcp({ helperFile: process.argv[MCP + 1], version: app.getVersion(), input: fs.createReadStream(null, { fd: 0 }) }).then(() => app.exit(0));
+} else if (process.env.TACH_DATA_DIR) app.setPath('userData', process.env.TACH_DATA_DIR);
 
-if (!TEST && !app.requestSingleInstanceLock()) app.quit();
+if (MCP < 0 && !TEST && !app.requestSingleInstanceLock()) app.quit();
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } },
@@ -111,7 +123,8 @@ function setupIpc(secrets) {
   ipcMain.handle('api', async (e, msg) => {
     if (!fromApp(e)) throw new Error('forbidden');
     const { method, args } = msg || {};
-    if (method === 'helper') return toggleHelper(!!args?.on);
+    if (method === 'helper') return toggleHelper(args?.on === undefined ? !!helper : !!args.on);
+    if (method === 'askClaude') return askClaude();
     return dispatch(api, method, args, 'ui');
   });
   ipcMain.handle('open-external', (e, url) => {
@@ -123,13 +136,45 @@ function setupIpc(secrets) {
   });
 }
 
+// "Demander à Claude": turn the helper on, then open Claude Code in the data folder (where .mcp.json and CLAUDE.md are).
+function findClaude() {
+  const r = spawnSync('where.exe', ['claude'], { encoding: 'utf8', windowsHide: true });
+  const found = r.status === 0 && r.stdout.split(/\r?\n/).find((l) => /\.(exe|cmd)$/i.test(l.trim()));
+  if (found) return found.trim();
+  return [path.join(os.homedir(), '.local', 'bin', 'claude.exe'), path.join(process.env.APPDATA || '', 'npm', 'claude.cmd')].find((p) => fs.existsSync(p)) || null;
+}
+async function askClaude() {
+  const claude = findClaude();
+  if (!claude) return { missing: true };
+  await toggleHelper(true);
+  const cwd = app.getPath('userData');
+  const wt = spawnSync('where.exe', ['wt'], { windowsHide: true }).status === 0;
+  // --mcp-config: the app's tools load without a separate approval; --strict-mcp-config: only them in this session,
+  // none of the student's other MCP servers.
+  const args = [claude, '--mcp-config', path.join(cwd, '.mcp.json'), '--strict-mcp-config'];
+  const p = wt ? spawn('wt.exe', ['-d', cwd, ...args], { detached: true, stdio: 'ignore' })
+    : spawn('cmd.exe', ['/c', 'start', '"3tachPFE"', '/D', cwd, ...args], { detached: true, stdio: 'ignore', windowsHide: true });
+  p.on('error', (e) => log('warn', 'claude launch failed', { e: e.message }));
+  p.unref();
+  log('info', 'claude opened', { terminal: wt ? 'wt' : 'cmd' });
+  return { ok: true };
+}
+
 async function toggleHelper(on) {
-  if (on && !helper) helper = await startHelper(api);
+  if (on && !helper) {
+    helper = await startHelper(api);
+    // Claude Code started in the data folder finds the app's tools, rules and permissions there.
+    const helperFile = path.join(app.getPath('userData'), 'helper.json');
+    writeHelperFiles(app.getPath('userData'), app.isPackaged
+      ? { command: process.execPath, args: ['--mcp', helperFile] }
+      : { command: process.execPath, args: [ROOT, '--mcp', helperFile] });
+  }
   if (!on && helper) { await helper.close(); helper = null; }
   return { on: !!helper };
 }
 
 app.whenReady().then(async () => {
+  if (MCP > 0) return;
   setDataDir(app.getPath('userData'));
   const secrets = createSecrets();
   api = createApi({ secrets, hooks: {
