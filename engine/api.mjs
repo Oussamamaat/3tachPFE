@@ -11,6 +11,8 @@ import { buildTargeting, refineWithLlm } from './targeting.mjs';
 import { PROVIDERS, testLlm } from './llm.mjs';
 import { testKey } from './keys.mjs';
 import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
+import * as out from './outreach/campaign.mjs';
+import { log } from './audit.mjs';
 
 const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
 
@@ -30,6 +32,17 @@ export function createApi({ secrets, hooks = {} }) {
     if (!mb || !pass) throw new Error('mailbox not set up');
     return { user: mb.address, pass: pass.replace(/\s+/g, '') };
   };
+  const keys = () => ({ serper: secrets.get('serper'), qev: secrets.get('qev'), hunter: secrets.get('hunter') });
+  const optLlm = () => { try { return llmCfg(); } catch { return null; } };
+  // One long job at a time (search, send, inbox), whoever asks for it.
+  let busy = null;
+  const job = async (name, fn) => {
+    if (busy) throw new Error(`busy: ${busy} is running`);
+    busy = name;
+    try { return await fn(); } finally { busy = null; }
+  };
+  const sendRun = (actor, opts = {}) => job('send', () => out.sendDue({ account: mailAccount(), profile: profile.getProfile(), actor, ...opts }))
+    .then((r) => { writeJson('outreach/last-send.json', { at: new Date().toISOString(), ...r }); return r; });
   const m = {
     status: { fn: () => {
       const prefs = readJson('prefs.json', {});
@@ -44,7 +57,8 @@ export function createApi({ secrets, hooks = {} }) {
         approvals: { done: g.approvals_done, needed: g.approvals_needed },
         caps: g.caps,
         window: g.window,
-        counts: hooks.counts?.() ?? { contacts: 0, sent: 0, applications: 0, replies: 0, offers: 0 },
+        counts: { applications: 0, offers: 0, ...out.counts() },
+        busy,
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
       };
     } },
@@ -129,6 +143,39 @@ export function createApi({ secrets, hooks = {} }) {
       return { ok: true };
     } },
 
+    // ---- Email route (Phase 2) ----
+    findContacts: { fn: ({ max } = {}, ctx) => job('find', async () => {
+      const p = profile.getProfile();
+      if (!p.targeting?.titles?.length && !p.targeting?.sectors?.length) throw new Error('add who to contact or sectors in your profile first');
+      const a = await out.discover({ profile: p, keys: keys(), max: intIn(max, 1, 60, 24) });
+      const b = await out.findEmails({ keys: keys() });
+      const c = await out.draftAll({ profile: p, llmCfg: optLlm() });
+      audit(ctx.actor, 'find', { ...a, ...b, ...c });
+      return { ...a, ...b, ...c };
+    }) },
+    contacts: { fn: ({ status } = {}) => out.contacts().filter((r) => !status || r.status === status) },
+    approve: { fn: ({ ids }, ctx) => out.approve(idList(ids), ctx.actor) },
+    exclude: { fn: (a, ctx) => out.exclude(listArgs(a), ctx.actor) },
+    include: { fn: (a, ctx) => out.include(listArgs(a), ctx.actor) },
+    editDraft: { fn: ({ id, subject, text }, ctx) => { const r = out.editDraft(idList([id])[0], { subject, text }, profile.getProfile()); audit(ctx.actor, 'edit', { contact: r.id }); return r; } },
+    // Starts sending in the background (random gaps of minutes between emails); the gates decide what goes.
+    sendNow: { fn: ({ batch } = {}, ctx) => {
+      if (busy) throw new Error(`busy: ${busy} is running`);
+      sendRun(ctx.actor, typeof batch === 'string' ? { batch: batch.slice(0, 60) } : {}).catch((e) => log('warn', 'send run failed', { msg: e.message }));
+      return { started: true };
+    } },
+    // Test: up to 3 approved emails are sent to the student's own mailbox, nothing reaches companies.
+    sendTest: { fn: (_a, ctx) => sendRun(ctx.actor, { redirectTo: mailAccount().user, max: 3, gap: [1, 2] }) },
+    watchInbox: { fn: (_a, ctx) => job('watch', async () => { const r = await out.watch(mailAccount()); audit(ctx.actor, 'watch', r); return r; }) },
+    // Called by the app's timer: inbox every run, sending when there is something due.
+    autoRun: { uiOnly: true, fn: async () => {
+      if (busy || !readJson('prefs.json', {}).onboarded) return { skipped: true };
+      const w = await job('watch', () => out.watch(mailAccount())).catch(() => null);
+      const c = out.counts();
+      if (c.approved || (gates.settings().autopilot && c.ready)) await sendRun('ui').catch((e) => log('warn', 'auto send failed', { msg: e.message }));
+      return { watch: w };
+    } },
+
     // Secrets: write-only from the UI. Claude can see whether a key exists, never its value.
     setSecret: { uiOnly: true, fn: ({ name, value }, ctx) => {
       if (!SECRET_NAMES.includes(name)) throw new Error('unknown secret');
@@ -150,6 +197,16 @@ export async function dispatch(api, method, args, actor) {
   } catch (e) {
     throw new Error(redact(e.message));
   }
+}
+
+const intIn = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
+function idList(ids) {
+  if (!Array.isArray(ids) || ids.length > 500 || !ids.every((x) => typeof x === 'string' && /^[a-z0-9]{1,24}$/.test(x))) throw new Error('bad ids');
+  return ids;
+}
+function listArgs({ contact, email, domain, company } = {}) {
+  const str = (v, re, n) => (v === undefined ? undefined : typeof v === 'string' && v.length <= n && re.test(v) ? v : (() => { throw new Error('bad value'); })());
+  return { contact: contact && idList([contact])[0], email: str(email, /^[^s@]+@[^s@]+$/, 254), domain: str(domain, /^[a-z0-9.-]+.[a-z]{2,}$/i, 253), company: str(company, /./, 120) };
 }
 
 function pickNumbers(obj, keys) {

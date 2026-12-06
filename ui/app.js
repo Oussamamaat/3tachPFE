@@ -3,10 +3,11 @@ import { t, setLang, getLang } from './i18n.js';
 import * as accueil from './views/accueil.js';
 import * as soon from './views/soon.js';
 import * as wizard from './views/wizard.js';
+import * as contacts from './views/contacts.js';
 
 const NAV = [
   ['accueil', 'M3 11l9-7 9 7M5 10v10h14V10', accueil],
-  ['contacts', 'M4 6h16v12H4zM4 7l8 6 8-6', soon, 'contacts'],
+  ['contacts', 'M4 6h16v12H4zM4 7l8 6 8-6', contacts, 'contacts'],
   ['offres', 'M4 8h16v11H4zM9 8V5h6v3', soon, 'offers'],
   ['suivi', 'M4 19V5M4 19h16M8 15l4-4 3 3 5-6', soon, 'replies'],
   ['reglages', 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3', soon],

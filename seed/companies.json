@@ -1,0 +1,5135 @@
+{
+ "built": "2026-12-06",
+ "companies": [
+  {
+   "name": "3GCOM",
+   "domain": "3gcom.ma",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "A2MAC1",
+   "domain": "a2mac1.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ABA Technology",
+   "domain": "aba.technology",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ABB",
+   "domain": "abb.com",
+   "city": "",
+   "sectors": [
+    "énergie",
+    "industrie",
+    "automatisme"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Abrar Development",
+   "domain": "abrardevelopment.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [
+    "contact@abrardevelopment.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Accenture Morocco",
+   "domain": "accenture.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Access Téléservices",
+   "domain": "accessteleservices.com",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ACHMITECH",
+   "domain": "achmitech.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ACWA Power",
+   "domain": "acwapower.com",
+   "city": "",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ADINES MAROC",
+   "domain": "adines.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ADM Value Rabat",
+   "domain": "admvalue.com",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Adria Business & Technology",
+   "domain": "adria-bt.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Adservio",
+   "domain": "adservio.fr",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Advensus Outsourcing Center",
+   "domain": "advensus.fr",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AFATAR Constructions",
+   "domain": "afatarconstructions.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AFMA Group",
+   "domain": "afma.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Africa Feed & Food",
+   "domain": "africafeedandfood.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Afriquia Gaz",
+   "domain": "afriquiagaz.com",
+   "city": "",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AfriTechia",
+   "domain": "afritechia.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Agenz",
+   "domain": "agenz.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Air Liquide",
+   "domain": "airliquide.com",
+   "city": "",
+   "sectors": [
+    "chimie",
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Airbus",
+   "domain": "airbus.com",
+   "city": "",
+   "sectors": [
+    "aéronautique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AirTelecom Technologies",
+   "domain": "att.ma",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AKDITAL",
+   "domain": "akdital.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Akkodis Maroc",
+   "domain": "akkodis.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Akwa Group",
+   "domain": "akwagroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AL AKHDAR BANK",
+   "domain": "alakhdarbank.ma",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Al Barid Bank",
+   "domain": "albaridbank.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Al Omrane",
+   "domain": "alomrane.gov.ma",
+   "city": "Rabat",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Algo Consulting Group",
+   "domain": "algoconsulting.net",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Alliances Group",
+   "domain": "alliances.co.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Allianz Services",
+   "domain": "allianz.com",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Alstom",
+   "domain": "alstom.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "transport"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ALTEN Maroc",
+   "domain": "alten.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Amaris Consulting",
+   "domain": "amaris.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Amazon Morocco",
+   "domain": "amazon.jobs",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ANZAR Conseil",
+   "domain": "anzarconseil.ma",
+   "city": "Rabat",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Applications Industrielles Et Informatiques – A2i",
+   "domain": "a2i.co.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Aptiv",
+   "domain": "aptiv.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Aquatech Services des Eaux Maroc",
+   "domain": "aquatech.ma",
+   "city": "Rabat",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Aradei Capital",
+   "domain": "aradeicapital.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ARKEOS",
+   "domain": "arkeos.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Arrow Electronics",
+   "domain": "arrow.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Artefact",
+   "domain": "artefact.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Artelia Maroc",
+   "domain": "arteliagroup.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ASK ASSURANCE",
+   "domain": "askassurance.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Astek",
+   "domain": "astekgroup.fr",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AtlantaSanad Assurance",
+   "domain": "atlantasanad.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ATNER [ ATLAS ENERGIE ]",
+   "domain": "atner.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ATOMAS",
+   "domain": "atomas.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Atos Maroc (incl. Eviden)",
+   "domain": "atos.net",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ATS GLOBAL MAROC",
+   "domain": "atsglob.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Attijariwafa bank",
+   "domain": "attijariwafabank.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Autoroutes du Maroc",
+   "domain": "adm.co.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Avaliance",
+   "domain": "avaliance.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AVANZIT TECHNOLOGIE MAROC",
+   "domain": "avanzit.ma",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Avito.ma",
+   "domain": "avito.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AXA Assurance Maroc",
+   "domain": "axa.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "AXA Services Maroc",
+   "domain": "axa.com",
+   "city": "Rabat",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Axians Maroc",
+   "domain": "axians.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Aya Gold & Silver",
+   "domain": "ayagoldsilver.com",
+   "city": "",
+   "sectors": [
+    "mines",
+    "métaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Azyr Santé",
+   "domain": "azyrsante.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "B-AGILE",
+   "domain": "bagile-systems.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "B3G Technologies",
+   "domain": "b3gtech.com",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Babel Maroc",
+   "domain": "babelgroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bank Al Karam",
+   "domain": "bankalkaram.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BANK AL YOUSR",
+   "domain": "alyousr.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bank Assafa",
+   "domain": "bankassafa.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bank Of Africa",
+   "domain": "bankofafrica.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BANK OF AFRICA - BOA SERVICES INTERNATIONAL",
+   "domain": "bank-of-africa.net",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Banque Centrale Populaire - BCP",
+   "domain": "groupebcp.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BDO Morocco",
+   "domain": "bdo.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BearingPoint",
+   "domain": "bearingpoint.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [
+    "openroles@bearingpoint.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "BMCE Capital",
+   "domain": "bmcecapital.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BMCI Groupe BNP Paribas",
+   "domain": "bmci.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bo Technology Maroc",
+   "domain": "bo-technology.ma",
+   "city": "Rabat",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bosch",
+   "domain": "bosch.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "automobile"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Boston Consulting Group (BCG X / Platinion)",
+   "domain": "bcg.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bourse de Casablanca",
+   "domain": "casablanca-bourse.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BRICOMA ma officiel",
+   "domain": "bricoma.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BTScom",
+   "domain": "btscom.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BYMARO",
+   "domain": "bymaro.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Capgemini Morocco (incl. Engineering)",
+   "domain": "capgemini.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CAPRAM",
+   "domain": "capram.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Casablanca Prestations",
+   "domain": "casaprestations.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CASHPLUS",
+   "domain": "cashplus.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CAT Assurance et Réassurance",
+   "domain": "cat.co.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CATHEDIS",
+   "domain": "cathedis.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CBI",
+   "domain": "cbi.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CDG Capital",
+   "domain": "cdgcapital.ma",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cegedim Maroc",
+   "domain": "cegedim.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cegid",
+   "domain": "cegid.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Centrale Danone",
+   "domain": "m.corporate.danone.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Centrale Danone",
+   "domain": "centraledanone.ma",
+   "city": "",
+   "sectors": [
+    "agroalimentaire"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Centre Monétique Interbancaire (CMI)",
+   "domain": "cmi.co.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CENTRELEC Maroc",
+   "domain": "centrelec.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CEQUENS",
+   "domain": "cequens.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CFG Bank",
+   "domain": "cfgbank.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CGI Maroc",
+   "domain": "cgi.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Chaabane Immobilier",
+   "domain": "chaabaneimmobilier.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CHAABI CASH",
+   "domain": "chaabicash.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Chaabi Lil Iskane",
+   "domain": "liliskane.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Chrono Diali",
+   "domain": "chronodiali.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CIH BANK",
+   "domain": "cihbank.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CIMAT",
+   "domain": "cimat.ma",
+   "city": "",
+   "sectors": [
+    "cimenterie",
+    "carrières"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ciments du Maroc",
+   "domain": "cimentsdumaroc.com",
+   "city": "",
+   "sectors": [
+    "cimenterie",
+    "carrières"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cisco",
+   "domain": "cisco.com",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "City Bus Transport Groupe",
+   "domain": "citybustransport.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Clever Cloud Morocco",
+   "domain": "clever.cloud",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CMA CGM Maroc",
+   "domain": "cma-cgm.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cnexia",
+   "domain": "cnexia.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "COLIBRI SERVICES MAROC",
+   "domain": "colibri-services.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Colis Privé Maroc",
+   "domain": "colisprivemaroc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Collins Aerospace",
+   "domain": "collinsaerospace.com",
+   "city": "",
+   "sectors": [
+    "aéronautique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Compagnie de Transports au Maroc (CTM)",
+   "domain": "ctm.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Compagnie Minière de Touissit",
+   "domain": "cmt.ma",
+   "city": "",
+   "sectors": [
+    "mines",
+    "métaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Consort Group",
+   "domain": "consort-group.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Construction Management Services",
+   "domain": "cmscompany.net",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cooper Pharma",
+   "domain": "cooperpharma.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "santé",
+    "pharmaceutique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Copag",
+   "domain": "copag.ma",
+   "city": "",
+   "sectors": [
+    "agroalimentaire"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cosumar",
+   "domain": "cosumar.co.ma",
+   "city": "",
+   "sectors": [
+    "agroalimentaire",
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Crédit Agricole du Maroc",
+   "domain": "creditagricole.ma",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CREDIT DU MAROC",
+   "domain": "creditdumaroc.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cross Seas Morocco",
+   "domain": "cross-seas.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Crouzet Maroc",
+   "domain": "crouzet.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CTM Messagerie",
+   "domain": "ctm-messagerie.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "D&A",
+   "domain": "da-technologies.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Dahua Technology",
+   "domain": "dahuasecurity.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DAMANDIS",
+   "domain": "damandis.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Damane Immo",
+   "domain": "damaneimmo.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DataProtect",
+   "domain": "dataprotect.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Dell Technologies",
+   "domain": "delltechnologies.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Deloitte Maroc",
+   "domain": "deloitte.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Devoteam Maroc",
+   "domain": "devoteam.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DHL Express Maroc",
+   "domain": "dhl.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Diaverum Maroc",
+   "domain": "diaverum.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Dieze",
+   "domain": "dieze.center",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Digital Gate",
+   "domain": "digitalgate.io",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [
+    "contact@digitalgate.io"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Digital Virgo",
+   "domain": "digitalvirgo.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Dislog Group",
+   "domain": "dislogroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Disty Technologies",
+   "domain": "distytechnologies.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Disway",
+   "domain": "disway.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Docaposte Maroc",
+   "domain": "docaposte.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Douja Promotion Groupe Addoha",
+   "domain": "groupeaddoha.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Dräxlmaier",
+   "domain": "draexlmaier.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DXC Technology Morocco",
+   "domain": "dxc.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "E-solution",
+   "domain": "e-solution.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "eComya Shop",
+   "domain": "ecomya.shop",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Effyis Group",
+   "domain": "effyisgroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Elbotola",
+   "domain": "elbotola.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ENOVART",
+   "domain": "enovart.ma",
+   "city": "Rabat",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Epega Assurances",
+   "domain": "epega.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Eqdom",
+   "domain": "eqdom.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ericsson",
+   "domain": "ericsson.com",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Espaces saada",
+   "domain": "espacessaada.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ETAFAT",
+   "domain": "etafat.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "EUROLOGISTIQUE",
+   "domain": "eurologistique.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Exclusive Networks NWC Africa",
+   "domain": "exclusive-networks.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Expanded Payment International",
+   "domain": "xpi.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Expleo Group",
+   "domain": "expleo.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "EY Maroc",
+   "domain": "ey.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "EZITEL",
+   "domain": "ezitel.com",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "FARAH CASABLANCA HOTEL",
+   "domain": "farahcasablanca.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "FEV North Africa",
+   "domain": "fev.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Finashore",
+   "domain": "finashore.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Finatech Group",
+   "domain": "finatech.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Finéa - Groupe CDG",
+   "domain": "finea.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "FOOD GROUP TRADING",
+   "domain": "foodgrouptrading.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Food Plus",
+   "domain": "foodplus.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "FORMIND AME",
+   "domain": "formind.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Forvia",
+   "domain": "forvia.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Forvis Mazars au Maroc",
+   "domain": "careers-ma.forvismazars.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Foster (Arrabet)",
+   "domain": "foster.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Foundever",
+   "domain": "foundever.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Freyssinet Maroc",
+   "domain": "freyssinet.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Frontline (Arrabet)",
+   "domain": "thefrontlineunit.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "G2CB",
+   "domain": "g2cb.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GEC _ Global Experts Consulting",
+   "domain": "gec-groupe.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GEMADEC",
+   "domain": "gemadec.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Générale de Projets",
+   "domain": "generaledeprojets.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GEOLAMBERT",
+   "domain": "geolambert.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Geomatic",
+   "domain": "geomatic.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Gi Energy Maroc",
+   "domain": "gienergy.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Glovo",
+   "domain": "about.glovoapp.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GRANDE DIFFUSION",
+   "domain": "grandediffusion.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Assiette Nordique",
+   "domain": "lassiettenordique.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Auto Hall",
+   "domain": "autohall.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GROUPE BENLHOU",
+   "domain": "groupebenlhou.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe COSUMAR",
+   "domain": "cosumar.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Eco-Médias",
+   "domain": "ecomedias.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Ikamati",
+   "domain": "ikamati.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [
+    "contact@ikamati.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Managem",
+   "domain": "managemgroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "mines",
+    "métaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe ONCF",
+   "domain": "oncf.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logistique",
+    "transport",
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe Outsourcia",
+   "domain": "outsourcia.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Groupe somader",
+   "domain": "somader.com",
+   "city": "Rabat",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "GSI Maroc",
+   "domain": "gsimaroc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Harmony Technology (Netopia group)",
+   "domain": "harmony.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HAYAT TELECOMMUNICATION MAROC",
+   "domain": "groupetawasol.com",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HCEM AUTOMOBILE",
+   "domain": "hcem.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HEMOLAB",
+   "domain": "hemolab.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HESPRESS هسبريس",
+   "domain": "hespress.com",
+   "city": "Rabat",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Hexcel",
+   "domain": "hexcel.com",
+   "city": "",
+   "sectors": [
+    "aéronautique",
+    "matériaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Himan Informatique",
+   "domain": "himan.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HITEX Pro",
+   "domain": "hitexpro.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Hôtel Rabat 5*",
+   "domain": "hotelrabat.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HPS",
+   "domain": "hps-worldwide.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "HRM - Hotels & Resorts Of Morocco",
+   "domain": "hrm.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Huawei Enterprise Northern Africa",
+   "domain": "e.huawei.com",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Hygiène Santé",
+   "domain": "hygienesante.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IB Maroc",
+   "domain": "ib-maroc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IBM",
+   "domain": "ibm.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "iCube - Direction informatique Castel",
+   "domain": "castel-afrique.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IDEMIA",
+   "domain": "idemia.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Idou Anfa Hôtel",
+   "domain": "hotelidouanfacasablanca.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IMS TECHNOLOGY",
+   "domain": "ims-technology.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "INDATACORE",
+   "domain": "indatacore.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Inetum",
+   "domain": "inetum.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Infobip",
+   "domain": "infobip.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Infomineo",
+   "domain": "infomineo.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ingénierie IHM Maroc ( IHM Groupe )",
+   "domain": "ihmmaroc.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ingram Micro",
+   "domain": "dcpos.ingrammicro.eu",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "INNOV Engineering Consulting",
+   "domain": "innov.ma",
+   "city": "Rabat",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Innovstay Maroc",
+   "domain": "screenee.tv",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "INTELCIA",
+   "domain": "intelcia.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "centres d'appels",
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Intelcia Digital Advertising",
+   "domain": "digitaladvertising.intelcia.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Intelcom",
+   "domain": "intelcom.co.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "INVOLYS",
+   "domain": "involys.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "inwi",
+   "domain": "inwi.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IO Solutions Contact Center Morocco",
+   "domain": "iosolutions.ca",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IPRC",
+   "domain": "iprc.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IPSEN LOGISTICS MAROC",
+   "domain": "ipsenlogistics.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ipsos",
+   "domain": "ipsos.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IT-NewVision",
+   "domain": "itnewvision.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "IWACO",
+   "domain": "iwaco.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "JESA S.A",
+   "domain": "jesagroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "bureaux d'études",
+    "mines",
+    "chimie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "JL TRANSIT",
+   "domain": "jltransit.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "JTI",
+   "domain": "jti.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Jumia Maroc",
+   "domain": "jumia.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Karizma Group",
+   "domain": "karizma-group.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "KAUFMANN SA",
+   "domain": "kaufmann.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Keyrus",
+   "domain": "keyrus.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "KIRON SARL",
+   "domain": "kiron.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "KITEA",
+   "domain": "kitea.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Konecta",
+   "domain": "konecta-maroc-recrute.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "KPMG au Maroc",
+   "domain": "emplois-afrique.kpmg.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "L'ODJ Maroc",
+   "domain": "lodj.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "L'Oréal",
+   "domain": "loreal.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "La Maillerie",
+   "domain": "maillerie.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [
+    "contact@maillerie.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "La Marocaine Vie",
+   "domain": "lamarocainevie.com",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "La Voie Express Group",
+   "domain": "lavoieexpress.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LabelVie",
+   "domain": "labelvie.ma",
+   "city": "Rabat",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LafargeHolcim Maroc",
+   "domain": "lafargeholcim.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "cimenterie",
+    "carrières",
+    "BTP"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LANA CASH",
+   "domain": "lanacash.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Le Maroc Digital",
+   "domain": "lemarocdigital.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LE MATIN",
+   "domain": "lematin.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Lear Corporation",
+   "domain": "lear.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Leoni",
+   "domain": "leoni.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LES LABORATOIRES AZBANE",
+   "domain": "laboratoires-azbane.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Lesaffre",
+   "domain": "lesaffre.com",
+   "city": "",
+   "sectors": [
+    "agroalimentaire"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LesECO.ma",
+   "domain": "leseco.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Lesieur Cristal",
+   "domain": "lesieur-cristal.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "agroalimentaire"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LETSCO Group",
+   "domain": "letscogroup.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Leyton Maroc (incl. CognitX)",
+   "domain": "leyton.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Linedata",
+   "domain": "linedata.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LMPS Group",
+   "domain": "lmps-group.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Logisoft",
+   "domain": "logisoft.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LPEE",
+   "domain": "lpee.ma",
+   "city": "",
+   "sectors": [
+    "BTP",
+    "bureaux d'études",
+    "matériaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Lydec",
+   "domain": "lydec.ma",
+   "city": "",
+   "sectors": [
+    "eau",
+    "électricité",
+    "traitement des eaux"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "M-AUTOMOTIV",
+   "domain": "m-automotiv.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "M2M Group",
+   "domain": "m2mgroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "M2T SA",
+   "domain": "m2t.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ma Franchise Group",
+   "domain": "mafranchise.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MACOBATE",
+   "domain": "macobate.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MADAËF",
+   "domain": "madaef.ma",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Madaëf Management",
+   "domain": "madaefmanagement.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MADEC Maroc",
+   "domain": "madec.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maersk Maroc",
+   "domain": "maersk.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mafoder Foundry",
+   "domain": "mafoder-fonderie.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maghreb Steel",
+   "domain": "maghrebsteel.ma",
+   "city": "",
+   "sectors": [
+    "sidérurgie",
+    "métallurgie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maghrebail",
+   "domain": "maghrebail.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maltem Africa",
+   "domain": "africa.maltem.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maphar",
+   "domain": "maphar.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MARITA Group",
+   "domain": "maritagroup.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MARJANE GROUP",
+   "domain": "marjane.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Marly Boutique Hotel",
+   "domain": "marlyboutiquehotel.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maroc Cloud",
+   "domain": "maroccloud.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MAROC INGENOV",
+   "domain": "ingenov.com",
+   "city": "Rabat",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maroc Leasing",
+   "domain": "marocleasing.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maroc Telecom",
+   "domain": "iam.ma",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maroclear",
+   "domain": "maroclear.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Marsa Maroc",
+   "domain": "marsamaroc.co.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique",
+    "transport"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Marwa",
+   "domain": "marwa.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Masen",
+   "domain": "masen.ma",
+   "city": "Rabat",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "matys",
+   "domain": "matys-services.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Maymana",
+   "domain": "maymana.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "McKinsey & Company",
+   "domain": "mckinsey.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Med Africa Logistics",
+   "domain": "medafrica-log.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MedTech Group",
+   "domain": "medtech.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MEDZ Morocco",
+   "domain": "medz.ma",
+   "city": "Rabat",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Melissa Workwear",
+   "domain": "melissaprod.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [
+    "contact@melissaprod.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Mia Hotels",
+   "domain": "miahotels.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "mibtech",
+   "domain": "mib-tech.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Microdata",
+   "domain": "microdata.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Microsoft Morocco",
+   "domain": "microsoft.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MID TOWN HOTEL CASABLANCA",
+   "domain": "midtowncasablanca.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mobiblanc (Arrabet)",
+   "domain": "mobiblanc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mubawab",
+   "domain": "mubawab.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MUNISYS",
+   "domain": "munisys.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MUSTANG WORKWEAR",
+   "domain": "mustang-workwear.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mutandis",
+   "domain": "mutandis.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "My BPO",
+   "domain": "my-bpo.com",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Naps",
+   "domain": "naps.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NAREVA",
+   "domain": "nareva.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nearshore Contact Partners",
+   "domain": "nearshorecontact.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Neo Tech iT",
+   "domain": "neo-techit.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NEOSYS",
+   "domain": "neosys.fr",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nestlé Maroc",
+   "domain": "nestle.com",
+   "city": "Casablanca",
+   "sectors": [
+    "agroalimentaire"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Net Courtage Assuance Rabat",
+   "domain": "moncallcenter.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Netopia Solutions",
+   "domain": "netopia.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NewEraCom",
+   "domain": "neweracom.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nexans Maroc",
+   "domain": "nexans.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NEXT GENERATION SERVICES",
+   "domain": "ngs-technologies.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NGBS",
+   "domain": "ngbsgroup.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Niji",
+   "domain": "niji.fr",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nissan Maroc",
+   "domain": "nissan-morocco.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nomatis",
+   "domain": "nomatis.com",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NOURBECOTRAV",
+   "domain": "nourbecotrav-maroc.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Novec",
+   "domain": "novec.ma",
+   "city": "",
+   "sectors": [
+    "bureaux d'études",
+    "BTP",
+    "eau"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Novelis",
+   "domain": "novelis.io",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "NTT DATA",
+   "domain": "nttdata.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Nuitée",
+   "domain": "nuitee.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "OCP Group",
+   "domain": "ocpgroup.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "mines",
+    "phosphates",
+    "engrais",
+    "chimie"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "OCP SOLUTIONS",
+   "domain": "ocpsolutions.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "OCTO Technology Maroc",
+   "domain": "octo.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "OLAND GROUP",
+   "domain": "olandgroup.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Omnidata",
+   "domain": "omnidata.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Omnitrade Distribution",
+   "domain": "omnipar.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Onclusive Social (Digimind)",
+   "domain": "onclusive.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ONEE",
+   "domain": "one.org.ma",
+   "city": "",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "eau"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "onepoint",
+   "domain": "groupeonepoint.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ONHYM",
+   "domain": "onhym.com",
+   "city": "",
+   "sectors": [
+    "mines",
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ONOMO Hotels",
+   "domain": "onomohotels.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Oracle Morocco R&D",
+   "domain": "oracle.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Orange Business Maroc",
+   "domain": "orange-business.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Orange Cyberdefense",
+   "domain": "orangecyberdefense.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Orange Maroc",
+   "domain": "corporate.orange.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ORBIS Agro Industry",
+   "domain": "orbisholding.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Orbis Automotive",
+   "domain": "orbisautomotive.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ortis Maroc",
+   "domain": "ortis-maroc.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Payment Center for Africa",
+   "domain": "pca.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Pharma 5",
+   "domain": "pharma5.ma",
+   "city": "",
+   "sectors": [
+    "pharmaceutique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Polyclinique Internationale Riad Annakhil",
+   "domain": "pira.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "PortNet",
+   "domain": "portnet.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Poste Maroc (Barid Al-Maghrib)",
+   "domain": "poste.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "PREVAS Groupe",
+   "domain": "prevas.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Procter & Gamble Maroc",
+   "domain": "pgcareers.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Proxirest",
+   "domain": "proxirest.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Publicis-WBC Morocco",
+   "domain": "publicis-wbc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "PwC au Maroc",
+   "domain": "pwcmaroc.pwc.fr",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Pyxicom",
+   "domain": "pyxicom.com",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "RAPIBAT",
+   "domain": "rapibat.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "RATP Dev Casablanca",
+   "domain": "casatramway.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "RED TIC",
+   "domain": "red-tic.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Renault Group",
+   "domain": "renault.com",
+   "city": "",
+   "sectors": [
+    "automobile"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Renault Trucks Maroc",
+   "domain": "renault-trucks.co.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "RISMA S.A.",
+   "domain": "risma.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "RMA - Royale Marocaine d'Assurance",
+   "domain": "rmaassurance.com",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Royal Air Maroc",
+   "domain": "royalairmaroc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Royal Mansour Casablanca",
+   "domain": "royalmansour.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "S2M",
+   "domain": "s2mworldwide.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Safari Retail Group",
+   "domain": "safari.ma",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Safran",
+   "domain": "safrangroup.com",
+   "city": "",
+   "sectors": [
+    "aéronautique"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Saham Bank (Officiel)",
+   "domain": "sahambank.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Saint-Gobain",
+   "domain": "saint-gobain.com",
+   "city": "",
+   "sectors": [
+    "matériaux",
+    "BTP"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SALAFIN BMCE GROUP",
+   "domain": "salafin.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Salesforce",
+   "domain": "salesforce.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SANI Group",
+   "domain": "sanigroup.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SanlamAllianz Maroc",
+   "domain": "sanlamallianz.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sanofi Maroc",
+   "domain": "sanofi.com",
+   "city": "Casablanca",
+   "sectors": [
+    "pharmaceutique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SAP",
+   "domain": "sap.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SBS (formerly Sopra Banking Software)",
+   "domain": "sbs-software.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Scalian",
+   "domain": "scalian.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Schneider Electric",
+   "domain": "se.com",
+   "city": "Casablanca",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SDTM (Groupe Barid Al-Maghrib)",
+   "domain": "groupesdtm.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SEGULA Technologies",
+   "domain": "morocco.segulatechnologies.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SEIDOR",
+   "domain": "seidor.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sendit.ma",
+   "domain": "sendit.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SEVEN",
+   "domain": "seven-app.org",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SGTM",
+   "domain": "sgtm.ma",
+   "city": "",
+   "sectors": [
+    "BTP"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sia",
+   "domain": "sia-partners.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Siemens",
+   "domain": "siemens.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "énergie",
+    "automatisme"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Siemens Gamesa",
+   "domain": "siemensgamesa.com",
+   "city": "",
+   "sectors": [
+    "renouvelables",
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Siemens Healthineers",
+   "domain": "siemens-healthineers.com",
+   "city": "Casablanca",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SIGMATEX",
+   "domain": "sigmatex.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SII Group Morocco",
+   "domain": "sii-maroc.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SIRECOM",
+   "domain": "sirecom.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SIS-Consultants",
+   "domain": "sis.ma",
+   "city": "Rabat",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sle3ti",
+   "domain": "sle3ti.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SMA Services Maroc",
+   "domain": "smaservices.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Smile Maroc",
+   "domain": "smile.eu",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SNEP",
+   "domain": "snep.ma",
+   "city": "",
+   "sectors": [
+    "chimie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SNTL",
+   "domain": "sntl.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Societe des Mega Travaux de Genie Civil",
+   "domain": "smtgc.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Société Générale Africa Technologies & Services",
+   "domain": "societegenerale.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Socimat SA",
+   "domain": "socimat.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SOFA MAROC",
+   "domain": "sofamaroc.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sofac SA",
+   "domain": "sofac.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sofrecom Maroc",
+   "domain": "sofrecom.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Somafaco",
+   "domain": "somafaco.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SOMAYAR",
+   "domain": "somayar.ma",
+   "city": "Rabat",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sonasid",
+   "domain": "sonasid.ma",
+   "city": "",
+   "sectors": [
+    "sidérurgie",
+    "métallurgie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sophatel - SA",
+   "domain": "sophatel.com",
+   "city": "Casablanca",
+   "sectors": [
+    "santé"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sopra Steria (Sopra HR Software)",
+   "domain": "soprasteria.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SOTHECA - Societé Thérmique Casablancaise",
+   "domain": "sotheca.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sothema",
+   "domain": "sothema.com",
+   "city": "",
+   "sectors": [
+    "pharmaceutique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SQLI Maroc",
+   "domain": "sqli.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": "flast",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SRM-RSK",
+   "domain": "srm-rsk.ma",
+   "city": "Rabat",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "STE ITEX SA",
+   "domain": "itex.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Stellantis (Morocco Technical Center)",
+   "domain": "stellantis.com",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie",
+    "automobile"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sterifil S.A",
+   "domain": "sterifil.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "STORY Le Carrousel Rabat",
+   "domain": "story-lecarrousel-rabat.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Super Auto Group",
+   "domain": "superautodigital.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Synthemedic",
+   "domain": "synthemedic.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "SYSTRA Maroc",
+   "domain": "systra.com",
+   "city": "Rabat",
+   "sectors": [
+    "bureaux d'études",
+    "transport"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Talan Maroc",
+   "domain": "talan.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TAMWILCOM",
+   "domain": "tamwilcom.ma",
+   "city": "Rabat",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Tanger Med",
+   "domain": "tangermed.ma",
+   "city": "",
+   "sectors": [
+    "logistique",
+    "transport"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TAQA Morocco",
+   "domain": "taqamorocco.ma",
+   "city": "",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Tawssil - Last Mile Delivery Service",
+   "domain": "tawssil.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [
+    "contact@tawssil.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Teal Technology Services",
+   "domain": "teal.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TECHSO GROUP",
+   "domain": "techsogroup.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Tegic logistique",
+   "domain": "tegiclogistique.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TELUS Digital",
+   "domain": "telusdigital.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Tersea",
+   "domain": "tersea.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TEXTIS",
+   "domain": "textis.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TGCC",
+   "domain": "tgcc.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "BTP"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "The Ritz-Carlton Rabat, Dar Es Salam",
+   "domain": "ritzcarlton.com",
+   "city": "Rabat",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TIMAR S.A",
+   "domain": "timar.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TotalEnergies Marketing Maroc",
+   "domain": "totalenergies.ma",
+   "city": "",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TP (Teleperformance / Majorel)",
+   "domain": "tp.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TPF PYRAMIDE Ingénierie",
+   "domain": "tpfpyramide.ma",
+   "city": "Rabat",
+   "sectors": [
+    "bureaux d'études"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TRANS UNIVERS SARL",
+   "domain": "transunivers.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ultranet Multimedia",
+   "domain": "ultranet.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "télécom"
+   ],
+   "pattern": null,
+   "inboxes": [
+    "info@ultranet.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Umnia Bank",
+   "domain": "umniabank.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Unilever",
+   "domain": "unilever.com",
+   "city": "",
+   "sectors": [
+    "agroalimentaire",
+    "chimie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Univers AP - SAP Gold Partner",
+   "domain": "universap.fr",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Valeo",
+   "domain": "valeo.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Valyans Consulting",
+   "domain": "valyans.com",
+   "city": "Casablanca + Rabat",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "VENTEC S.A.",
+   "domain": "ventec.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Veolia",
+   "domain": "veolia.com",
+   "city": "",
+   "sectors": [
+    "traitement des eaux",
+    "environnement"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Veolia Maroc",
+   "domain": "veolia.ma",
+   "city": "Rabat",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "VIDEORAMA MAROC",
+   "domain": "videorama.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "VINCI Energies in Morocco",
+   "domain": "vinci-energies.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "VISEO",
+   "domain": "viseo.com",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel",
+    "ESN"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Vision Business Consulting",
+   "domain": "vision-business.consulting",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Vocalcom",
+   "domain": "vocalcom.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafa Assurance",
+   "domain": "wafaassurance.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafa IMA Assistance",
+   "domain": "wafaimaassistance.com",
+   "city": "Casablanca",
+   "sectors": [
+    "assurance"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafa Immobilier Officiel",
+   "domain": "wafaimmobilier.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafa LLD",
+   "domain": "wafa-vo.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafacash",
+   "domain": "wafacash.com",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wafasalaf",
+   "domain": "wafasalaf.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Waterleau Maroc",
+   "domain": "waterleau.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wavestone",
+   "domain": "wavestone.com",
+   "city": "Casablanca",
+   "sectors": [
+    "ESN",
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "WEngage Morocco",
+   "domain": "wengage.eu",
+   "city": "Rabat",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Werin Group Maroc",
+   "domain": "weringroup.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Wraqi",
+   "domain": "wraqi.ma",
+   "city": "Rabat",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Xceed Maroc",
+   "domain": "xceedcc.com",
+   "city": "Casablanca",
+   "sectors": [
+    "centres d'appels"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Xelops Technology (formerly Neoxia Maroc)",
+   "domain": "xelops.technology",
+   "city": "Casablanca",
+   "sectors": [
+    "logiciel"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Yassir",
+   "domain": "yassir.com",
+   "city": "Casablanca",
+   "sectors": [
+    "distribution"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Ynexis Group",
+   "domain": "ynexis.com",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "YNNA",
+   "domain": "ynna.ma",
+   "city": "Casablanca",
+   "sectors": [
+    "industrie"
+   ],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Zenith Pharma",
+   "domain": "zenithpharma.ma",
+   "city": "Casablanca",
+   "sectors": [],
+   "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  }
+ ]
+}

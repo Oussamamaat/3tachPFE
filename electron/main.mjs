@@ -132,6 +132,12 @@ app.whenReady().then(async () => {
   setDataDir(app.getPath('userData'));
   const secrets = createSecrets();
   api = createApi({ secrets, hooks: { runWorker: runWorkerElectron } });
+  // Background work while the app runs (or sits in the tray): read the inbox, send what the gates allow.
+  if (!TEST && !process.env.TACH_SHOT) {
+    const tick = () => dispatch(api, 'autoRun', {}, 'ui').catch(() => {});
+    setTimeout(tick, 60_000);
+    setInterval(tick, 10 * 60_000);
+  }
   hardenSessions();
   protocol.handle('app', serveApp);
   setupIpc(secrets);

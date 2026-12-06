@@ -190,3 +190,27 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+
+/* Contacts (email route) */
+.page.contacts { max-width: 1280px; padding-left: 32px; padding-right: 32px; gap: 20px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ct-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ct-tools input[type=search] { height: 40px; width: 260px; border-radius: var(--r-ctl); border: 1px solid var(--rule-strong); background: var(--sheet); padding: 0 12px; font: inherit; color: var(--ink); }
+.ct-tools .spacer { flex: 1; }
+.pill { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); font: 500 13px var(--sans, Inter), sans-serif; cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ct-split { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.grow-3 { flex: 3 1 520px; min-width: 0; }
+.ct-preview { flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px rgba(28,26,23,.08); position: sticky; top: 12px; }
+.ct-preview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.letter { border-top: 1px solid var(--rule); padding-top: 12px; font-family: var(--serif); font-size: 16px; line-height: 1.5; white-space: pre-wrap; max-height: 46vh; overflow: auto; }
+.ok-text { color: var(--green); font-size: 12px; font-weight: 500; }
+.warn-text { color: var(--madder); font-size: 12px; font-weight: 500; }
+.clip { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inline.wrap { flex-wrap: wrap; }
+.table td input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--clay); }
+.page.contacts .table td { padding: 8px 10px; height: auto; vertical-align: top; }
+.page.contacts .table th { padding: 10px; }
+.page.contacts .table td:first-child { vertical-align: middle; }
+.mono.addr { font-size: 12px; margin-bottom: 4px; word-break: break-all; }
+.nowrap { white-space: nowrap; }
