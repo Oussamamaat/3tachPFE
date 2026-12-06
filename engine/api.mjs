@@ -7,6 +7,7 @@ import { redact } from './redact.mjs';
 import * as profile from './profile.mjs';
 import { importCv, quickFields } from './cv.mjs';
 import { detectHardware } from './hardware.mjs';
+import { buildTargeting, refineWithLlm } from './targeting.mjs';
 import { PROVIDERS, testLlm } from './llm.mjs';
 import { testKey } from './keys.mjs';
 import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
@@ -84,12 +85,21 @@ export function createApi({ secrets, hooks = {} }) {
       const keep = (a, b) => a || b;
       const p = profile.saveProfile({
         personal: { first_name: keep(cur.personal.first_name, q.first_name), last_name: keep(cur.personal.last_name, q.last_name), email: keep(cur.personal.email, q.email), phone: keep(cur.personal.phone, q.phone) },
-        field: cur.field || q.field,
+        course: cur.course || q.course,
         featured_project: cur.featured_project || q.project,
         cv: { type: r.type, file: r.file, adaptable: r.adaptable, original: r.original },
         confirmed: {},
       });
       return { profile: p, found: q, type: r.type, adaptable: r.adaptable };
+    } },
+
+    // Suggest lists from the student's own words; nothing is saved until they confirm.
+    suggestTargeting: { fn: ({ course, wish }) => buildTargeting(String(course || ''), String(wish || '')) },
+    refineTargeting: { fn: async (_a, ctx) => {
+      const p = profile.getProfile();
+      const t = await refineWithLlm(llmCfg(), { course: p.course, wish: p.wish, current: p.targeting });
+      audit(ctx.actor, 'targeting', { refined: true });
+      return t; // returned for review, saved only through saveProfile
     } },
 
     detectHardware: { fn: () => detectHardware() },

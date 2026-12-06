@@ -71,14 +71,18 @@ export function quickFields(text, fieldPacks = []) {
   const phone = (text.match(/(?:\+212|00212|0)\s?[5-7](?:[\s.-]?\d{2}){4}/) || [])[0]?.replace(/[\s.-]/g, '') || '';
   const nameLine = lines.find((l) => /^[A-ZÀ-ÖØ-Ý][\p{L}'-]+(\s+[A-ZÀ-ÖØ-Ý][\p{L}'-]+){1,3}$/u.test(l) && l.length < 50 && !SCHOOL.test(l)) || '';
   const school = SCHOOL.test(text) ? 'ENSMR' : '';
-  let field = '';
-  let best = 0;
-  for (const p of fieldPacks) {
-    const n = p.match.reduce((s, re) => s + (text.match(new RegExp(re, 'gi'))?.length || 0), 0);
-    if (n > best) { best = n; field = p.id; }
+  // Course: the "Génie …" line the CV states, else the closest preset name (only a suggestion to edit).
+  const stated = (text.match(/G[ée]nie\s+(des?\s+|de\s+l.|du\s+)?[A-ZÉa-zéèêàç-]+(\s+(et|&)\s+[A-ZÉa-zéèêàç-]+)?/) || [])[0] || '';
+  let course = stated.trim();
+  if (!course) {
+    let best = 0;
+    for (const p of fieldPacks) {
+      const n = p.match.reduce((s, re) => s + (text.match(new RegExp(re, 'gi'))?.length || 0), 0);
+      if (n > best) { best = n; course = p.fr; }
+    }
   }
   const projIdx = lines.findIndex((l) => /^(projets?|exp[ée]riences?|stages?|projects?|experience)\b/i.test(l));
   const project = projIdx >= 0 ? (lines.slice(projIdx + 1).find((l) => l.length > 15) || '') : '';
   const [first, ...rest] = nameLine.split(/\s+/);
-  return { first_name: first || '', last_name: rest.join(' '), email, phone, school, field, project: project.slice(0, 160) };
+  return { first_name: first || '', last_name: rest.join(' '), email, phone, school, course, project: project.slice(0, 160) };
 }

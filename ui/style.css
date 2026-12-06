@@ -160,10 +160,10 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 10px; margin-to
 .dropzone:hover, .dropzone:focus-within { border-color: var(--clay); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .confirm-list { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-card); }
-.confirm-list li { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--rule); }
-.confirm-list li:first-child { border-top: 0; }
+.confirm-list > li { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--rule); }
+.confirm-list > li:first-child { border-top: 0; }
 .confirm-list .lbl { width: 150px; flex: none; font-size: 12px; color: var(--ink-2); font-weight: 500; }
-.confirm-list input[type=text], .confirm-list input[type=email], .confirm-list select { min-height: 36px; padding: 6px 10px; flex: 1 1 140px; width: auto; }
+.confirm-list > li > .grow > input[type=text], .confirm-list > li > .grow > input[type=email], .confirm-list select { min-height: 36px; padding: 6px 10px; flex: 1 1 140px; width: auto; }
 .confirm-list input[type=month] { min-height: 36px; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--r-ctl); padding: 4px 8px; }
 .btn.confirm { height: 36px; min-width: 112px; font-size: 13px; }
 .btn.confirm.is-ok { background: var(--green-wash); border-color: var(--green-wash); color: var(--green); }
@@ -176,6 +176,16 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 10px; margin-to
 .grow { flex: 1 1 auto; min-width: 0; }
 .small { font-size: 13px; } .narrow { max-width: 360px; } .clay { color: var(--clay); }
 .stack.tight { gap: 10px; padding: 16px 20px; }
+.chip-editor { display: flex; flex-direction: column; gap: 6px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-x { background: none; border: 0; padding: 0 0 0 2px; font: inherit; color: var(--ink-3); cursor: pointer; line-height: 1; min-width: 16px; }
+.chip-x:hover { color: var(--madder); }
+input.chip-add { min-height: 32px; height: 32px; padding: 4px 10px; font-size: 13px; max-width: 280px; }
+.chip { line-height: 1; }
+.confirm-list textarea { min-height: 60px; flex: 1 1 100%; }
+.confirm-list > li { align-items: flex-start; }
+.confirm-list .lbl { padding-top: 10px; }
+.stack.tight-gap { gap: 12px; }
 ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

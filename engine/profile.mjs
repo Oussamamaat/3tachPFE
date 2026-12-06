@@ -3,9 +3,10 @@ import fs from 'node:fs';
 import { readJson, writeJson, dir } from './store.mjs';
 import { chatJson } from './llm.mjs';
 
-const FIELDS = JSON.parse(fs.readFileSync(new URL('./fields.json', import.meta.url), 'utf8')).fields;
-export const fieldPacks = () => FIELDS;
-export const fieldById = (id) => FIELDS.find((f) => f.id === id);
+import { presets } from './targeting.mjs';
+
+export const fieldPacks = presets;
+const LISTS = { keywords: 20, titles: 12, sectors: 10 };
 
 export const REGIONS = ['MA', 'EU', 'GULF', 'AFRICA'];
 
@@ -13,7 +14,9 @@ export function empty() {
   return {
     personal: { first_name: '', last_name: '', email: '', phone: '' },
     school: { name: 'ENSMR', year: '3e année, ingénieur d’État' },
-    field: '',
+    course: '',          // the student's own words: "Génie des Procédés", "Génie Minéral option Valorisation"…
+    wish: '',            // what they want: "je veux travailler dans les mines, traitement du minerai"
+    targeting: { keywords: [], titles: [], sectors: [] }, // editable; drives search, scoring and who gets an email
     pfe: { from: '2027-02', to: '2027-07' },
     regions: ['MA'],
     featured_project: '',
@@ -23,7 +26,11 @@ export function empty() {
   };
 }
 
-export const getProfile = () => ({ ...empty(), ...readJson('profile.json', {}) });
+export const getProfile = () => {
+  const p = { ...empty(), ...readJson('profile.json', {}) };
+  p.targeting = { ...empty().targeting, ...p.targeting };
+  return p;
+};
 
 const str = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
 
@@ -32,7 +39,11 @@ export function saveProfile(patch) {
   const p = getProfile();
   if (patch.personal) for (const k of Object.keys(p.personal)) if (k in patch.personal) p.personal[k] = str(patch.personal[k], 120);
   if (patch.school) for (const k of ['name', 'year']) if (k in patch.school) p.school[k] = str(patch.school[k], 120);
-  if ('field' in patch) { if (patch.field && !fieldById(patch.field)) throw new Error('unknown field'); p.field = patch.field || ''; }
+  if ('course' in patch) p.course = str(patch.course, 120);
+  if ('wish' in patch) p.wish = str(patch.wish, 600);
+  if (patch.targeting) for (const [k, max] of Object.entries(LISTS)) if (Array.isArray(patch.targeting[k])) {
+    p.targeting[k] = [...new Set(patch.targeting[k].slice(0, max).map((s) => str(s, 60)).filter(Boolean))];
+  }
   if (patch.pfe) for (const k of ['from', 'to']) if (k in patch.pfe) {
     if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(patch.pfe[k])) throw new Error('date must be YYYY-MM');
     p.pfe[k] = patch.pfe[k];

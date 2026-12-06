@@ -1,41 +1,321 @@
 {
-  "_note": "DRAFT, to be confirmed by the owner: ENSMR fields. match = regexes to recognise the field in a CV or an offer; titles = who to contact in a company; sectors = which companies to target.",
+  "_note": "Suggestions only. The student writes their own course and wish; these presets seed the editable lists (keywords = what they know, titles = who to contact, sectors = where to look).",
   "fields": [
-    { "id": "mineral", "fr": "Génie Minéral", "en": "Mining Engineering",
-      "match": ["\\bmin(e|es|ier|ière|ing)\\b", "exploitation\\s+mini", "carri[eè]re", "flottation", "concentrat", "g[ée]ologie\\s+mini", "forage", "dynamitage|abattage"],
-      "titles": ["ingénieur mines", "chef de mine", "directeur d'exploitation", "responsable géologie", "mining engineer", "chef de carrière"],
-      "sectors": ["mines", "phosphates", "carrières", "cimenterie", "métaux"] },
-    { "id": "process", "fr": "Génie des Procédés", "en": "Process Engineering",
-      "match": ["proc[ée]d[ée]s", "g[ée]nie\\s+chimique", "\\bchemical\\b", "traitement\\s+des\\s+eaux", "r[ée]acteur", "distillation", "aspen|hysys"],
-      "titles": ["ingénieur procédés", "responsable production", "directeur d'usine", "process engineer", "responsable QHSE"],
-      "sectors": ["chimie", "agroalimentaire", "pharmaceutique", "engrais", "traitement des eaux", "cimenterie"] },
-    { "id": "energy", "fr": "Génie Énergétique", "en": "Energy Engineering",
-      "match": ["[ée]nerg[ée]tique", "renouvelable", "solaire|photovolta", "[ée]olien", "thermique", "efficacit[ée]\\s+[ée]nerg", "\\benergy\\b"],
-      "titles": ["ingénieur énergie", "chef de projet énergies renouvelables", "responsable maintenance", "energy engineer"],
-      "sectors": ["énergie", "électricité", "renouvelables", "efficacité énergétique"] },
-    { "id": "electrical", "fr": "Génie Électrique", "en": "Electrical Engineering",
-      "match": ["[ée]lectrique|[ée]lectrotech", "automati(sme|que)", "\\bPLC\\b|automate", "haute\\s+tension|r[ée]seau\\s+[ée]lectrique", "[ée]lectronique\\s+de\\s+puissance"],
-      "titles": ["ingénieur électrique", "responsable automatisme", "chef de projet électricité", "electrical engineer"],
-      "sectors": ["énergie", "industrie", "automobile", "équipementiers", "BTP"] },
-    { "id": "mechanical", "fr": "Génie Mécanique / Électromécanique", "en": "Mechanical Engineering",
-      "match": ["m[ée]canique", "[ée]lectrom[ée]canique", "maintenance", "conception\\s+m[ée]ca", "solidworks|catia", "rdm|r[ée]sistance\\s+des\\s+mat"],
-      "titles": ["ingénieur maintenance", "responsable méthodes", "chef d'atelier", "mechanical engineer", "ingénieur conception"],
-      "sectors": ["automobile", "aéronautique", "industrie", "mines", "cimenterie"] },
-    { "id": "industrial", "fr": "Génie Industriel", "en": "Industrial Engineering",
-      "match": ["g[ée]nie\\s+industriel", "lean", "supply\\s+chain|logistique", "six\\s+sigma", "planification\\s+de\\s+la\\s+production", "qualit[ée]"],
-      "titles": ["responsable amélioration continue", "supply chain manager", "ingénieur méthodes", "responsable qualité", "industrial engineer"],
-      "sectors": ["automobile", "aéronautique", "agroalimentaire", "logistique", "industrie"] },
-    { "id": "materials", "fr": "Génie des Matériaux", "en": "Materials Engineering",
-      "match": ["mat[ée]riaux", "m[ée]tallurg", "c[ée]ramique", "polym[eè]re", "corrosion", "\\bmaterials?\\b"],
-      "titles": ["ingénieur matériaux", "responsable laboratoire", "ingénieur métallurgie", "materials engineer"],
-      "sectors": ["métallurgie", "sidérurgie", "cimenterie", "aéronautique", "automobile"] },
-    { "id": "geo", "fr": "Sciences de la Terre / Hydrogéotechnique", "en": "Earth Sciences / Geotechnics",
-      "match": ["g[ée]otechni", "hydrog[ée]olog", "g[ée]ologie", "g[ée]ophysique", "SIG|ArcGIS|QGIS", "environnement"],
-      "titles": ["ingénieur géotechnicien", "géologue", "responsable environnement", "geotechnical engineer"],
-      "sectors": ["BTP", "bureaux d'études", "mines", "eau", "environnement"] },
-    { "id": "it", "fr": "Génie Informatique", "en": "Computer Engineering",
-      "match": ["informatique", "d[ée]veloppe(ur|ment)", "\\bpython\\b|\\bjava\\b|javascript", "data|machine\\s+learning|\\bIA\\b", "devops|cloud|docker|kubernetes", "r[ée]seaux?\\s+informatique"],
-      "titles": ["CTO", "responsable IT", "engineering manager", "talent acquisition IT", "lead developer", "head of data"],
-      "sectors": ["ESN", "banque", "télécom", "logiciel", "conseil"] }
+    {
+      "id": "mineral",
+      "fr": "Génie Minéral",
+      "en": "Mining Engineering",
+      "keywords": [
+        "exploitation minière",
+        "géologie minière",
+        "flottation",
+        "concentration des minerais",
+        "forage",
+        "abattage",
+        "carrières"
+      ],
+      "match": [
+        "\\bmin(e|es|ier|ière|ing)\\b",
+        "exploitation\\s+mini",
+        "carri[eè]re",
+        "flottation",
+        "concentrat",
+        "g[ée]ologie\\s+mini",
+        "forage",
+        "dynamitage|abattage"
+      ],
+      "titles": [
+        "ingénieur mines",
+        "chef de mine",
+        "directeur d'exploitation",
+        "responsable géologie",
+        "mining engineer",
+        "chef de carrière"
+      ],
+      "sectors": [
+        "mines",
+        "phosphates",
+        "carrières",
+        "cimenterie",
+        "métaux"
+      ]
+    },
+    {
+      "id": "process",
+      "fr": "Génie des Procédés",
+      "en": "Process Engineering",
+      "keywords": [
+        "génie des procédés",
+        "génie chimique",
+        "traitement des eaux",
+        "réacteurs",
+        "distillation",
+        "Aspen HYSYS"
+      ],
+      "match": [
+        "proc[ée]d[ée]s",
+        "g[ée]nie\\s+chimique",
+        "\\bchemical\\b",
+        "traitement\\s+des\\s+eaux",
+        "r[ée]acteur",
+        "distillation",
+        "aspen|hysys"
+      ],
+      "titles": [
+        "ingénieur procédés",
+        "responsable production",
+        "directeur d'usine",
+        "process engineer",
+        "responsable QHSE"
+      ],
+      "sectors": [
+        "chimie",
+        "agroalimentaire",
+        "pharmaceutique",
+        "engrais",
+        "traitement des eaux",
+        "cimenterie"
+      ]
+    },
+    {
+      "id": "energy",
+      "fr": "Génie Énergétique",
+      "en": "Energy Engineering",
+      "keywords": [
+        "énergies renouvelables",
+        "photovoltaïque",
+        "éolien",
+        "thermique",
+        "efficacité énergétique"
+      ],
+      "match": [
+        "[ée]nerg[ée]tique",
+        "renouvelable",
+        "solaire|photovolta",
+        "[ée]olien",
+        "thermique",
+        "efficacit[ée]\\s+[ée]nerg",
+        "\\benergy\\b"
+      ],
+      "titles": [
+        "ingénieur énergie",
+        "chef de projet énergies renouvelables",
+        "responsable maintenance",
+        "energy engineer"
+      ],
+      "sectors": [
+        "énergie",
+        "électricité",
+        "renouvelables",
+        "efficacité énergétique"
+      ]
+    },
+    {
+      "id": "electrical",
+      "fr": "Génie Électrique",
+      "en": "Electrical Engineering",
+      "keywords": [
+        "électrotechnique",
+        "automatisme",
+        "automates programmables",
+        "haute tension",
+        "électronique de puissance"
+      ],
+      "match": [
+        "[ée]lectrique|[ée]lectrotech",
+        "automati(sme|que)",
+        "\\bPLC\\b|automate",
+        "haute\\s+tension|r[ée]seau\\s+[ée]lectrique",
+        "[ée]lectronique\\s+de\\s+puissance"
+      ],
+      "titles": [
+        "ingénieur électrique",
+        "responsable automatisme",
+        "chef de projet électricité",
+        "electrical engineer"
+      ],
+      "sectors": [
+        "énergie",
+        "industrie",
+        "automobile",
+        "équipementiers",
+        "BTP"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "fr": "Génie Mécanique / Électromécanique",
+      "en": "Mechanical Engineering",
+      "keywords": [
+        "mécanique",
+        "électromécanique",
+        "maintenance industrielle",
+        "conception mécanique",
+        "SolidWorks",
+        "CATIA"
+      ],
+      "match": [
+        "m[ée]canique",
+        "[ée]lectrom[ée]canique",
+        "maintenance",
+        "conception\\s+m[ée]ca",
+        "solidworks|catia",
+        "rdm|r[ée]sistance\\s+des\\s+mat"
+      ],
+      "titles": [
+        "ingénieur maintenance",
+        "responsable méthodes",
+        "chef d'atelier",
+        "mechanical engineer",
+        "ingénieur conception"
+      ],
+      "sectors": [
+        "automobile",
+        "aéronautique",
+        "industrie",
+        "mines",
+        "cimenterie"
+      ]
+    },
+    {
+      "id": "industrial",
+      "fr": "Génie Industriel",
+      "en": "Industrial Engineering",
+      "keywords": [
+        "génie industriel",
+        "lean manufacturing",
+        "supply chain",
+        "logistique",
+        "six sigma",
+        "qualité"
+      ],
+      "match": [
+        "g[ée]nie\\s+industriel",
+        "lean",
+        "supply\\s+chain|logistique",
+        "six\\s+sigma",
+        "planification\\s+de\\s+la\\s+production",
+        "qualit[ée]"
+      ],
+      "titles": [
+        "responsable amélioration continue",
+        "supply chain manager",
+        "ingénieur méthodes",
+        "responsable qualité",
+        "industrial engineer"
+      ],
+      "sectors": [
+        "automobile",
+        "aéronautique",
+        "agroalimentaire",
+        "logistique",
+        "industrie"
+      ]
+    },
+    {
+      "id": "materials",
+      "fr": "Génie des Matériaux",
+      "en": "Materials Engineering",
+      "keywords": [
+        "matériaux",
+        "métallurgie",
+        "céramiques",
+        "polymères",
+        "corrosion"
+      ],
+      "match": [
+        "mat[ée]riaux",
+        "m[ée]tallurg",
+        "c[ée]ramique",
+        "polym[eè]re",
+        "corrosion",
+        "\\bmaterials?\\b"
+      ],
+      "titles": [
+        "ingénieur matériaux",
+        "responsable laboratoire",
+        "ingénieur métallurgie",
+        "materials engineer"
+      ],
+      "sectors": [
+        "métallurgie",
+        "sidérurgie",
+        "cimenterie",
+        "aéronautique",
+        "automobile"
+      ]
+    },
+    {
+      "id": "geo",
+      "fr": "Sciences de la Terre / Hydrogéotechnique",
+      "en": "Earth Sciences / Geotechnics",
+      "keywords": [
+        "géotechnique",
+        "hydrogéologie",
+        "géologie",
+        "géophysique",
+        "SIG",
+        "environnement"
+      ],
+      "match": [
+        "g[ée]otechni",
+        "hydrog[ée]olog",
+        "g[ée]ologie",
+        "g[ée]ophysique",
+        "SIG|ArcGIS|QGIS",
+        "environnement"
+      ],
+      "titles": [
+        "ingénieur géotechnicien",
+        "géologue",
+        "responsable environnement",
+        "geotechnical engineer"
+      ],
+      "sectors": [
+        "BTP",
+        "bureaux d'études",
+        "mines",
+        "eau",
+        "environnement"
+      ]
+    },
+    {
+      "id": "it",
+      "fr": "Génie Informatique",
+      "en": "Computer Engineering",
+      "keywords": [
+        "développement logiciel",
+        "Python",
+        "Java",
+        "data",
+        "machine learning",
+        "DevOps",
+        "cloud",
+        "réseaux"
+      ],
+      "match": [
+        "informatique",
+        "d[ée]veloppe(ur|ment)",
+        "\\bpython\\b|\\bjava\\b|javascript",
+        "data|machine\\s+learning|\\bIA\\b",
+        "devops|cloud|docker|kubernetes",
+        "r[ée]seaux?\\s+informatique"
+      ],
+      "titles": [
+        "CTO",
+        "responsable IT",
+        "engineering manager",
+        "talent acquisition IT",
+        "lead developer",
+        "head of data"
+      ],
+      "sectors": [
+        "ESN",
+        "banque",
+        "télécom",
+        "logiciel",
+        "conseil"
+      ]
+    }
   ]
 }

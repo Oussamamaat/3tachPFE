@@ -1,5 +1,6 @@
 import { h, call, toast } from '../dom.js';
 import { t, getLang } from '../i18n.js';
+import { chipEditor } from '../chips.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const W = { step: 0, profile: null, fields: [], cv: null, tested: {}, hw: null, llm: null, mailKind: 'ensmr' };
@@ -74,14 +75,30 @@ function stepProfile() {
     ['email', t('wz.p.email'), [inp(p.personal.email, (v) => (p.personal.email = v), 'email', 'email')]],
     ['phone', t('wz.p.phone'), [inp(p.personal.phone, (v) => (p.personal.phone = v), '+2126…')]],
     ['school', t('wz.p.school'), [inp(`${p.school.name} · ${p.school.year}`, (v) => { const [a, ...b] = v.split('·'); p.school.name = a.trim(); p.school.year = b.join('·').trim(); })]],
-    ['field', t('wz.p.field'), [h('select', { 'aria-label': t('wz.p.field'), onchange: (e) => { p.field = e.target.value; unconfirm('field'); } },
-      h('option', { value: '' }, '—'), W.fields.map((f) => h('option', { value: f.id, selected: p.field === f.id }, fieldName(f))))]],
+    ['course', t('wz.p.course'), [h('input', { type: 'text', list: 'course-list', value: p.course, placeholder: t('wz.p.course.ph'),
+      oninput: (e) => { p.course = e.target.value; unconfirmRow(e.target); }, onchange: suggestIfEmpty }),
+      h('datalist', { id: 'course-list' }, W.fields.map((f) => h('option', { value: fieldName(f) })))]],
+    ['wish', t('wz.p.wish'), [h('textarea', { rows: 2, placeholder: t('wz.p.wish.ph'), oninput: (e) => { p.wish = e.target.value; unconfirmRow(e.target); }, onchange: suggestIfEmpty }, p.wish)]],
+    ['targeting', t('wz.p.targeting'), [h('div', { class: 'stack tight-gap grow' },
+      h('p', { class: 'faint' }, t('wz.p.targeting.help')),
+      ['titles', 'sectors', 'keywords'].map((k) => chipEditor({
+        label: t(`wz.p.t.${k}`), items: p.targeting[k], placeholder: t('wz.p.t.add'),
+        onChange: (v) => { p.targeting[k] = v; W.targetEdited = true; if (p.confirmed.targeting) { p.confirmed.targeting = false; rerender(); } },
+      })),
+      h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => suggest() }, t('wz.p.suggest')))]],
     ['pfe', t('wz.p.pfe'), [h('input', { type: 'month', value: p.pfe.from, 'aria-label': t('wz.p.from'), onchange: (e) => { p.pfe.from = e.target.value; unconfirm('pfe'); } }), h('span', {}, '→'),
       h('input', { type: 'month', value: p.pfe.to, 'aria-label': t('wz.p.to'), onchange: (e) => { p.pfe.to = e.target.value; unconfirm('pfe'); } })]],
     ['regions', t('wz.p.regions'), [h('div', { class: 'inline wrap' }, ['MA', 'EU', 'GULF', 'AFRICA'].map((r) => h('label', { class: 'inline' },
       h('input', { type: 'checkbox', checked: p.regions.includes(r), onchange: (e) => { p.regions = e.target.checked ? [...p.regions, r] : p.regions.filter((x) => x !== r); unconfirm('regions'); } }), t(`region.${r}`))))]],
     ['project', t('wz.p.project'), [inp(p.featured_project, (v) => (p.featured_project = v))]],
   ];
+  // Lists come from the student's own words; "suggest" replaces them, the first fill happens on its own.
+  // Until the student edits a chip, the lists follow their course + wish; after that only the button replaces them.
+  async function suggest() {
+    p.targeting = await call('suggestTargeting', { course: p.course, wish: p.wish });
+    W.targetEdited = false; p.confirmed.targeting = false; rerender();
+  }
+  function suggestIfEmpty() { if (!W.targetEdited && (p.course || p.wish)) suggest(); }
   function inp(value, set, placeholder = '', type = 'text', key) {
     return h('input', { type, value: value || '', placeholder, oninput: (e) => { set(e.target.value); unconfirmRow(e.target); } });
   }
@@ -97,7 +114,7 @@ function stepProfile() {
       h('div', { class: 'inline gap16' },
         h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => go(1) }, t('wz.back')),
         h('button', { class: 'btn btn-primary', type: 'button', disabled: done !== rows.length, onclick: async () => {
-          try { W.profile = await call('saveProfile', { personal: p.personal, school: p.school, field: p.field, pfe: p.pfe, regions: p.regions, featured_project: p.featured_project, confirmed: p.confirmed }); go(3); } catch {}
+          try { W.profile = await call('saveProfile', { personal: p.personal, school: p.school, course: p.course, wish: p.wish, targeting: p.targeting, pfe: p.pfe, regions: p.regions, featured_project: p.featured_project, confirmed: p.confirmed }); go(3); } catch {}
         } }, t('wz.p.next'))))];
 }
 

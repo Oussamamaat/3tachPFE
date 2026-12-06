@@ -73,7 +73,7 @@ test('a real PDF is parsed in the isolated worker and fields are read without AI
   const q = quickFields(r.text, fieldPacks());
   assert.equal(q.email, 'yasmine.elfassi@example.com');
   assert.equal(q.school, 'ENSMR');
-  assert.equal(q.field, 'mineral');
+  assert.equal(q.course, 'Génie Minéral', 'closest suggestion when the CV states no "Génie …" line');
 });
 
 test('workers never inherit the full environment (only PATH and SystemRoot)', () => {
@@ -107,5 +107,9 @@ test('profile accepts only known keys, sane types and bounded sizes', () => {
   assert.equal({}.polluted, undefined);
   assert.throws(() => saveProfile({ regions: ['MARS'] }));
   assert.throws(() => saveProfile({ pfe: { from: '2027-13' } }));
-  assert.throws(() => saveProfile({ field: 'astrology' }));
+  const q = saveProfile({ course: 'x'.repeat(500), wish: 'y'.repeat(5000), targeting: { titles: Array(50).fill('t').map((s, i) => s + i), sectors: ['mines', 'mines', 42, null], evil: ['x'] } });
+  assert.equal(q.course.length, 120); assert.equal(q.wish.length, 600);
+  assert.equal(q.targeting.titles.length, 12);
+  assert.deepEqual(q.targeting.sectors, ['mines']);
+  assert.equal(q.targeting.evil, undefined);
 });
