@@ -48,6 +48,6 @@ export function render(s, { go, refresh }) {
       h('section', { class: 'card grow2', 'aria-labelledby': 'week' },
         h('h2', { id: 'week' }, t('week.title')),
         (s.events?.length
-          ? h('ul', { class: 'events' }, s.events.map((e) => h('li', {}, h('span', { class: `dot ${e.tone}` }), h('span', {}, e.text), h('span', { class: 'mono faint' }, e.when))))
+          ? h('ul', { class: 'events' }, s.events.map((e) => h('li', {}, h('span', { class: `dot ${e.tone}` }), h('span', {}, t(e.key, e.vars)), h('span', { class: 'mono faint' }, dateFmt(new Date(e.at), { weekday: 'short', day: 'numeric' })))))
           : h('p', { class: 'muted' }, t('week.empty'))))));
 }

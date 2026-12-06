@@ -262,7 +262,7 @@ export async function watch(account, { since = null } = {}) {
   const from0 = since || new Date(Math.min(...sent.map((r) => new Date(r.sentAt).getTime())) - 864e5);
   const byMsg = new Map(); const byEmail = new Map();
   for (const r of sent) { byMsg.set(r.messageId, r); if (r.followupMessageId) byMsg.set(r.followupMessageId, r); byEmail.set(r.email.toLowerCase(), r); }
-  const found = { replied: 0, auto: 0, bounced: 0, optout: 0 };
+  const found = { replied: 0, auto: 0, bounced: 0, optout: 0, repliedFrom: [] };
   const l = lists();
   const c = imap(account);
   c.on('error', () => {});
@@ -305,7 +305,7 @@ export async function watch(account, { since = null } = {}) {
             r.status = 'optout'; l.optout.push(r.email.toLowerCase(), from); found.optout++;
           } else {
             Object.assign(r, { status: 'replied', repliedAt: when, reply: { from, subject: subj.slice(0, 200), snippet: body.replace(/\s+/g, ' ').slice(0, 300) } });
-            found.replied++;
+            found.replied++; found.repliedFrom.push(r.company);
           }
         }
       } finally { lock.release(); }

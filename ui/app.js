@@ -4,12 +4,13 @@ import * as accueil from './views/accueil.js';
 import * as soon from './views/soon.js';
 import * as wizard from './views/wizard.js';
 import * as contacts from './views/contacts.js';
+import * as suivi from './views/suivi.js';
 
 const NAV = [
   ['accueil', 'M3 11l9-7 9 7M5 10v10h14V10', accueil],
   ['contacts', 'M4 6h16v12H4zM4 7l8 6 8-6', contacts, 'contacts'],
   ['offres', 'M4 8h16v11H4zM9 8V5h6v3', soon, 'offers'],
-  ['suivi', 'M4 19V5M4 19h16M8 15l4-4 3 3 5-6', soon, 'replies'],
+  ['suivi', 'M4 19V5M4 19h16M8 15l4-4 3 3 5-6', suivi, 'replies'],
   ['reglages', 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3', soon],
   ['aide', 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01', soon],
 ];

@@ -12,6 +12,7 @@ import { PROVIDERS, testLlm } from './llm.mjs';
 import { testKey } from './keys.mjs';
 import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
 import * as out from './outreach/campaign.mjs';
+import * as track from './track.mjs';
 import { log } from './audit.mjs';
 
 const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
@@ -57,7 +58,9 @@ export function createApi({ secrets, hooks = {} }) {
         approvals: { done: g.approvals_done, needed: g.approvals_needed },
         caps: g.caps,
         window: g.window,
-        counts: { applications: 0, offers: 0, ...out.counts() },
+        // replies = answers the student still has to qualify (interview or refusal)
+        counts: { applications: 0, offers: 0, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
+        events: track.events(),
         busy,
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
       };
@@ -167,6 +170,10 @@ export function createApi({ secrets, hooks = {} }) {
     // Test: up to 3 approved emails are sent to the student's own mailbox, nothing reaches companies.
     sendTest: { fn: (_a, ctx) => sendRun(ctx.actor, { redirectTo: mailAccount().user, max: 3, gap: [1, 2] }) },
     watchInbox: { fn: (_a, ctx) => job('watch', async () => { const r = await out.watch(mailAccount()); audit(ctx.actor, 'watch', r); return r; }) },
+    // ---- Tracking (Phase 3) ----
+    track: { fn: () => ({ rows: track.rows(), counts: track.counts() }) },
+    markOutcome: { fn: ({ id, outcome }, ctx) => track.markOutcome(idList([id])[0], outcome ?? null, ctx.actor) },
+
     // Called by the app's timer: inbox every run, sending when there is something due.
     autoRun: { uiOnly: true, fn: async () => {
       if (busy || !readJson('prefs.json', {}).onboarded) return { skipped: true };

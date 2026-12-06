@@ -86,6 +86,18 @@ const fr = {
   'ct.guessNote': 'Adresse devinée : elle peut être rejetée. Approuvez-la seulement si vous acceptez ce risque.',
   'ct.reply': 'Réponse', 'ct.pick': 'Choisissez un contact pour lire son email.',
   'ct.approved': '{n} email(s) approuvé(s).', 'ct.noSel': 'Cochez des emails « À relire » sans problème.',
+  'tr.eyebrow': 'Emails et candidatures, au même endroit', 'tr.filter': 'Filtrer par étape',
+  'tr.tab.all': 'Tout', 'tr.tab.reply': 'Réponses', 'tr.tab.sent': 'En attente', 'tr.tab.interview': 'Entretiens', 'tr.tab.bounced': 'Rejetés',
+  'tr.h.co': 'Entreprise', 'tr.h.route': 'Voie', 'tr.h.sent': 'Envoyé', 'tr.h.stage': 'Étape', 'tr.h.action': 'Action',
+  'tr.route.email': 'Email', 'tr.route.application': 'Candidature',
+  'tr.st.reply': 'Réponse', 'tr.st.interview': 'Entretien', 'tr.st.sent': 'Envoyé', 'tr.st.follow': 'Relancé', 'tr.st.refused': 'Refus', 'tr.st.bounced': 'Adresse rejetée', 'tr.st.optout': 'Ne plus contacter',
+  'tr.n.reply': '{from} : {subject}', 'tr.n.followed': 'Relancé le {d}', 'tr.n.followDue': 'Relance prévue le {d}', 'tr.n.auto': 'Réponse automatique reçue',
+  'tr.n.bounced': 'Adresse inexistante : contact retiré', 'tr.n.optout': 'A demandé à ne plus être contacté',
+  'tr.markInterview': 'C’est un entretien', 'tr.markRefused': 'Refus', 'tr.undo': 'Annuler', 'tr.bravo': 'Bravo. Préparez-vous.', 'tr.next': 'Plus de relance.',
+  'tr.sum.interview': '{n} entretien décroché.', 'tr.sum.interviews': '{n} entretiens décrochés.', 'tr.sum.replies': '{n} réponse(s) attendent votre lecture.', 'tr.sum.waiting': '{n} envoi(s) en attente de réponse.',
+  'tr.empty': 'Rien d’envoyé pour l’instant.', 'tr.emptyBody': 'Les emails approuvés apparaissent ici dès leur envoi, avec les réponses et les relances.',
+  'tr.foot': 'Relance unique après 4 jours ouvrés sans réponse, dans le même fil. Les adresses rejetées sont retirées, ce qui protège votre boîte.',
+  'ev.interview': 'Entretien avec {co}', 'ev.reply': 'Réponse de {co}', 'ev.bounced': 'Adresse rejetée chez {co}', 'ev.sent': '{n} email(s) envoyé(s)',
 };
 const en = {
   'nav.accueil': 'Home', 'nav.contacts': 'Contacts', 'nav.offres': 'Offers', 'nav.suivi': 'Tracking', 'nav.reglages': 'Settings', 'nav.aide': 'Help',
@@ -174,6 +186,18 @@ const en = {
   'ct.guessNote': 'Guessed address: it may bounce. Approve it only if you accept that risk.',
   'ct.reply': 'Reply', 'ct.pick': 'Pick a contact to read its email.',
   'ct.approved': '{n} email(s) approved.', 'ct.noSel': 'Tick emails marked "To review" with no problem.',
+  'tr.eyebrow': 'Emails and applications, in one place', 'tr.filter': 'Filter by stage',
+  'tr.tab.all': 'All', 'tr.tab.reply': 'Replies', 'tr.tab.sent': 'Waiting', 'tr.tab.interview': 'Interviews', 'tr.tab.bounced': 'Bounced',
+  'tr.h.co': 'Company', 'tr.h.route': 'Route', 'tr.h.sent': 'Sent', 'tr.h.stage': 'Stage', 'tr.h.action': 'Action',
+  'tr.route.email': 'Email', 'tr.route.application': 'Application',
+  'tr.st.reply': 'Reply', 'tr.st.interview': 'Interview', 'tr.st.sent': 'Sent', 'tr.st.follow': 'Followed up', 'tr.st.refused': 'Refused', 'tr.st.bounced': 'Address bounced', 'tr.st.optout': 'Do not contact',
+  'tr.n.reply': '{from}: {subject}', 'tr.n.followed': 'Followed up on {d}', 'tr.n.followDue': 'Follow-up planned on {d}', 'tr.n.auto': 'Auto-reply received',
+  'tr.n.bounced': 'Address does not exist: contact removed', 'tr.n.optout': 'Asked not to be contacted again',
+  'tr.markInterview': 'It’s an interview', 'tr.markRefused': 'Refused', 'tr.undo': 'Undo', 'tr.bravo': 'Well done. Get ready.', 'tr.next': 'No more follow-up.',
+  'tr.sum.interview': '{n} interview landed.', 'tr.sum.interviews': '{n} interviews landed.', 'tr.sum.replies': '{n} reply(ies) waiting for you.', 'tr.sum.waiting': '{n} sent, waiting for replies.',
+  'tr.empty': 'Nothing sent yet.', 'tr.emptyBody': 'Approved emails show up here as soon as they go out, with replies and follow-ups.',
+  'tr.foot': 'One follow-up after 4 working days without a reply, in the same thread. Bounced addresses are removed, which protects your mailbox.',
+  'ev.interview': 'Interview with {co}', 'ev.reply': 'Reply from {co}', 'ev.bounced': 'Address bounced at {co}', 'ev.sent': '{n} email(s) sent',
 };
 const dicts = { fr, en };
 let lang = 'fr';

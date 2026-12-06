@@ -214,3 +214,18 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .page.contacts .table td:first-child { vertical-align: middle; }
 .mono.addr { font-size: 12px; margin-bottom: 4px; word-break: break-all; }
 .nowrap { white-space: nowrap; }
+
+/* Suivi */
+.lede-small { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-2); margin: 0; }
+.segmented { display: flex; flex-wrap: wrap; width: fit-content; border: 1px solid var(--rule-strong); border-radius: 8px; overflow: hidden; background: var(--sheet); }
+.segmented button { height: 40px; padding: 0 16px; border: 0; border-right: 1px solid var(--rule); background: transparent; color: var(--ink); font: 500 13px var(--sans, Inter), sans-serif; cursor: pointer; }
+.segmented button:last-child { border-right: 0; }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.segmented .mono { font-size: 12px; opacity: .8; }
+.tr-table td { height: 56px; }
+.table th.right, .table td.right { text-align: right; }
+.tr-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding: 6px 0; }
+.tr-note { max-width: 360px; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inline.end { justify-content: flex-end; }
+.chip.wash-green { background: color-mix(in srgb, var(--green) 16%, var(--sheet)); }
+.chip.wash-clay { background: var(--clay-wash); }

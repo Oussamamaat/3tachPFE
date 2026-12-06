@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain, protocol, session, shell, Tray, Menu, nati
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { setDataDir } from '../engine/store.mjs';
+import { setDataDir, readJson } from '../engine/store.mjs';
 import { createApi, dispatch } from '../engine/api.mjs';
 import { log } from '../engine/audit.mjs';
 import { createSecrets } from './secrets.mjs';
@@ -134,7 +134,16 @@ app.whenReady().then(async () => {
   api = createApi({ secrets, hooks: { runWorker: runWorkerElectron } });
   // Background work while the app runs (or sits in the tray): read the inbox, send what the gates allow.
   if (!TEST && !process.env.TACH_SHOT) {
-    const tick = () => dispatch(api, 'autoRun', {}, 'ui').catch(() => {});
+    const tick = () => dispatch(api, 'autoRun', {}, 'ui').then((r) => {
+      // A reply is the moment that matters: tell the student even when the window is hidden in the tray.
+      const from = r?.watch?.repliedFrom || [];
+      if (from.length && Notification.isSupported()) {
+        const fr = (readJson('prefs.json', {}).lang || 'fr') === 'fr';
+        const n = new Notification({ title: fr ? 'Nouvelle réponse' : 'New reply', body: String(from.slice(0, 3).join(', ')).slice(0, 180) });
+        n.on('click', () => { win.show(); win.focus(); win.loadURL('app://ui/index.html#suivi'); });
+        n.show();
+      }
+    }).catch(() => {});
     setTimeout(tick, 60_000);
     setInterval(tick, 10 * 60_000);
   }
