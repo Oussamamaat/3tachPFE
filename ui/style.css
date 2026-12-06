@@ -79,6 +79,8 @@ ul.events li > span:nth-child(2) { flex: 1; }
 .btn:hover { border-color: var(--ink-3); color: var(--ink); }
 .btn-primary { background: var(--clay); border-color: var(--clay); color: var(--on-clay); height: 44px; padding: 0 20px; }
 .btn-primary:hover { background: var(--clay-hover); border-color: var(--clay-hover); color: var(--on-clay); }
+.btn-danger { color: var(--madder); border-color: color-mix(in srgb, var(--madder) 45%, var(--rule)); }
+.btn-danger:hover { background: var(--madder); border-color: var(--madder); color: var(--sheet); }
 .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .btn-quiet { background: none; border: 0; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); height: auto; }
 

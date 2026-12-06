@@ -11,6 +11,7 @@ import { log } from '../engine/audit.mjs';
 import { createSecrets } from './secrets.mjs';
 import { startHelper } from '../server/helper.mjs';
 import { writeHelperFiles } from '../mcp/setup.mjs';
+import { exportData, wipeData } from '../engine/mydata.mjs';
 import { runWorkerElectron } from './worker.mjs';
 import { CSP, resolveAppPath, isSafeExternal } from './security.mjs';
 
@@ -125,6 +126,8 @@ function setupIpc(secrets) {
     const { method, args } = msg || {};
     if (method === 'helper') return toggleHelper(args?.on === undefined ? !!helper : !!args.on);
     if (method === 'askClaude') return askClaude();
+    if (method === 'exportData') { const f = exportData(path.join(app.getPath('documents'), `3tachPFE-export-${new Date().toISOString().slice(0, 10)}.zip`)); shell.showItemInFolder(f); return { file: f }; }
+    if (method === 'deleteData') return deleteData();
     return dispatch(api, method, args, 'ui');
   });
   ipcMain.handle('open-external', (e, url) => {
@@ -158,6 +161,18 @@ async function askClaude() {
   p.unref();
   log('info', 'claude opened', { terminal: wt ? 'wt' : 'cmd' });
   return { ok: true };
+}
+
+// "Supprimer mes données": close everything that holds files, erase the folder, start again on the welcome screen.
+async function deleteData() {
+  await toggleHelper(false);
+  await closeBrowser();
+  await session.defaultSession.clearStorageData().catch(() => {});
+  await session.defaultSession.clearCache().catch(() => {});
+  wipeData(); // nothing is logged after this: a log line would recreate the folder
+  app.isQuitting = true;
+  if (!TEST) app.relaunch();
+  app.exit(0);
 }
 
 async function toggleHelper(on) {

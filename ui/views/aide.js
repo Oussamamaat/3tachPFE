@@ -1,4 +1,4 @@
-import { h, call } from '../dom.js';
+import { h, call, toast } from '../dom.js';
 import { t } from '../i18n.js';
 
 // The helper switch reads its real state from the main process (it is not part of status).
@@ -31,8 +31,27 @@ export function render() {
 
       h('section', { class: 'card grow2 stack', 'aria-labelledby': 'examples' },
         h('h2', { id: 'examples' }, t('aide.examples')),
-        h('ul', { class: 'events' }, ['aide.ex1', 'aide.ex2', 'aide.ex3', 'aide.ex4'].map((k) => h('li', {}, h('span', { class: 'dot' }), h('span', { class: 'serif' }, t(k)))))))].filter(Boolean));
+        h('ul', { class: 'events' }, ['aide.ex1', 'aide.ex2', 'aide.ex3', 'aide.ex4'].map((k) => h('li', {}, h('span', { class: 'dot' }), h('span', { class: 'serif' }, t(k))))))),
+
+    h('section', { class: 'card stack', 'aria-labelledby': 'mydata' },
+      h('h2', { id: 'mydata' }, t('data.title')), h('p', { class: 'muted' }, t('data.body')),
+      h('div', { class: 'inline' },
+        h('button', { class: 'btn', type: 'button', onclick: () => call('exportData').then(() => toast(t('data.exported'))).catch(() => {}) }, t('data.export')),
+        h('button', { class: 'btn btn-danger', type: 'button', onclick: confirmDelete }, t('data.delete')))),
+    ].filter(Boolean));
   if (helperOn === null) call('helper', {}).then((r) => { helperOn = r.on; draw(); }).catch(() => {});
   draw();
   return page;
+}
+
+// Erasing is final: a dialog says what goes, the student confirms, the app restarts on the welcome screen.
+function confirmDelete() {
+  const dlg = h('dialog', {},
+    h('h2', {}, t('data.confirm.title')), h('p', {}, t('data.confirm.body')),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn', type: 'button', autofocus: true, onclick: () => dlg.close() }, t('ct.cancel')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => call('deleteData').catch(() => {}) }, t('data.confirm.go'))));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
 }

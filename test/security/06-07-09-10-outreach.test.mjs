@@ -27,7 +27,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
 // ---------- 6. egress ----------
 test('egress: only net.mjs and mail.mjs open network connections', () => {
   // electron/probe.mjs is the dev-only attack probe (it tries fetch from the page on purpose) and is not packaged (see 12-package).
-  const files = [...walk(path.join(ROOT, 'engine')), ...walk(path.join(ROOT, 'electron')), ...walk(path.join(ROOT, 'server'))].filter((f) => f.endsWith('.mjs') && !f.endsWith('probe.mjs'));
+  const files = [...walk(path.join(ROOT, 'engine')), ...walk(path.join(ROOT, 'electron')), ...walk(path.join(ROOT, 'server')), ...walk(path.join(ROOT, 'mcp'))].filter((f) => f.endsWith('.mjs') && !f.endsWith('probe.mjs'));
   const allowed = { 'net.mjs': true, 'mail.mjs': true };
   const bad = [];
   for (const f of files) {
@@ -35,7 +35,9 @@ test('egress: only net.mjs and mail.mjs open network connections', () => {
     const base = path.basename(f);
     // (?<![.\w]) : imapflow's client.fetch() reads mail through mail.mjs, it is not an HTTP request
     for (const re of [/(?<![.\w])fetch\(/, /\bhttps?\.(request|get)\(/, /\bnet\.connect\(/, /\btls\.connect\(/, /new WebSocket\(/, /\bXMLHttpRequest\b/]) {
-      if (re.test(src) && !(allowed[base] && path.dirname(f).endsWith('engine'))) bad.push(`${path.relative(ROOT, f)} ${re}`);
+      // mcp/server.mjs relays to the app's own helper and refuses any host but 127.0.0.1
+      const loopbackOnly = base === 'server.mjs' && path.dirname(f).endsWith('mcp') && src.includes("u.hostname !== '127.0.0.1'");
+      if (re.test(src) && !loopbackOnly && !(allowed[base] && path.dirname(f).endsWith('engine'))) bad.push(`${path.relative(ROOT, f)} ${re}`);
     }
   }
   // server/helper.mjs listens on loopback (http.createServer), it does not connect out
