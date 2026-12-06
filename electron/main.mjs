@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { setDataDir, readJson } from '../engine/store.mjs';
 import { createApi, dispatch } from '../engine/api.mjs';
+import { closeBrowser } from '../engine/apply/browser.mjs';
 import { log } from '../engine/audit.mjs';
 import { createSecrets } from './secrets.mjs';
 import { startHelper } from '../server/helper.mjs';
@@ -136,6 +137,8 @@ app.whenReady().then(async () => {
     // The engine already checked the offer URL against the egress allowlist; https only here too.
     openExternal: (url) => { if (/^https:\/\//.test(url)) shell.openExternal(url); },
     showFolder: (d) => { shell.openPath(d); },
+    // A form waits for the student (CAPTCHA, sign-in, missing answer): tell them even if the window is in the tray.
+    notify: (title, why) => { if (Notification.isSupported()) new Notification({ title: String(title).slice(0, 80), body: ({ captcha: 'Un captcha vous attend dans Edge.', 'sign-in': 'Connectez-vous dans la fenêtre Edge.', missing: 'Quelques réponses manquent.', 'no-form': 'Formulaire introuvable : à vous.' })[why] || 'Une candidature vous attend.' }).show(); },
   } });
   // Background work while the app runs (or sits in the tray): read the inbox, send what the gates allow.
   if (!TEST && !process.env.TACH_SHOT) {
@@ -168,6 +171,6 @@ app.whenReady().then(async () => {
   }
 });
 
-app.on('before-quit', async () => { app.isQuitting = true; if (helper) await helper.close(); });
+app.on('before-quit', async () => { app.isQuitting = true; closeBrowser(); if (helper) await helper.close(); });
 app.on('second-instance', () => { win?.show(); win?.focus(); });
 app.on('window-all-closed', () => { if (!tray) app.quit(); });

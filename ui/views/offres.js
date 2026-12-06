@@ -79,7 +79,9 @@ function aside(o) {
   const primary = done ? null
     : !o.letter ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('packet', 'buildPacket', { id: o.id }, 'of.built') }, t(ui.busy === 'packet' ? 'of.building' : 'of.build'))
     : o.email ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: async () => { if (await run('email', 'emailOffer', { id: o.id }, 'of.emailed')) ctx.go('contacts'); } }, t('of.email'))
-    : h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => call('openOffer', { id: o.id }) }, t('of.open'));
+    : o.fill?.state === 'ready' ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => send(o) }, t(ui.busy === 'submit' ? 'of.sending' : 'of.send'))
+    : o.fill?.state === 'closed' ? null
+    : h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('fill', 'fillOffer', { id: o.id }, 'of.filled') }, t(ui.busy === 'fill' ? 'of.filling' : o.fill ? 'of.refill' : 'of.fill'));
   return h('aside', { class: 'card ct-preview', 'aria-label': t('of.packet') },
     h('div', {}, h('div', { class: 'eyebrow' }, t('of.packetFrom', { s: o.source })), h('h2', {}, o.title),
       h('div', { class: 'muted' }, [o.company, o.location, posted].filter(Boolean).join(' · '))),
@@ -87,10 +89,35 @@ function aside(o) {
     h('div', { class: 'strong' }, t('of.checks')),
     h('ul', { class: 'checks' }, checks.map(([ok, text]) => h('li', {}, h('span', { class: ok ? 'ok-text' : 'warn-text' }, ok ? '✓' : '!'), ' ', text))),
     o.email && !done ? h('div', { class: 'banner' }, t('of.hasEmail', { e: o.email })) : null,
+    !o.email && !done && o.fill ? fillPanel(o) : null,
     h('div', { class: 'inline wrap' }, primary,
       o.letter && !done && !o.email ? h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => run('applied', 'markApplied', { id: o.id }, 'of.marked') }, t('of.markApplied')) : null,
       o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }) }, t('of.folder')) : null,
-      o.email && !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }) }, t('of.see')) : null,
+      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }) }, t('of.see')) : null,
       !done ? h('button', { class: 'btn btn-quiet', type: 'button', disabled: busy, onclick: () => run('dismiss', 'dismissOffer', { id: o.id, on: o.status !== 'dismissed' }) }, t(o.status === 'dismissed' ? 'of.restore' : 'of.dismiss')) : null),
     h('p', { class: 'faint' }, t(o.email ? 'of.footEmail' : 'of.foot')));
+}
+
+// What the form fill left: the fields the student answers here (saved and reused on every later form), or what to do in Edge.
+function fillPanel(o) {
+  const f = o.fill;
+  if (f.state === 'ready') return h('div', { class: 'banner' }, h('b', {}, t('of.readyTitle', { n: f.fields || 0 })), h('div', {}, t('of.readyBody')),
+    o.approved ? h('div', { class: 'faint' }, t('of.approvedNote')) : null);
+  if (f.state === 'closed') return h('div', { class: 'banner warn' }, t('of.closed'));
+  if (f.reason !== 'missing') return h('div', { class: 'banner warn' }, t(`of.why.${f.reason}`) === `of.why.${f.reason}` ? String(f.reason || '') : t(`of.why.${f.reason}`));
+  const inputs = f.missing.map((m) => ({ m, el: h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
+  return h('div', { class: 'banner warn stack' }, h('b', {}, t('of.missing', { n: f.missing.length })),
+    inputs.map(({ m, el }) => h('label', { class: 'field' }, h('span', {}, m.label), el)),
+    h('div', { class: 'inline wrap' },
+      h('button', { class: 'btn', type: 'button', disabled: !!ui.busy, onclick: async () => {
+        for (const { m, el } of inputs) if (el.value.trim()) await call('answerField', { id: o.id, label: m.label, value: el.value.trim() });
+        await run('fill', 'fillOffer', { id: o.id }, 'of.filled');
+      } }, t('of.saveRefill'))),
+    h('div', { class: 'faint' }, t('of.missingNote')));
+}
+
+async function send(o) {
+  if (!o.approved) { try { await call('approveApplication', { id: o.id }); } catch { return; } }
+  const r = await run('submit', 'submitApplication', { id: o.id });
+  if (r) toast(t(`of.res.${r.state}`, { r: (r.reasons || []).map((x) => t(`of.gate.${x}`)).join(', ') || r.reason || '' }));
 }

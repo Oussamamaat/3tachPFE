@@ -19,6 +19,8 @@ import { isAllowed } from './net.mjs';
 import { harvest as harvestRun, offers as offersList } from './apply/harvest.mjs';
 import { buildPacket, packetDir } from './apply/packet.mjs';
 import * as apps from './apply/applications.mjs';
+import * as run from './apply/run.mjs';
+import { saveLearned, learned } from './apply/answers.mjs';
 
 const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
 
@@ -214,6 +216,20 @@ export function createApi({ secrets, hooks = {} }) {
     markApplied: { fn: ({ id }, ctx) => apps.markApplied(id, ctx.actor) },
     dismissOffer: { fn: ({ id, on }, ctx) => apps.dismiss(id, ctx.actor, on !== false) },
     emailOffer: { fn: ({ id }, ctx) => apps.emailOffer(id, profile.getProfile(), { llmCfg: optLlm(), actor: ctx.actor }) },
+    // ---- Auto-apply (Phase 4b): fill the form in the app's Edge, the student completes what is missing, gated submit ----
+    fillOffer: { fn: ({ id }, ctx) => job('fill', () => run.fillOffer(apps.getOffer(id).id, { profile: profile.getProfile(), llmCfg: optLlm(), actor: ctx.actor,
+      notify: (why) => hooks.notify?.(apps.getOffer(id).company, why) })) },
+    // An answer the student gives once (date of birth, nationality…), reused on every later form with the same question.
+    answerField: { fn: ({ id, label, value }, ctx) => {
+      const o = apps.getOffer(id);
+      if (typeof label !== 'string' || label.length > 400 || (value !== null && (typeof value !== 'string' || value.length > 2000))) throw new Error('bad answer');
+      const r = saveLearned(label, o.region, value);
+      audit(ctx.actor, 'answer', { offer: id });
+      return r;
+    } },
+    savedAnswers: { fn: () => learned() },
+    approveApplication: { fn: ({ id }, ctx) => run.approveOffer(apps.getOffer(id).id, ctx.actor) },
+    submitApplication: { fn: ({ id, batch }, ctx) => job('submit', () => run.submitOffer(apps.getOffer(id).id, { actor: ctx.actor, batch: typeof batch === 'string' ? batch.slice(0, 60) : null })) },
 
     // Called by the app's timer: inbox every run, sending when there is something due.
     autoRun: { uiOnly: true, fn: async () => {

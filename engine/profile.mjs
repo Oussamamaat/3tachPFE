@@ -12,7 +12,7 @@ export const REGIONS = ['MA', 'EU', 'GULF', 'AFRICA'];
 
 export function empty() {
   return {
-    personal: { first_name: '', last_name: '', email: '', phone: '' },
+    personal: { first_name: '', last_name: '', email: '', phone: '', city: '', linkedin: '' },
     school: { name: 'ENSMR', year: '3e année, ingénieur d’État' },
     course: '',          // the student's own words: "Génie des Procédés", "Génie Minéral option Valorisation"…
     wish: '',            // what they want: "je veux travailler dans les mines, traitement du minerai"

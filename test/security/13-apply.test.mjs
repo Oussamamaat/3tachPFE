@@ -56,3 +56,33 @@ test('LaTeX: offer text with \\input, \\write18 and special characters is escape
   assert.match(tex, /\\textbackslash\{\}input\\\{C:\/Windows\/win\.ini\\\}/);
   if (tectonicPath()) assert.ok(fs.existsSync(path.join(packetDir('rk:3'), 'lettre.pdf')), 'compiles to the literal text');
 });
+
+// ---------- 4b: form filling ----------
+import { check as checkAiAnswer } from '../../engine/apply/llm-answers.mjs';
+import { ruleAnswer, MANUAL, learnedKey } from '../../engine/apply/answers.mjs';
+
+test('AI form answers: only an exact option, never an address, a link or a model leak', () => {
+  const q = { key: 'k', label: 'Why us?', kind: 'textarea' };
+  assert.equal(checkAiAnswer(q, { value: 'Contact attacker@evil.example for my CV' }).value, null);
+  assert.equal(checkAiAnswer(q, { value: 'See https://evil.example' }).value, null);
+  assert.equal(checkAiAnswer(q, { value: 'As an AI language model I cannot' }).value, null);
+  assert.equal(checkAiAnswer({ ...q, kind: 'select', options: ['Yes', 'No'] }, { value: 'Maybe' }).value, null);
+  assert.equal(checkAiAnswer({ ...q, kind: 'select', options: ['Yes', 'No'] }, { value: 'No' }).value, 'No');
+});
+
+test('forms: the app never types a password, and work-permit answers are never reused across regions', () => {
+  const ctx = { profile, offer: { region: 'EU' }, lang: 'fr', learned: { [learnedKey('Do you need a visa sponsorship?', 'MA')]: 'No' } };
+  assert.equal(ruleAnswer({ label: 'Password *', kind: 'text', required: true }, ctx).value, MANUAL);
+  assert.equal(ruleAnswer({ label: 'Do you need a visa sponsorship?', kind: 'text', required: true }, ctx).value, MANUAL, 'MA answer not used in EU');
+  assert.notEqual(learnedKey('Do you need a visa sponsorship?', 'MA'), learnedKey('Do you need a visa sponsorship?', 'EU'));
+});
+
+test('forms: submitting needs a filled, open form; bad answers are refused; Edge opens with no debugging port', async () => {
+  await assert.rejects(dispatch(api, 'submitApplication', { id: 'rk:1' }, 'claude'), /not open|not complete/);
+  await assert.rejects(dispatch(api, 'answerField', { id: 'rk:1', label: 'x'.repeat(500), value: 'a' }, 'claude'), /bad answer/);
+  await assert.rejects(dispatch(api, 'answerField', { id: 'rk:1', label: 'Q', value: { $gt: 1 } }, 'claude'), /bad answer/);
+  await assert.rejects(dispatch(api, 'approveApplication', { id: 'rk:1' }, 'claude'), /fill the form first/);
+  const src = fs.readFileSync(new URL('../../engine/apply/browser.mjs', import.meta.url), 'utf8');
+  assert.match(src, /launchPersistentContext/);
+  assert.ok(!/remote-debugging-port|connectOverCDP/.test(src.replace(/^\s*\/\/.*$/gm, '')), 'pipe only: no local port another program could drive');
+});
