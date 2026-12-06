@@ -12,7 +12,7 @@ import { startHelper } from '../../server/helper.mjs';
 import { TOOLS, runMcp, wrapUntrusted } from '../../mcp/server.mjs';
 import { claudeSettings, writeHelperFiles, READ_ONLY } from '../../mcp/setup.mjs';
 import { readAudit } from '../../engine/audit.mjs';
-import { ROOT, tmp } from './helpers.mjs';
+import { ROOT, tmp, ELECTRON } from './helpers.mjs';
 
 const api = createApi({ secrets: { has: () => false, get: () => null, set() {}, del() {} } });
 let h, helperFile;
@@ -106,7 +106,7 @@ test('Claude Code settings: read-only tools pre-allowed; send, submit, approve, 
 });
 
 test('the app exe itself serves MCP over stdio (--mcp), relaying to the helper', async () => {
-  const electron = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+  const electron = ELECTRON;
   const p = spawn(electron, [ROOT, '--mcp', helperFile], { stdio: ['pipe', 'pipe', 'ignore'], env: { ...process.env, ELECTRON_ENABLE_LOGGING: '' } });
   let buf = '';
   const got = new Promise((resolve, reject) => {

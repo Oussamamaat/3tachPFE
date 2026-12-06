@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { setDataDir, writeJson, dir } from '../../engine/store.mjs';
 import { exportData, wipeData, STUDENT_DATA } from '../../engine/mydata.mjs';
-import { ROOT, tmp } from './helpers.mjs';
+import { ROOT, tmp, ELECTRON } from './helpers.mjs';
 
 const CANARY = 'CANARYwipe0011aabbccddeeff';
 const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : [];
@@ -50,7 +50,7 @@ test('the app\'s delete button path: Edge and helper closed, folder erased, noth
   const d = path.join(base, 'data'); fill(d);
   const evalFile = path.join(base, 'delete.js');
   fs.writeFileSync(evalFile, "window.tach.call('helper', { on: true }).then(() => window.tach.call('deleteData'))");
-  const electron = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
+  const electron = ELECTRON;
   const r = spawnSync(electron, ['.'], { cwd: ROOT, timeout: 60000,
     env: { ...process.env, TACH_TEST: '1', TACH_DATA_DIR: d, TACH_SHOT: path.join(base, 'shot.png'), TACH_EVAL: evalFile, ELECTRON_ENABLE_LOGGING: '' } });
   assert.notEqual(r.error?.code, 'ETIMEDOUT', 'the app quit after deleting');
