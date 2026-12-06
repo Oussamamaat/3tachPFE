@@ -7,6 +7,7 @@ import { createApi, dispatch } from '../engine/api.mjs';
 import { log } from '../engine/audit.mjs';
 import { createSecrets } from './secrets.mjs';
 import { startHelper } from '../server/helper.mjs';
+import { runWorkerElectron } from './worker.mjs';
 import { CSP, resolveAppPath, isSafeExternal } from './security.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,6 +85,7 @@ function createWindow() {
   if (process.env.TACH_PROBE && !app.isPackaged) import('./probe.mjs').then((p) => p.runProbe(win, process.env.TACH_PROBE));
   // Dev only: TACH_SHOT=file.png captures the window and quits (used by the screen checks).
   if (process.env.TACH_SHOT && !app.isPackaged) win.webContents.once('did-finish-load', () => setTimeout(async () => {
+    if (process.env.TACH_EVAL) { await win.webContents.executeJavaScript(fs.readFileSync(process.env.TACH_EVAL, 'utf8')).catch((e) => console.error(e)); await new Promise((r) => setTimeout(r, 1500)); }
     fs.writeFileSync(process.env.TACH_SHOT, (await win.webContents.capturePage()).toPNG());
     app.isQuitting = true; app.quit();
   }, 1500));
@@ -129,7 +131,7 @@ async function toggleHelper(on) {
 app.whenReady().then(async () => {
   setDataDir(app.getPath('userData'));
   const secrets = createSecrets();
-  api = createApi({ secrets });
+  api = createApi({ secrets, hooks: { runWorker: runWorkerElectron } });
   hardenSessions();
   protocol.handle('app', serveApp);
   setupIpc(secrets);

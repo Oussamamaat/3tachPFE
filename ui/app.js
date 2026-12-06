@@ -2,6 +2,7 @@ import { h, icon, call } from './dom.js';
 import { t, setLang, getLang } from './i18n.js';
 import * as accueil from './views/accueil.js';
 import * as soon from './views/soon.js';
+import * as wizard from './views/wizard.js';
 
 const NAV = [
   ['accueil', 'M3 11l9-7 9 7M5 10v10h14V10', accueil],
@@ -21,7 +22,7 @@ export async function refresh() {
 }
 
 export function go(route) {
-  state.route = NAV.some(([id]) => id === route) ? route : 'accueil';
+  state.route = route === 'setup' || NAV.some(([id]) => id === route) ? route : 'accueil';
   const swap = () => render();
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
   else swap();
@@ -42,10 +43,16 @@ function sidebar(s) {
           h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }); refresh(); } }, l.toUpperCase())]))));
 }
 
-export function render() {
+let wizardLoaded = false;
+export async function render() {
   const s = state.status;
-  const view = NAV.find(([id]) => id === state.route)[2];
   const root = document.getElementById('root');
+  if (!s.onboarded || state.route === 'setup') {
+    if (!wizardLoaded) { await wizard.load(); wizardLoaded = true; }
+    root.replaceChildren(wizard.render(s, { go, refresh, rerender: render }));
+    return;
+  }
+  const view = NAV.find(([id]) => id === state.route)[2];
   root.replaceChildren(h('div', { class: 'app' },
     sidebar(s),
     h('main', { class: 'main', id: 'main' }, h('div', { class: 'drag' }), view.render(s, { go, refresh, route: state.route }))));

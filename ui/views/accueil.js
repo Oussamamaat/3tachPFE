@@ -3,7 +3,7 @@ import { t, dateFmt } from '../i18n.js';
 
 function nextStep(s) {
   const c = s.counts;
-  if (!s.onboarded) return ['setup', {}, 'reglages'];
+  if (!s.onboarded || !s.mailbox || !s.secrets.serper) return ['setup', {}, 'setup'];
   if (c.replies > 0) return ['replies', { n: c.replies }, 'suivi'];
   if (c.contacts === 0) return ['contacts', {}, 'contacts'];
   if (s.approvals.done < s.approvals.needed) return ['approve', { n: s.approvals.needed - s.approvals.done }, 'contacts'];
