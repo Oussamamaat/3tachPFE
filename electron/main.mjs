@@ -226,7 +226,7 @@ app.whenReady().then(async () => {
   if (app.isPackaged && !TEST) {
     try {
       const { default: updater } = await import('electron-updater');
-      updater.autoUpdater.checkForUpdatesAndNotify().catch((e) => log('warn', 'update check failed', { e: e.message }));
+      updater.autoUpdater.checkForUpdatesAndNotify().catch((e) => log('warn', 'update check failed', { e: String(e.message).split('\n')[0].slice(0, 160) }));
     } catch (e) { log('warn', 'updater unavailable', { e: e.message }); }
   }
 });

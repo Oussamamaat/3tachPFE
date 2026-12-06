@@ -1,5 +1,6 @@
 import { h, call, toast } from '../dom.js';
-import { t } from '../i18n.js';
+import { t, getLang } from '../i18n.js';
+import { GUIDES } from '../guides.js';
 
 // The helper switch reads its real state from the main process (it is not part of status).
 let helperOn = null, missing = false;
@@ -33,6 +34,10 @@ export function render() {
         h('h2', { id: 'examples' }, t('aide.examples')),
         h('ul', { class: 'events' }, ['aide.ex1', 'aide.ex2', 'aide.ex3', 'aide.ex4'].map((k) => h('li', {}, h('span', { class: 'dot' }), h('span', { class: 'serif' }, t(k))))))),
 
+    h('section', { class: 'card stack', 'aria-labelledby': 'guides' },
+      h('h2', { id: 'guides' }, t('aide.guides')),
+      h('ul', { class: 'events' }, GUIDES.map((g) => h('li', {}, h('span', { class: 'dot' }),
+        h('button', { class: 'btn-quiet', type: 'button', onclick: () => openGuide(g) }, g[getLang()].title))))),
     h('section', { class: 'card stack', 'aria-labelledby': 'mydata' },
       h('h2', { id: 'mydata' }, t('data.title')), h('p', { class: 'muted' }, t('data.body')),
       h('div', { class: 'inline' },
@@ -51,6 +56,18 @@ function confirmDelete() {
     h('div', { class: 'actions' },
       h('button', { class: 'btn', type: 'button', autofocus: true, onclick: () => dlg.close() }, t('ct.cancel')),
       h('button', { class: 'btn btn-danger', type: 'button', onclick: () => call('deleteData').catch(() => {}) }, t('data.confirm.go'))));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+}
+
+function openGuide(g) {
+  const { title, steps } = g[getLang()];
+  const dlg = h('dialog', { class: 'drawer' },
+    h('h2', {}, title),
+    h('ol', { class: 'steps' }, steps.map((x) => h('li', {}, x))),
+    g.links.length ? h('div', { class: 'inline' }, g.links.map(([label, url]) => h('button', { class: 'btn', type: 'button', onclick: () => window.tach.openExternal(url) }, label))) : null,
+    h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', autofocus: true, onclick: () => dlg.close() }, t('aide.close'))));
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg);
   dlg.showModal();

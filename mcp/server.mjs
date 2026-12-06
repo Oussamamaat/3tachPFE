@@ -56,7 +56,7 @@ export function wrapUntrusted(value) {
 
 function post(helperFile, method, args) {
   let info;
-  try { info = JSON.parse(fs.readFileSync(helperFile, 'utf8')); } catch { throw new Error('3tachPFE is not running, or the Claude helper is off: open the app and turn on "Assistant Claude" in Aide.'); }
+  try { info = JSON.parse(fs.readFileSync(helperFile, 'utf8')); } catch { throw new Error('3tachPFE is not running, or the Claude helper is off: open the app, go to Aide and click "Ouvrir Claude" (or turn on the access switch there).'); }
   const u = new URL(info.url);
   if (u.hostname !== '127.0.0.1' || u.protocol !== 'http:') throw new Error('helper address must be 127.0.0.1');
   const body = JSON.stringify(args ?? {});

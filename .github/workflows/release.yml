@@ -1,0 +1,37 @@
+# A tag v1.2.3 builds the installer, runs every test against it, then publishes a GitHub Release.
+# The installed apps update themselves from it (electron-updater reads latest.yml and checks the sha512).
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tag matches package.json version
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} but package.json says $v" }
+      - run: npm ci
+      - name: Tectonic (LaTeX compiler, checked by hash)
+        shell: pwsh
+        run: ./build/get-tectonic.ps1
+      - run: npm test
+      - run: npm run dist -- --publish never
+      - run: npm run test:security
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          gh release create "${{ github.ref_name }}" --title "3tachPFE $v" --notes-file RELEASE_NOTES.md `
+            "dist/3tachPFE-Setup-$v.exe" "dist/3tachPFE-Setup-$v.exe.blockmap" dist/latest.yml

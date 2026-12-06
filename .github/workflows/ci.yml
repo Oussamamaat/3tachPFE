@@ -1,0 +1,24 @@
+# Every push and pull request: unit tests, the security suite and a packaged build (fuses, archive contents).
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tectonic (LaTeX compiler, checked by hash)
+        shell: pwsh
+        run: ./build/get-tectonic.ps1
+      - run: npm test
+      - run: npm run dist -- --publish never
+      - run: npm run test:security

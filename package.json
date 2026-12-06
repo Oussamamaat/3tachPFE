@@ -57,6 +57,9 @@
       "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-*.woff2"
     ],
     "asar": true,
+    "asarUnpack": [
+      "node_modules/playwright-core/**"
+    ],
     "afterPack": "build/fuses.cjs",
     "win": {
       "target": "nsis",

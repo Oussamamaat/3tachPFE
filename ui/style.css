@@ -243,3 +243,5 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .strong { font-weight: 600; font-size: 13px; }
 .clip-4 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+dialog ol.steps { gap: 12px; margin: 18px 0; line-height: 1.55; }
+dialog .inline { flex-wrap: wrap; }
