@@ -74,6 +74,11 @@ export function quickFields(text, fieldPacks = []) {
   // Course: the "Génie …" line the CV states, else the closest preset name (only a suggestion to edit).
   const stated = (text.match(/G[ée]nie\s+(des?\s+|de\s+l.|du\s+)?[A-ZÉa-zéèêàç-]+(\s+(et|&)\s+[A-ZÉa-zéèêàç-]+)?/) || [])[0] || '';
   let course = stated.trim();
+  // Headline or profile wording: "Élève-ingénieur en Maintenance industrielle", "spécialisé en …", "filière …".
+  if (!course) {
+    const m = text.match(/(?:[ée]l[èe]ve[\s-]*ing[ée]nieure?|sp[ée]cialis[ée]e?|fili[èe]re|option)\s*(?:en|:)?\s+([\p{L}' -]{4,60}?)(?=[\n.,;·|(]|$)/iu);
+    if (m) course = sentenceCase(m[1]);
+  }
   if (!course) {
     let best = 0;
     for (const p of fieldPacks) {
@@ -81,8 +86,21 @@ export function quickFields(text, fieldPacks = []) {
       if (n > best) { best = n; course = p.fr; }
     }
   }
-  const projIdx = lines.findIndex((l) => /^(projets?|exp[ée]riences?|stages?|projects?|experience)\b/i.test(l));
-  const project = projIdx >= 0 ? (lines.slice(projIdx + 1).find((l) => l.length > 15) || '') : '';
+  // What they look for, without the "Recherche d'un stage PFE en 2027 en" lead-in: "maintenance, fiabilité ou méthodes".
+  const wish = ((text.match(/(?:je\s+)?recherch\w*\s+(?:d.un|un)\s+stage[^\n.]*(?:\n[^\n.]{0,120})?/i) || [])[0] || '')
+    .replace(/\s+/g, ' ').trim()
+    .replace(/^(?:je\s+)?recherch\w*\s+(?:d.un|un)\s+stage(?:\s+(?:de\s+fin\s+d.[ée]tudes|pfe|de\s+\d+\s+(?:à\s+\d+\s+)?mois))*(?:\s+(?:en|dès|à partir de)\s+(?:\w+\s+)?20\d\d)?\s*(?:,\s*)?(?:en|dans|sur)?\s*/i, '');
+  const city = (text.match(/\b([A-ZÀ-Ý][\p{L}-]+(?:[ -][A-ZÀ-Ý][\p{L}-]+)?),\s*(?:Maroc|Morocco)\b/u) || [])[1] || '';
+  const linkedin = (text.match(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[\w%-]+/i) || [])[0] || '';
+  // First entry under a section heading (a short line that is only the heading), e.g. "EXPÉRIENCES INDUSTRIELLES".
+  const projIdx = lines.findIndex((l) => l.length < 45 && /^(projets?|exp[ée]riences?|stages?|projects?|experiences?)(\s+[\p{L}]+)?\s*:?$/iu.test(l));
+  const project = projIdx >= 0 ? (lines.slice(projIdx + 1).find((l) => l.length > 15 && !/@|\+?\d[\d\s]{7,}/.test(l)) || '') : '';
   const [first, ...rest] = nameLine.split(/\s+/);
-  return { first_name: first || '', last_name: rest.join(' '), email, phone, school, course, project: project.slice(0, 160) };
+  return { first_name: first || '', last_name: rest.join(' '), email, phone, school, course, wish: wish.slice(0, 300), city, linkedin, project: project.slice(0, 160) };
+}
+
+// "MAINTENANCE INDUSTRIELLE" → "Maintenance industrielle"; mixed case is kept as written.
+function sentenceCase(s) {
+  const t = s.trim();
+  return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t;
 }

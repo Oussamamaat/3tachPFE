@@ -20,11 +20,11 @@ function head(i, title, lede) {
     h('div', { class: 'eyebrow' }, t('wz.stepOf', { n: ROMAN[i] })), h('h1', {}, title), lede ? h('p', { class: 'muted' }, lede) : null);
 }
 
-function foot({ back = true, next, label, enabled = true, skip }) {
+function foot({ back = true, next, label, enabled = true, skip, skipLabel }) {
   return h('div', { class: 'wiz-foot' },
     back && W.step > 0 ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => go(W.step - 1) }, t('wz.back')) : h('span'),
     h('div', { class: 'inline gap16' },
-      skip ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: skip }, t('wz.later')) : null,
+      skip ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: skip }, skipLabel || t('wz.later')) : null,
       h('button', { class: 'btn btn-primary', type: 'button', disabled: !enabled, onclick: next }, label)));
 }
 
@@ -48,14 +48,14 @@ function stepLang(ctx) {
 function stepCv() {
   const input = h('input', { type: 'file', id: 'cvfile', accept: '.tex,.pdf,.docx', class: 'visually-hidden', onchange: async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    msg.replaceChildren(status(null, t('wz.cv.reading')));
+    msg.replaceChildren(status(null, t(W.tested.llm ? 'wz.cv.readingAi' : 'wz.cv.reading')));
     try {
       const r = await call('importCv', { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
-      W.cv = { name: f.name, type: r.type, adaptable: r.adaptable }; W.profile = r.profile; rerender();
+      W.cv = { name: f.name, type: r.type, adaptable: r.adaptable, ai: r.ai, aiError: r.aiError }; W.profile = r.profile; rerender();
     } catch { msg.replaceChildren(status(false, t('wz.cv.failed'))); }
   } });
   const msg = h('div');
-  return [head(1, t('wz.cv.title'), t('wz.cv.lede')),
+  return [head(2, t('wz.cv.title'), t('wz.cv.lede')),
     h('label', { class: 'dropzone', for: 'cvfile' }, input,
       h('b', {}, t('wz.cv.pick')), h('span', { class: 'muted' }, t('wz.cv.types'))),
     msg,
@@ -63,7 +63,8 @@ function stepCv() {
       h('b', { class: 'mono' }, W.cv.name),
       h('span', { class: 'grow' }, t(W.cv.adaptable ? 'wz.cv.tex' : 'wz.cv.asis'))) : null,
     W.cv && !W.cv.adaptable ? h('p', { class: 'faint' }, t('wz.cv.overleaf')) : null,
-    foot({ next: () => go(2), label: t('wz.cv.next'), enabled: !!W.cv })];
+    W.cv && W.cv.ai !== undefined ? h('p', { class: W.cv.ai ? 'muted' : 'faint' }, W.cv.ai ? t('wz.cv.filledAi') : W.cv.aiError ? t('wz.cv.filledNoAiErr') : t('wz.cv.filledNoAi')) : null,
+    foot({ next: () => go(3), label: t('wz.cv.next'), enabled: !!W.cv })];
 }
 
 // III. Profile + field
@@ -105,16 +106,16 @@ function stepProfile() {
   function unconfirmRow(el) { const k = el.closest('li').dataset.key; unconfirm(k); }
   function unconfirm(k) { if (p.confirmed[k]) { p.confirmed[k] = false; rerender(); } }
   const done = rows.filter(([k]) => p.confirmed[k]).length;
-  return [head(2, t('wz.p.title'), t('wz.p.lede')),
+  return [head(3, t('wz.p.title'), t('wz.p.lede')),
     h('ul', { class: 'confirm-list' }, rows.map(([k, label, controls]) => h('li', { 'data-key': k },
       h('span', { class: 'lbl' }, label), h('span', { class: 'grow inline wrap' }, controls),
       h('button', { type: 'button', class: `btn confirm ${p.confirmed[k] ? 'is-ok' : ''}`, 'aria-pressed': String(!!p.confirmed[k]),
         onclick: () => { p.confirmed[k] = !p.confirmed[k]; rerender(); } }, p.confirmed[k] ? `✓ ${t('wz.p.confirmed')}` : t('wz.p.confirm'))))),
     h('div', { class: 'wiz-foot' }, h('span', { class: 'muted' }, t('wz.p.count', { n: done, total: rows.length })),
       h('div', { class: 'inline gap16' },
-        h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => go(1) }, t('wz.back')),
+        h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => go(2) }, t('wz.back')),
         h('button', { class: 'btn btn-primary', type: 'button', disabled: done !== rows.length, onclick: async () => {
-          try { W.profile = await call('saveProfile', { personal: p.personal, school: p.school, course: p.course, wish: p.wish, targeting: p.targeting, pfe: p.pfe, regions: p.regions, featured_project: p.featured_project, confirmed: p.confirmed }); go(3); } catch {}
+          try { W.profile = await call('saveProfile', { personal: p.personal, school: p.school, course: p.course, wish: p.wish, targeting: p.targeting, pfe: p.pfe, regions: p.regions, featured_project: p.featured_project, confirmed: p.confirmed }); go(4); } catch {}
         } }, t('wz.p.next'))))];
 }
 
@@ -134,7 +135,7 @@ function stepMail() {
       rerender();
     } catch { msg.replaceChildren(status(false, t('wz.m.fail'))); }
   };
-  return [head(3, t('wz.m.title'), t('wz.m.lede')),
+  return [head(4, t('wz.m.title'), t('wz.m.lede')),
     h('div', { class: 'choices', role: 'radiogroup', 'aria-label': t('wz.m.title') },
       [['ensmr', t('wz.m.ensmr'), t('wz.m.ensmr.why'), t('wz.recommended')], ['gmail', t('wz.m.gmail'), t('wz.m.gmail.why'), '']].map(([id, title, why, tag]) =>
         h('button', { class: 'choice', type: 'button', role: 'radio', 'aria-checked': String(W.mailKind === id), onclick: () => { W.mailKind = id; W.tested.mail = undefined; rerender(); } },
@@ -147,7 +148,7 @@ function stepMail() {
         h('li', {}, t('wz.m.app2')), h('li', {}, t('wz.m.app3'))),
       h('label', { class: 'field', for: 'pw' }, t('wz.m.pw'), pw),
       h('div', { class: 'inline wrap gap14' }, h('button', { class: 'btn', type: 'button', onclick: test }, t('wz.m.test')), msg)),
-    foot({ next: () => go(4), label: t('wz.m.next'), enabled: !!W.tested.mail, skip: () => go(4) })];
+    foot({ next: () => go(5), label: t('wz.m.next'), enabled: !!W.tested.mail, skip: () => go(5) })];
 }
 
 // V. Keys
@@ -156,8 +157,8 @@ const KEYS = [
   ['qev', 'QuickEmailVerification', 'https://quickemailverification.com', 'quickemailverification.com'],
   ['hunter', 'Hunter', 'https://hunter.io', 'hunter.io'],
 ];
-function stepKeys() {
-  return [head(4, t('wz.k.title'), t('wz.k.lede')),
+function stepKeys(ctx) {
+  return [head(5, t('wz.k.title'), t('wz.k.lede')),
     KEYS.map(([id, name, url, host], i) => {
       const input = h('input', { type: 'password', autocomplete: 'off', class: 'mono grow', placeholder: t('wz.k.paste'), 'aria-label': `${t('wz.k.key')} ${name}` });
       const msg = h('span', {}, status(W.tested[id] ?? null, W.tested[id] ? t('wz.k.valid') : id === 'hunter' ? t('wz.k.optional') : t('wz.k.untested')));
@@ -178,26 +179,28 @@ function stepKeys() {
           } }, t('wz.test')), msg));
     }),
     h('p', { class: 'faint' }, t('wz.k.note')),
-    foot({ next: () => go(5), label: t('wz.k.next'), enabled: !!(W.tested.serper && W.tested.qev), skip: () => go(5) })];
+    foot({ next: () => finish(ctx), label: t('wz.l.finish'), enabled: !!(W.tested.serper && W.tested.qev), skip: () => finish(ctx) })];
 }
 
-// VI. LLM
-function stepLlm(ctx) {
-  if (!W.hw) { call('detectHardware').then((hw) => { W.hw = hw; W.llm ??= hw.suggest; rerender(); }).catch(() => { W.hw = { suggest: 'gemini' }; W.llm ??= 'gemini'; rerender(); }); }
+// II. LLM: before the CV, so the AI can fill the profile from it. Skippable: the app then reads the CV
+// without AI and writes emails from templates.
+function stepLlm() {
+  if (!W.hw) { call('detectHardware').then((hw) => { W.hw = hw; rerender(); }).catch(() => { W.hw = { suggest: 'gemini' }; rerender(); }); }
   const hw = W.hw;
   const gpuOk = hw?.suggest === 'ollama';
+  // A free online model is recommended to everyone: a local model keeps the graphics card busy for minutes.
   const opts = ['gemini', 'groq', 'openrouter', 'ollama'];
   const cur = W.llm || 'gemini';
   const key = h('input', { type: 'password', autocomplete: 'off', class: 'mono grow', 'aria-label': t(`wz.l.${cur}.key`), placeholder: t('wz.k.paste') });
-  const msg = h('span', {}, status(W.tested.llm ?? null, W.tested.llm ? t('wz.l.ok') : ''));
+  const msg = h('span', {}, status(W.tested.llm ?? null, W.tested.llm ? t('wz.l.ok') : W.llmError ? t(`wz.l.err.${W.llmError}`, { model: hw?.model || 'qwen2.5:7b' }) : ''));
   const keyUrls = { gemini: 'https://aistudio.google.com/apikey', groq: 'https://console.groq.com/keys', openrouter: 'https://openrouter.ai/keys', ollama: 'https://ollama.com/download' };
-  return [head(5, t('wz.l.title'), t('wz.l.lede')),
+  return [head(1, t('wz.l.title'), t('wz.l.lede')),
     h('div', { class: 'banner' }, h('b', {}, t('wz.l.pc')), h('span', { class: 'grow' }, !hw ? '…' : gpuOk ? t('wz.l.gpu', { gpu: hw.gpu }) : t('wz.l.nogpu'))),
     h('div', { class: 'choices', role: 'radiogroup', 'aria-label': t('wz.l.title') }, opts.map((o) => {
       const off = o === 'ollama' && !gpuOk;
       return h('button', { class: 'choice', type: 'button', role: 'radio', 'aria-checked': String(cur === o), 'aria-disabled': String(off),
         onclick: () => { if (!off) { W.llm = o; W.tested.llm = undefined; rerender(); } } },
-        h('span', { class: 'inline spread' }, h('b', {}, t(`wz.l.${o}`)), (hw?.suggest === o) ? h('span', { class: 'tag' }, t('wz.recommended')) : null),
+        h('span', { class: 'inline spread' }, h('b', {}, t(`wz.l.${o}`)), o === 'gemini' ? h('span', { class: 'tag' }, t('wz.recommended')) : null),
         h('span', { class: 'muted' }, t(`wz.l.${o}.note`)));
     })),
     cur === 'gemini' ? h('p', { class: 'warn-text' }, t('wz.l.geminiWarn')) : null,
@@ -211,16 +214,21 @@ function stepLlm(ctx) {
           if (key.value) await call('setSecret', { name: 'llm', value: key.value });
           key.value = '';
           const r = await call('testLlm');
-          W.tested.llm = r.ok; msg.replaceChildren(status(r.ok, r.ok ? t('wz.l.answered', { s: (r.ms / 1000).toFixed(1) }) : t('wz.k.refused')));
+          W.tested.llm = r.ok;
+          W.llmError = r.ok ? null : r.reason;
           rerender();
-        } catch { msg.replaceChildren(status(false, t('wz.k.refused'))); }
+        } catch { W.tested.llm = false; W.llmError = 'other'; rerender(); }
       } }, t('wz.test')), msg),
-    foot({ next: async () => {
-      await call('finishOnboarding');
-      if (W.tested.llm) call('enrichProfile').catch(() => {}); // fills experience/projects in the background
-      toast(t('wz.done'));
-      await ctx.refresh(); ctx.go('accueil');
-    }, label: t('wz.l.finish'), enabled: !!W.tested.llm })];
+    h('p', { class: 'faint' }, t('wz.l.skipNote')),
+    foot({ next: () => go(2), label: t('wz.l.next'), enabled: !!W.tested.llm,
+      skip: async () => { await call('clearLlm').catch(() => {}); W.tested.llm = false; W.llmError = null; go(2); }, skipLabel: t('wz.l.skip') })];
+}
+
+// Last step: the app is ready.
+async function finish(ctx) {
+  await call('finishOnboarding');
+  toast(t('wz.done'));
+  await ctx.refresh(); ctx.go('accueil');
 }
 
 export async function load() {
@@ -231,7 +239,7 @@ export async function load() {
 export function render(s, ctx) {
   rerender = ctx.rerender;
   if (s.mailbox) W.mailKind = s.mailbox.kind;
-  const steps = [stepLang, stepCv, stepProfile, stepMail, stepKeys, stepLlm];
+  const steps = [stepLang, stepLlm, stepCv, stepProfile, stepMail, stepKeys];
   return h('div', { class: 'wizard' }, rail(),
     h('main', { class: 'wiz-body' }, h('div', { class: 'drag' }), h('div', { class: 'wiz-page' }, steps[Math.min(W.step, steps.length - 1)](ctx))));
 }

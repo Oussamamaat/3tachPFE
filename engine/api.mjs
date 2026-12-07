@@ -104,17 +104,31 @@ export function createApi({ secrets, hooks = {} }) {
     importCv: { uiOnly: true, fn: async ({ name, bytes }) => {
       if (!hooks.runWorker) throw new Error('no worker runner');
       const r = await importCv({ name: String(name || ''), bytes }, hooks.runWorker);
+      // Fill the profile from the CV: the AI reading when a model is set up, the no-AI reading as fallback.
+      // A new CV replaces what the previous one filled; the student confirms every row on the next screen.
       const q = quickFields(r.text, profile.fieldPacks());
+      const cfg = optLlm();
+      let ai = null, aiError = null;
+      if (cfg) { try { ai = await profile.readCvWithLlm(cfg, r.text); } catch (e) { aiError = e.reason || 'other'; log('warn', 'cv ai reading failed', { e: String(e.message).slice(0, 160) }); } }
       const cur = profile.getProfile();
-      const keep = (a, b) => a || b;
+      const pick = (...v) => v.find((x) => typeof x === 'string' && x.trim()) || '';
+      const course = pick(ai?.course, q.course, cur.course);
+      const wish = pick(ai?.wish, q.wish, cur.wish);
       const p = profile.saveProfile({
-        personal: { first_name: keep(cur.personal.first_name, q.first_name), last_name: keep(cur.personal.last_name, q.last_name), email: keep(cur.personal.email, q.email), phone: keep(cur.personal.phone, q.phone) },
-        course: cur.course || q.course,
-        featured_project: cur.featured_project || q.project,
+        personal: {
+          first_name: pick(ai?.first_name, q.first_name, cur.personal.first_name), last_name: pick(ai?.last_name, q.last_name, cur.personal.last_name),
+          email: pick(ai?.email, q.email, cur.personal.email), phone: pick(ai?.phone, q.phone, cur.personal.phone),
+          city: pick(ai?.city, q.city, cur.personal.city), linkedin: pick(ai?.linkedin, q.linkedin, cur.personal.linkedin),
+        },
+        ...(pick(ai?.school_year) ? { school: { name: 'ENSMR', year: ai.school_year } } : {}),
+        course, wish,
+        targeting: (course || wish) ? await buildTargeting(course, wish) : cur.targeting,
+        featured_project: pick(ai?.featured_project, q.project, cur.featured_project),
+        ...(ai ? { experience: ai.experience || [], projects: ai.projects || [], skills: ai.skills || [], languages: ai.languages || [] } : {}),
         cv: { type: r.type, file: r.file, adaptable: r.adaptable, original: r.original },
         confirmed: {},
       });
-      return { profile: p, found: q, type: r.type, adaptable: r.adaptable };
+      return { profile: p, found: q, ai: !!ai, aiError, type: r.type, adaptable: r.adaptable };
     } },
 
     // Suggest lists from the student's own words; nothing is saved until they confirm.
@@ -133,7 +147,23 @@ export function createApi({ secrets, hooks = {} }) {
       audit(ctx.actor, 'llm', { provider });
       return { provider };
     } },
-    testLlm: { fn: () => testLlm(llmCfg()) },
+    // "Passer, sans IA": no model; the CV is read without AI and emails use templates.
+    clearLlm: { fn: (_a, ctx) => {
+      const { llm: _drop, ...prefs } = readJson('prefs.json', {});
+      writeJson('prefs.json', prefs);
+      audit(ctx.actor, 'llm', { provider: null });
+      return { ok: true };
+    } },
+    testLlm: { fn: async () => {
+      const cfg = llmCfg();
+      const r = await testLlm(cfg);
+      // The default model was gone and another one answered: keep that one.
+      if (r.ok && r.model && r.model !== cfg.model) {
+        const prefs = readJson('prefs.json', {});
+        writeJson('prefs.json', { ...prefs, llm: { ...prefs.llm, model: r.model } });
+      }
+      return r;
+    } },
     enrichProfile: { fn: () => profile.enrichWithLlm(llmCfg()) },
 
     testKey: { fn: ({ name }) => testKey(name, secrets.get(name)) },
