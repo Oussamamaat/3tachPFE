@@ -28,7 +28,7 @@ async function load() {
 
 async function run(key, method, args, done) {
   ui.busy = key; paint();
-  try { const r = await call(method, args); if (done) toast(t(done, r)); }
+  try { const r = await call(method, args); if (done) toast(t(r?.noSerper && !r.added ? 'ct.needSerper' : done, r)); }
   catch { /* toast already shown by call() */ }
   finally { ui.busy = ''; ui.rows = null; await load(); ctx.refresh(); }
 }

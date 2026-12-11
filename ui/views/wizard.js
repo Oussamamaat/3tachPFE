@@ -10,9 +10,13 @@ function rail() {
     h('div', { class: 'drag' }),
     h('div', { class: 'logo' }, h('img', { src: matchMedia('(prefers-color-scheme: dark)').matches ? 'brand/logo-dark.svg' : 'brand/logo.svg', alt: '3tachPFE' })),
     h('p', { class: 'rail-tag' }, t('wz.tagline')),
-    h('ol', { class: 'wiz-steps' }, ROMAN.map((n, i) => h('li', {
-      class: `wiz-step ${i < W.step ? 'done' : ''}`, 'aria-current': i === W.step ? 'step' : undefined,
-    }, h('span', { class: 'num' }, n), h('span', { class: 'grow' }, t(`wz.s${i}`)), i < W.step ? h('span', { class: 'tick' }, '✓') : null))));
+    h('ol', { class: 'wiz-steps' }, ROMAN.map((n, i) => {
+      const parts = [h('span', { class: 'num' }, n), h('span', { class: 'grow' }, t(`wz.s${i}`)), i < W.step ? h('span', { class: 'tick' }, '✓') : null];
+      // Once set up, any step can be reopened directly (to add a key later without redoing the others).
+      const open = W.onboarded && i < ROMAN.length - 1;
+      return h('li', { class: `wiz-step ${i < W.step ? 'done' : ''}`, 'aria-current': i === W.step ? 'step' : undefined },
+        open ? h('button', { type: 'button', class: 'wiz-jump', onclick: () => go(i) }, parts) : parts);
+    })));
 }
 
 function head(i, title, lede) {
@@ -239,6 +243,7 @@ export async function load() {
 export function render(s, ctx) {
   rerender = ctx.rerender;
   if (s.mailbox) W.mailKind = s.mailbox.kind;
+  W.onboarded = !!s.onboarded;
   const steps = [stepLang, stepLlm, stepCv, stepProfile, stepMail, stepKeys];
   return h('div', { class: 'wizard' }, rail(),
     h('main', { class: 'wiz-body' }, h('div', { class: 'drag' }), h('div', { class: 'wiz-page' }, steps[Math.min(W.step, steps.length - 1)](ctx))));

@@ -30,6 +30,34 @@ test('search plan follows the targeting and mixes kinds within a small budget', 
   assert.ok(q.every((x) => x.gl && x.hl));
 });
 
+test('"Find more" goes one Google page deeper; a short last page means the query is used up', () => {
+  const first = plan(profile, { max: 60 });
+  assert.ok(first.every((x) => x.page === 1));
+  const field = first.find((x) => x.kind === 'field');
+  const rh = first.find((x) => x.kind === 'rh');
+  const full = Array.from({ length: 10 }, (_, i) => ({ title: `r${i}`, link: '', snippet: '' }));
+  writeJson('outreach/serper.json', { [field.q]: full, [rh.q]: full.slice(0, 4) });
+  const next = plan(profile, { max: 60 });
+  assert.equal(next.find((x) => x.q === field.q).page, 2);
+  assert.ok(!next.some((x) => x.q === rh.q), 'only 4 results: no page 2');
+  writeJson('outreach/serper.json', {});
+});
+
+test('company named after "chez" in the headline or the snippet', () => {
+  const kia = parseProfile({ title: '‏Mounir SABRI‏ - ‏Chef d\'atelier chez KIA Maroc‏', link: 'https://www.google.com/goto?url=x',
+    snippet: 'إغلاق القائمة. الخبرة. Chef d\'atelier. KIA Maroc.' }, { fromPeopleSearch: true });
+  assert.equal(kia.company, 'KIA Maroc');
+  assert.equal(kia.title, "Chef d'atelier");
+  const adm = parseProfile({ title: 'Mohamed IMZEL - Ingénieur Maintenance Péage et ...', link: 'https://ma.linkedin.com/in/m',
+    snippet: 'Ingénieur Maintenance Péage et Equipements d\'Exploitation chez Autoroutes du Maroc · Ingénieur Électrique' });
+  assert.equal(adm.company, 'Autoroutes du Maroc');
+  // snippet fragments are not companies
+  for (const company of ['Maintenance,', 'Design and', 'Expert SAV &', 'Ismawood depuis 4 ans', 'Méthodes / Process / Industrialisation', 'Supply Chain Management']) {
+    assert.equal(parseProfile({ title: `Nadia Berrada - Responsable méthodes - ${company}`, link: 'https://ma.linkedin.com/in/nb', snippet: '' }), null, company);
+  }
+  assert.equal(parseProfile({ title: 'Nadia Berrada - Responsable méthodes - Tesca', link: 'https://ma.linkedin.com/in/nb', snippet: '' }).company, 'Tesca');
+});
+
 test('LinkedIn results become people; pages and junk do not', () => {
   assert.deepEqual(parseProfile({ title: 'Sara Alami - Ingénieure procédés - OCP Group | LinkedIn', link: 'https://ma.linkedin.com/in/sara-alami?x=1', snippet: '' }),
     { name: 'Sara Alami', title: 'Ingénieure procédés', company: 'OCP Group', url: 'https://ma.linkedin.com/in/sara-alami' });

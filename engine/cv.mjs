@@ -100,7 +100,7 @@ export function quickFields(text, fieldPacks = []) {
 }
 
 // "MAINTENANCE INDUSTRIELLE" → "Maintenance industrielle"; mixed case is kept as written.
-function sentenceCase(s) {
+export function sentenceCase(s) {
   const t = s.trim();
   return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t;
 }

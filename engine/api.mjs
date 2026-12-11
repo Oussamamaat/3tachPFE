@@ -5,7 +5,7 @@ import * as gates from './gates.mjs';
 import { audit, readAudit } from './audit.mjs';
 import { redact } from './redact.mjs';
 import * as profile from './profile.mjs';
-import { importCv, quickFields } from './cv.mjs';
+import { importCv, quickFields, sentenceCase } from './cv.mjs';
 import { detectHardware } from './hardware.mjs';
 import { buildTargeting, refineWithLlm } from './targeting.mjs';
 import { PROVIDERS, testLlm } from './llm.mjs';
@@ -112,7 +112,7 @@ export function createApi({ secrets, hooks = {} }) {
       if (cfg) { try { ai = await profile.readCvWithLlm(cfg, r.text); } catch (e) { aiError = e.reason || 'other'; log('warn', 'cv ai reading failed', { e: String(e.message).slice(0, 160) }); } }
       const cur = profile.getProfile();
       const pick = (...v) => v.find((x) => typeof x === 'string' && x.trim()) || '';
-      const course = pick(ai?.course, q.course, cur.course);
+      const course = sentenceCase(pick(ai?.course, q.course, cur.course) || '');
       const wish = pick(ai?.wish, q.wish, cur.wish);
       const p = profile.saveProfile({
         personal: {
@@ -162,6 +162,8 @@ export function createApi({ secrets, hooks = {} }) {
         const prefs = readJson('prefs.json', {});
         writeJson('prefs.json', { ...prefs, llm: { ...prefs.llm, model: r.model } });
       }
+      // The wizard shows a short reason; the provider's own words go to the log (keys are redacted there).
+      if (!r.ok) log('warn', 'llm test failed', { provider: cfg.provider, reason: r.reason, e: String(r.error || '').slice(0, 200) });
       return r;
     } },
     enrichProfile: { fn: () => profile.enrichWithLlm(llmCfg()) },
@@ -187,11 +189,11 @@ export function createApi({ secrets, hooks = {} }) {
     findContacts: { fn: ({ max } = {}, ctx) => job('find', async () => {
       const p = profile.getProfile();
       if (!p.targeting?.titles?.length && !p.targeting?.sectors?.length) throw new Error('add who to contact or sectors in your profile first');
-      const a = await out.discover({ profile: p, keys: keys(), max: intIn(max, 1, 60, 24) });
+      const a = await out.discover({ profile: p, keys: keys(), max: intIn(max, 1, 60, 40) });
       const b = await out.findEmails({ keys: keys() });
       const c = await out.draftAll({ profile: p, llmCfg: optLlm() });
       audit(ctx.actor, 'find', { ...a, ...b, ...c });
-      return { ...a, ...b, ...c };
+      return { ...a, ...b, ...c, noSerper: !keys().serper };
     }) },
     contacts: { fn: ({ status } = {}) => out.contacts().filter((r) => !status || r.status === status) },
     approve: { fn: ({ ids }, ctx) => out.approve(idList(ids), ctx.actor) },
