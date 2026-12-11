@@ -27,6 +27,13 @@ export function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4000);
 }
 
+/** A screen whose data did not load: say so and offer a retry, never an endless "…". */
+export function loadError(retry, msg) {
+  return h('div', { class: 'card load-error', role: 'alert' },
+    h('b', {}, msg || (document.documentElement.lang === 'en' ? 'This screen could not load.' : 'Impossible de charger cet écran.')),
+    h('button', { class: 'btn', type: 'button', onclick: retry }, document.documentElement.lang === 'en' ? 'Try again' : 'Réessayer'));
+}
+
 export async function call(method, args) {
   try { return await window.tach.call(method, args); }
   catch (e) { toast(String(e.message || e).replace(/^Error invoking remote method 'api': Error: /, '')); throw e; }
