@@ -105,7 +105,11 @@ function fillPanel(o) {
     o.approved ? h('div', { class: 'faint' }, t('of.approvedNote')) : null);
   if (f.state === 'closed') return h('div', { class: 'banner warn' }, t('of.closed'));
   if (f.reason !== 'missing') return h('div', { class: 'banner warn' }, t(`of.why.${f.reason}`) === `of.why.${f.reason}` ? String(f.reason || '') : t(`of.why.${f.reason}`));
-  const inputs = f.missing.map((m) => ({ m, el: h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
+  // A choice field gets the site's own options: a typed answer that matches none of them sent the student round the
+  // "missing" loop again on the next fill.
+  const inputs = f.missing.map((m) => ({ m, el: m.options?.length
+    ? h('select', { 'aria-label': m.label }, h('option', { value: '' }, '—'), m.options.map((x) => h('option', { value: x }, x)))
+    : h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
   return h('div', { class: 'banner warn stack' }, h('b', {}, t('of.missing', { n: f.missing.length })),
     inputs.map(({ m, el }) => h('label', { class: 'field' }, h('span', {}, m.label), el)),
     h('div', { class: 'inline wrap' },

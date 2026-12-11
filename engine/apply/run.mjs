@@ -74,6 +74,14 @@ export async function openForm(page, url) {
   return { kind: detect(page.url()) === 'generic' ? kind : detect(page.url()), page, closed: await postingClosed(page) };
 }
 
+/** The tab still shows the form of the last fill (same address, fields visible, not a captcha or a sign-in page). */
+async function stillOnForm(page, fill) {
+  if (!fill?.formUrl || !fill.kind || page.isClosed() || page.url() !== fill.formUrl) return false;
+  if (await captchaVisible(page)) return false;
+  if ((await page.locator('input[type=password]:visible').count().catch(() => 1)) > 0) return false;
+  return (await page.locator('input:not([type=hidden]):visible, textarea:visible, select:visible').count().catch(() => 0)) > 0;
+}
+
 const setFill = (id, fill) => { const s = readJson('apply/offers.json', {}); s[id].fill = fill; if (fill.state !== 'ready') s[id].approved = false; writeJson('apply/offers.json', s); return fill; };
 
 /**
@@ -88,16 +96,21 @@ export async function fillOffer(id, { profile, llmCfg, actor, headless = false, 
   let page = pages.get(id);
   if (!page || page.isClosed()) page = await ctx.newPage();
   armedPages.delete(page); // typing again: guarded again
-  const opened = await openForm(page, o.url).catch((e) => ({ error: e.message }));
+  // Refill after the student answered the missing fields (or signed in): when the tab is still on the form we filled, fill
+  // what is empty right there. Reloading the offer threw away everything typed (by the app and by the student), and paid
+  // the navigation, cookie banner and apply-link hops again.
+  const inPlace = await stillOnForm(page, o.fill);
+  const opened = inPlace ? { kind: o.fill.kind, page, closed: false } : await openForm(page, o.url).catch((e) => ({ error: e.message }));
   if (opened.error) return setFill(id, { state: 'needs-you', reason: `the page did not open (${opened.error.split('\n')[0].slice(0, 80)})`, missing: [], at: new Date().toISOString() });
   if (opened.closed) return setFill(id, { state: 'closed', reason: 'the offer is closed', missing: [], at: new Date().toISOString() });
   page = opened.page;
   pages.set(id, page);
+  const formUrl = page.url();
   const hand = (reason, missing = []) => {
     armedPages.add(page); // the tab is the student's now: their own Submit click must go through
     page.evaluate((co) => { document.title = `⚠ À vous – ${co}`; }, o.company).catch(() => {});
     notify(reason);
-    return setFill(id, { state: 'needs-you', reason, missing, kind: opened.kind, at: new Date().toISOString() });
+    return setFill(id, { state: 'needs-you', reason, missing, kind: opened.kind, formUrl, at: new Date().toISOString() });
   };
   if (await captchaVisible(page)) return hand('captcha');
   if ((await page.locator('input[type=password]:visible').count()) > 0) return hand('sign-in');
@@ -107,7 +120,7 @@ export async function fillOffer(id, { profile, llmCfg, actor, headless = false, 
     profile, offer: { ...o, region: o.region }, lang: o.region === 'GULF' ? 'en' : 'fr', llmCfg,
     cvPath: cv ? path.join(d, cv) : null, coverPath: files.includes('lettre.pdf') ? path.join(d, 'lettre.pdf') : null,
     letterText: fs.readFileSync(path.join(d, 'lettre.txt'), 'utf8'), appliedBefore: alreadyApplied(o), learned: learned(),
-    cacheFile: path.join(d, 'ai-answers.json'),
+    cacheFile: path.join(d, 'ai-answers.json'), inPlace,
   });
   await page.screenshot({ path: path.join(d, 'formulaire.png'), fullPage: true }).catch(() => {});
   audit(actor, 'fill', { offer: id, fields: rows.length });
@@ -119,7 +132,7 @@ export async function fillOffer(id, { profile, llmCfg, actor, headless = false, 
   if (await captchaVisible(page)) return hand('captcha', missing);
   if (missing.length) return hand('missing', missing);
   armedPages.add(page);
-  return setFill(id, { state: 'ready', missing: [], kind: opened.kind, fields: rows.length, at: new Date().toISOString(),
+  return setFill(id, { state: 'ready', missing: [], kind: opened.kind, formUrl, fields: rows.length, at: new Date().toISOString(),
     rows: rows.map((r) => ({ label: String(r.label).slice(0, 120), value: r.value == null ? null : String(r.value).slice(0, 120), source: r.source, ok: r.ok })) });
 }
 

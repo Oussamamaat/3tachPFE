@@ -19,7 +19,7 @@ const skip = !edgePath() && 'Microsoft Edge not installed';
 setDataDir(fs.mkdtempSync(path.join(os.tmpdir(), 'tach-browser-')));
 gates.saveSettings({ window: { days: [0, 1, 2, 3, 4, 5, 6], from: '00:00', to: '23:59' } }, 'ui');
 
-const hits = { apply: 0, bodies: [] };
+const hits = { apply: 0, bodies: [], form: 0 };
 const FORM = `<!doctype html><title>Apply</title><h1>Stage PFE Procédés</h1>
 <form method="post" action="/jobs/1/applications" enctype="multipart/form-data">
 <label for=fn>First name *</label><input id=fn name=fn required>
@@ -42,7 +42,7 @@ const srv = http.createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  if (req.url === '/jobs/1') return res.end(FORM);
+  if (req.url === '/jobs/1') { hits.form++; return res.end(FORM); }
   if (req.url === '/jobs/1/confirmation') return res.end('<h1>Thank you for applying!</h1>');
   res.end('<p>nothing</p>');
 });
@@ -75,10 +75,13 @@ test('fill: profile facts typed, CV attached, consent ticked, newsletter not; a 
 
 test('the student answers once; the refill is complete; submit waits for approval, then sends once with proof', { skip }, async () => {
   saveLearned('Date of birth *', 'MA', '01/01/2003');
+  const loads = hits.form;
   const f = await fillOffer('gh:t:1', { profile, llmCfg: null, actor: 'ui', headless: true });
   assert.equal(f.state, 'ready', JSON.stringify(f.missing));
+  assert.equal(hits.form, loads, 'refilled in the open tab, the form was not loaded again');
   const byLabel = Object.fromEntries(f.rows.map((r) => [r.label.replace(/\s*\*$/, ''), r]));
   assert.equal(byLabel['First name'].value, 'Sara');
+  assert.equal(byLabel['First name'].source, 'already filled (kept)');
   assert.match(byLabel['School'].value, /Mines de Rabat/);
   assert.equal(byLabel['Date of birth'].source, 'your saved answer');
   assert.equal(byLabel['Send me the newsletter'].ok, true);
