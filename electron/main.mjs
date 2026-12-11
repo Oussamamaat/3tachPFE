@@ -26,7 +26,12 @@ if (MCP > 0) {
   const { runMcp } = await import('../mcp/server.mjs');
   // Electron's process.stdin closes at once on Windows; reading fd 0 directly works.
   runMcp({ helperFile: process.argv[MCP + 1], version: app.getVersion(), input: fs.createReadStream(null, { fd: 0 }) }).then(() => app.exit(0));
-} else if (process.env.TACH_DATA_DIR) app.setPath('userData', process.env.TACH_DATA_DIR);
+} else {
+  if (process.env.TACH_DATA_DIR) app.setPath('userData', process.env.TACH_DATA_DIR);
+  // A few static screens need no GPU. Chromium's GPU process crashed a laptop's graphics driver (bugcheck 0x10E,
+  // hybrid Intel + NVIDIA with a virtual display adapter): software rendering keeps the app off the driver entirely.
+  app.disableHardwareAcceleration();
+}
 
 if (MCP < 0 && !TEST && !app.requestSingleInstanceLock()) app.quit();
 

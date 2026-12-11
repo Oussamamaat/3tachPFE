@@ -9,7 +9,7 @@ import * as gates from '../gates.mjs';
 import { send as smtpSend, imap, isEmail } from '../mail.mjs';
 import { guessEmails, isGeneric } from './names.mjs';
 import { plan, search, parseProfile, publishedEmails, relevant, ASKS_FOR_CV, resolveDomain, crawlInboxes, seed, seedMatch, fold } from './find.mjs';
-import { verifyContact, domainState } from './verify.mjs';
+import { verifyContact, domainState, hasMx } from './verify.mjs';
 import { compose, followup, lint } from './compose.mjs';
 
 const FILE = 'outreach/contacts.json';
@@ -51,13 +51,15 @@ export function addContact(c) {
 export async function discover({ profile, keys, max = 24, crawl = 8 }) {
   const rows = contacts();
   const added = [];
-  // One person = one row, whatever link form the search returned (Google redirect links change).
-  const key = (c) => (c.email ? c.email.toLowerCase() : `${fold(c.name)}|${fold(c.company)}`);
-  const seen = new Set(rows.map(key));
+  // One person = one row, whatever link form the search returned (Google redirect links change) and however the
+  // company was read ("Royal air" one run, "Royal Air Maroc Express" the next): same address, same name or same profile.
+  const idKeys = (c) => [c.email && `e:${c.email.toLowerCase()}`, c.name && `n:${fold(c.name)}`,
+    c.url && !/google\.com\/goto/.test(c.url) && `u:${c.url.toLowerCase()}`, !c.email && !c.name && `c:${fold(c.company)}`].filter(Boolean);
+  const seen = new Set(rows.flatMap(idKeys));
   const add = (c) => {
-    const k = key(c);
-    if (seen.has(k)) return;
-    seen.add(k);
+    const k = idKeys(c);
+    if (k.some((x) => seen.has(x))) return;
+    k.forEach((x) => seen.add(x));
     const row = { id: id(), status: 'new', emailStatus: c.email ? 'published' : 'none', created: new Date().toISOString(), ...c };
     rows.push(row); added.push(row);
   };
@@ -80,10 +82,13 @@ export async function discover({ profile, keys, max = 24, crawl = 8 }) {
     if (!pr) continue;
     let kind = q.kind;
     if (kind === 'alumni' && !/ensmr|enim|mines de rabat/i.test(text)) kind = 'field'; // only call someone an alumnus when the result says so
-    // The person must be in the student's sectors: the text says so, or the company is a seed company of those sectors.
-    // (A job title alone is not enough: "directeur d'exploitation" also means port or logistics manager.)
+    // The person must be in the student's sectors: the text says so, or the company is a seed company of those sectors,
+    // or their headline carries the exact job title this search asked for ("Responsable méthodes" at ENGIE, SGTM…).
+    // (A loose title word is not enough: "directeur d'exploitation" also means port or logistics manager.)
     const sm = seedMatch(pr.company);
-    const inSector = relevant(text, t, { titles: false }) || (sm && sm.sectors.some((x) => (t?.sectors || []).map(fold).includes(fold(x))));
+    const asked = q.kind === 'field' ? (q.q.match(/"([^"]+)"/) || [])[1] : '';
+    const inSector = relevant(text, t, { titles: false }) || (sm && sm.sectors.some((x) => (t?.sectors || []).map(fold).includes(fold(x))))
+      || (!!asked && fold(pr.title).includes(fold(asked)));
     if (!inSector && kind !== 'alumni') continue;
     add({ kind, name: pr.name, title: pr.title, company: pr.company, domain: '', region: q.region, email: '', url: pr.url, source: res.link });
   }
@@ -111,6 +116,11 @@ export async function findEmails({ keys, limit = 30 }) {
     done++;
     if (!r.domain) r.domain = await resolveDomain(r.company, keys.serper).catch(() => '');
     if (!r.domain) { r.emailStatus = 'invalid'; r.why = 'company website not found'; continue; }
+    // Moroccan sites often have no mail server of their own: the group mails from its .com (vinci-energies.ma -> .com)
+    if (await hasMx(r.domain) === false) {
+      const com = r.domain.replace(/\.(co\.ma|ma|fr|net|org|co)$/, '.com');
+      if (com !== r.domain && await hasMx(com)) r.domain = com;
+    }
     const pattern = domainState()[r.domain]?.pattern || seed().find((s) => s.domain === r.domain)?.pattern || 'first.last';
     r.candidates = guessEmails(r.name, r.domain, pattern);
     const v = await verifyContact(r, keys).catch((e) => ({ email: r.candidates[0] || '', emailStatus: 'guessed', why: e.message }));

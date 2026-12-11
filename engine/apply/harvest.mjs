@@ -3,13 +3,13 @@
 // same sources and politeness (robots.txt-permitted sitemaps, delays, per-run caps), but every request goes through
 // net.mjs and the IT-only filter is replaced by the student's targeting.
 import fs from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { request } from '../net.mjs';
 import { readJson, writeJson } from '../store.mjs';
 import { relevant, fold } from '../outreach/find.mjs';
 
 const SOURCES = JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; 3tachPFE/0.1; student internship search)' };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const INTERN_TITLE = /\b(stage|stages|stagiaire|stagiaires|pfe|intern(?![a-z])|interns|internship|praktikum|praktikant|trainee|werkstudent|graduation project|end[- ]of[- ]stud|fin d.[ée]tudes)/i;
 
 async function text(url, opts = {}) {
@@ -19,7 +19,15 @@ async function text(url, opts = {}) {
 }
 async function json(url, opts) { try { return JSON.parse(await text(url, opts)); } catch { return null; } }
 
-const decode = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ');
+// HTML entities: numeric ones, accented letters (&eacute; = e + acute accent: French boards write accents this way) and common signs.
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»',
+  hellip: '…', ndash: '–', mdash: '—', times: '×', euro: '€', deg: '°', oelig: 'œ', OElig: 'Œ', szlig: 'ß' };
+const MARK = { acute: '́', grave: '̀', circ: '̂', uml: '̈', cedil: '̧', tilde: '̃', ring: '̊' };
+export const decode = (s) => String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1)); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ' '; }
+  const a = e.match(/^([a-z])(acute|grave|circ|uml|cedil|tilde|ring)$/i);
+  return ENT[e] ?? (a ? (a[1] + MARK[a[2]]).normalize('NFC') : m);
+});
 const textOf = (html) => decode(String(html || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const sitemapUrls = (xml) => [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
   loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1], lastmod: (m[1].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || null,
@@ -199,27 +207,32 @@ export async function harvest(profile, { only = null, log = () => {} } = {}) {
   const seen = readJson('apply/seen.json', {});
   const words = slugWords(profile.targeting);
   const regions = profile.regions?.length ? profile.regions : ['MA'];
-  const got = [];
+  let found = 0, kept = 0;
   const errors = [];
-  const run = async (name, fn) => { try { const r = await fn(); got.push(...r); log(`${name}: ${r.length}`); } catch (e) { errors.push(`${name}: ${e.message}`); } };
-  if (regions.includes('MA')) for (const [name, cfg] of Object.entries(SOURCES.morocco)) if (!only || only.includes(name)) await run(name, () => MA[name](cfg, seen, words));
+  // Each source's offers are stored as soon as it answers: closing the app mid-run keeps what was found.
+  const keep = (list) => {
+    for (const o of list) {
+      seen[o.id] = 1;
+      const r = rank(o, profile);
+      if (!r) continue;
+      const prev = store[o.id];
+      store[o.id] = { ...o, ...r, status: prev?.status || 'new', firstSeen: prev?.firstSeen || new Date().toISOString() };
+      kept++;
+    }
+    writeJson('apply/offers.json', store);
+    writeJson('apply/seen.json', seen);
+  };
+  const run = async (name, fn) => { try { const r = await fn(); found += r.length; keep(r); log(`${name}: ${r.length}`); } catch (e) { errors.push(`${name}: ${e.message}`); } };
+  // Sources are different sites, so they are read side by side; inside one source, one request at a time (polite).
+  const chains = [];
+  if (regions.includes('MA')) for (const [name, cfg] of Object.entries(SOURCES.morocco)) if (!only || only.includes(name)) chains.push(run(name, () => MA[name](cfg, seen, words)));
   // Company job APIs: international companies, many with Moroccan, European or Gulf sites.
   for (const api of ['workday', 'smartrecruiters', 'greenhouse', 'lever', 'ashby']) {
     if (only && !only.includes(api)) continue;
-    for (const slug of SOURCES[api] || []) await run(`${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug));
+    chains.push((async () => { for (const slug of SOURCES[api] || []) await run(`${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug)); })());
   }
-  let kept = 0;
-  for (const o of got) {
-    seen[o.id] = 1;
-    const r = rank(o, profile);
-    if (!r) continue;
-    const prev = store[o.id];
-    store[o.id] = { ...o, ...r, status: prev?.status || 'new', firstSeen: prev?.firstSeen || new Date().toISOString() };
-    kept++;
-  }
-  writeJson('apply/offers.json', store);
-  writeJson('apply/seen.json', seen);
-  return { found: got.length, kept, errors };
+  await Promise.all(chains);
+  return { found, kept, errors };
 }
 
 /** Ranked offers, best first; the same offer posted on two boards is shown once. */

@@ -147,6 +147,9 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 10px; margin-to
 .wiz-step[aria-current="step"] .num { color: var(--clay); }
 .wiz-step.done { color: var(--ink); }
 .wiz-step .tick { color: var(--green); font-size: 13px; }
+.wiz-jump { all: unset; display: flex; align-items: center; gap: 14px; flex: 1; align-self: stretch; cursor: pointer; }
+.wiz-step:has(.wiz-jump):hover { background: color-mix(in srgb, var(--sheet) 60%, transparent); cursor: pointer; }
+.wiz-step:has(.wiz-jump:focus-visible) { outline: 2px solid var(--clay); outline-offset: 2px; }
 .wiz-body { overflow-y: auto; }
 .wiz-page { max-width: 800px; margin: 0 auto; padding: 16px 48px 48px; display: flex; flex-direction: column; gap: 18px; }
 .wiz-page h1 { font-size: 40px; line-height: 1.05; margin: 4px 0 6px; }
