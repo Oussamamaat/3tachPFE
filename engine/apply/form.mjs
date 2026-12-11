@@ -347,7 +347,8 @@ export async function fillForm(page, ctx, { passes = 2 } = {}) {
     for (const f of fields) {
       // keep what a site pre-filled (e.g. from a profile) unless it's empty
       if (f.kind !== "file" && f.kind !== "checkbox" && f.kind !== "radio" && f.kind !== "checkbox-group" && f.value && String(f.value).trim() && !/^(select|choose|sélectionner)/i.test(f.value)) {
-        rows.push({ label: f.label, kind: f.kind, value: show(f.value), source: "pre-filled by site", ok: true }); done.add(f.fid); continue;
+        // ctx.inPlace: a refill on the same tab, so the value is the earlier fill's or the student's own edit, kept as is
+        rows.push({ label: f.label, kind: f.kind, value: show(f.value), source: ctx.inPlace ? "already filled (kept)" : "pre-filled by site", ok: true }); done.add(f.fid); continue;
       }
       const a = ruleAnswer(f, ctx);
       if (a) plan.push({ f, ...a });

@@ -1,35 +1,56 @@
 import { h, icon, call } from './dom.js';
 import { t, setLang, getLang } from './i18n.js';
 import * as accueil from './views/accueil.js';
-import * as soon from './views/soon.js';
 import * as wizard from './views/wizard.js';
 import * as contacts from './views/contacts.js';
 import * as suivi from './views/suivi.js';
 import * as offres from './views/offres.js';
 import * as aide from './views/aide.js';
+import * as reglages from './views/reglages.js';
 
 const NAV = [
   ['accueil', 'M3 11l9-7 9 7M5 10v10h14V10', accueil],
   ['contacts', 'M4 6h16v12H4zM4 7l8 6 8-6', contacts, 'contacts'],
   ['offres', 'M4 8h16v11H4zM9 8V5h6v3', offres, 'offers'],
   ['suivi', 'M4 19V5M4 19h16M8 15l4-4 3 3 5-6', suivi, 'replies'],
-  ['reglages', 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3', soon],
+  ['reglages', 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3', reglages],
   ['aide', 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01', aide],
 ];
 
-export const state = { route: location.hash.slice(1) || 'accueil', status: null };
+const known = (r) => r === 'setup' || NAV.some(([id]) => id === r);
+export const state = { route: known(location.hash.slice(1)) ? location.hash.slice(1) : 'accueil', status: null };
 
 export async function refresh() {
-  state.status = await call('status');
+  try {
+    state.status = await call('status');
+  } catch {
+    // The engine did not answer: say so and offer a retry, instead of an empty window.
+    if (!state.status) return bootError();
+  }
   setLang(state.status.lang);
   render();
 }
 
+function bootError() {
+  document.getElementById('root').replaceChildren(h('div', { class: 'page' },
+    h('div', { class: 'empty load-error' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
+      h('p', { class: 'serif' }, t('err.boot')), h('p', { class: 'muted' }, t('err.bootBody')),
+      h('button', { class: 'btn btn-primary', type: 'button', onclick: () => refresh() }, t('err.retry')))));
+}
+
 export function go(route) {
-  state.route = route === 'setup' || NAV.some(([id]) => id === route) ? route : 'accueil';
+  state.route = known(route) ? route : 'accueil';
+  if (state.route !== 'setup') history.replaceState(null, '', `#${state.route}`);
   const swap = () => render();
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
   else swap();
+}
+
+/** Reopen the setup at one step (from Réglages, Accueil or an empty screen that needs a key). */
+export async function setup(step) {
+  try { await wizard.openAt(step); } catch { return; }
+  wizardLoaded = true;
+  go('setup');
 }
 
 function sidebar(s) {
@@ -44,7 +65,7 @@ function sidebar(s) {
       h('div', { class: 'inline' }, h('span', { class: `dot ${s.autopilot ? 'on' : ''}` }), h('span', {}, t(s.autopilot ? 'pilot.on' : 'pilot.off'))),
       h('div', { class: 'langs', role: 'group', 'aria-label': 'Langue / Language' },
         ['fr', 'en'].map((l, i) => [i ? h('span', {}, '·') : null,
-          h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }); refresh(); } }, l.toUpperCase())]))));
+          h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }).catch(() => {}); refresh(); } }, l.toUpperCase())]))));
 }
 
 let wizardLoaded = false;
@@ -52,14 +73,16 @@ export async function render() {
   const s = state.status;
   const root = document.getElementById('root');
   if (!s.onboarded || state.route === 'setup') {
-    if (!wizardLoaded) { await wizard.load(); wizardLoaded = true; }
+    if (!wizardLoaded) {
+      try { await wizard.load(); wizardLoaded = true; } catch { return bootError(); }
+    }
     root.replaceChildren(wizard.render(s, { go, refresh, rerender: render }));
     return;
   }
   const view = NAV.find(([id]) => id === state.route)[2];
   root.replaceChildren(h('div', { class: 'app' },
     sidebar(s),
-    h('main', { class: 'main', id: 'main' }, h('div', { class: 'drag' }), view.render(s, { go, refresh, route: state.route }))));
+    h('main', { class: 'main', id: 'main' }, h('div', { class: 'drag' }), view.render(s, { go, refresh, setup, route: state.route }))));
 }
 
 refresh();

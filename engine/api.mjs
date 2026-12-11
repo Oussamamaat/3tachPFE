@@ -16,7 +16,7 @@ import * as track from './track.mjs';
 import { log } from './audit.mjs';
 import fs from 'node:fs';
 import { isAllowed } from './net.mjs';
-import { harvest as harvestRun, offers as offersList } from './apply/harvest.mjs';
+import { harvest as harvestRun, offers as offersList, rerank } from './apply/harvest.mjs';
 import { buildPacket, packetDir } from './apply/packet.mjs';
 import * as apps from './apply/applications.mjs';
 import * as run from './apply/run.mjs';
@@ -99,7 +99,13 @@ export function createApi({ secrets, hooks = {} }) {
     // ---- Onboarding (Phase 1) ----
     fields: { fn: () => profile.fieldPacks().map(({ id, fr, en }) => ({ id, fr, en })) },
     getProfile: { fn: () => profile.getProfile() },
-    saveProfile: { fn: (patch, ctx) => { const p = profile.saveProfile(patch); audit(ctx.actor, 'profile', { keys: Object.keys(patch) }); return p; } },
+    saveProfile: { fn: (patch, ctx) => {
+      const p = profile.saveProfile(patch);
+      audit(ctx.actor, 'profile', { keys: Object.keys(patch) });
+      // New lists or regions: the offers already read are ranked again at once, no new search needed.
+      if (patch && (patch.targeting || patch.regions)) { try { rerank(p); } catch (e) { log('warn', 'rerank failed', { msg: e.message }); } }
+      return p;
+    } },
 
     importCv: { uiOnly: true, fn: async ({ name, bytes }) => {
       if (!hooks.runWorker) throw new Error('no worker runner');
@@ -186,14 +192,19 @@ export function createApi({ secrets, hooks = {} }) {
       const p = profile.getProfile();
       if (!p.targeting?.keywords?.length && !p.targeting?.sectors?.length) throw new Error('add keywords or sectors in your profile first');
       const r = await harvestRun(p, { only: Array.isArray(only) ? only.filter((x) => typeof x === 'string').slice(0, 10) : null });
-      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, errors: r.errors.length });
-      return { found: r.found, kept: r.kept, errors: r.errors.length };
+      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length });
+      return { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length };
     }) },
+    // Re-rank the offers already read for the current profile lists (no network, instant).
+    rerankOffers: { fn: () => rerank(profile.getProfile()) },
     // url is kept for display; the app opens it only through openOffer (stored URL, allowlisted host).
-    offers: { fn: () => offersList().map((o) => {
-      const f = packetDir(o.id) + '/lettre.txt';
-      return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
-    }) },
+    offers: { fn: () => {
+      const companies = apps.appliedCompanies(); // ledger + contacts read once, not once per offer
+      return offersList().map((o) => {
+        const f = packetDir(o.id) + '/lettre.txt';
+        return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o, companies), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
+      });
+    } },
     buildPacket: { fn: ({ id }, ctx) => job('packet', async () => {
       const r = await buildPacket(profile.getProfile(), apps.getOffer(id), { llmCfg: optLlm() });
       audit(ctx.actor, 'packet', { offer: id, errors: r.errors.length });

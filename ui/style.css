@@ -245,3 +245,16 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
 .clip-4 { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 dialog ol.steps { gap: 12px; margin: 18px 0; line-height: 1.55; }
 dialog .inline { flex-wrap: wrap; }
+
+/* Wizard rail: every reached step is a button (jump back and forth); not-yet-reached steps stay dimmed */
+.wiz-steps > li { display: block; }
+button.wiz-step { width: 100%; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+button.wiz-step:hover:not(:disabled) { background: var(--sheet); }
+button.wiz-step:disabled { cursor: default; opacity: .7; }
+.right { text-align: right; }
+/* Réglages: one line per setup item */
+.setup-list { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-card); }
+.setup-list > li { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-top: 1px solid var(--rule); min-height: 56px; }
+.setup-list > li:first-child { border-top: 0; }
+.setup-list .what { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.load-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }

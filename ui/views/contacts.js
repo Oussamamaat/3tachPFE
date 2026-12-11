@@ -1,25 +1,26 @@
 // Contacts (email route): find, review, include/exclude, approve. Layout from Contacts.dc.html.
 // Every value here may come from the web, so it only ever reaches the page as text (h() never parses HTML).
-import { h, call, toast } from '../dom.js';
+import { h, call, toast, loadError } from '../dom.js';
 import { t } from '../i18n.js';
 
 const ui = { rows: null, filter: 'all', q: '', sel: null, picked: new Set(), busy: '' };
 const SRC_DOT = { published: 'blue', verified: 'green', guessed: 'saffron', catchall: 'saffron', invalid: 'madder', none: '' };
 const ST_DOT = { replied: 'green', sent: 'blue', followed_up: 'blue', auto_reply: 'blue', approved: 'clay', bounced: 'madder', failed: 'madder', optout: 'madder' };
 const SENT = ['sent', 'auto_reply', 'followed_up', 'replied', 'bounced', 'optout'];
-let root, ctx;
+let root, ctx, st;
 
 const approvable = (r) => r.status === 'ready' && !r.problems?.length && !!r.email;
 
 export function render(s, c) {
-  ctx = c;
+  ctx = c; st = s;
   root = h('div', { class: 'page contacts' });
   if (ui.rows) paint(); else { root.append(h('p', { class: 'muted' }, '…')); load(); }
   return root;
 }
 
 async function load() {
-  ui.rows = await call('contacts');
+  try { ui.rows = await call('contacts'); }
+  catch { root.replaceChildren(loadError(() => { root.replaceChildren(h('p', { class: 'muted' }, '…')); load(); })); return; }
   // Approvable emails start ticked, so the main button reads "Approuver N emails" right away.
   if (!ui.picked.size) ui.rows.filter((r) => approvable(r) && ['verified', 'published'].includes(r.emailStatus)).forEach((r) => ui.picked.add(r.id)); // guessed ones: the student ticks them knowingly
   if (!ui.sel && ui.rows.length) ui.sel = (ui.rows.find((r) => r.subject) || ui.rows[0]).id;
@@ -54,12 +55,20 @@ function paint() {
 
     ui.rows.length ? toolbar(busy) : null,
     ui.busy === 'find' ? h('div', { class: 'banner', role: 'status' }, t('ct.finding')) : null,
+    // Nothing can leave without a mailbox: say it here, with the way to fix it, before the student approves anything.
+    ui.rows.length && !(st.mailbox && st.secrets.mail_password) ? h('div', { class: 'banner warn' }, h('span', { class: 'grow' }, t('ct.noMail')),
+      h('button', { class: 'btn', type: 'button', onclick: () => ctx.setup(3) }, t('ct.setMail'))) : null,
 
     ui.rows.length
       ? h('div', { class: 'ct-split' }, table(rows), preview(sel))
-      : h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
-        h('p', { class: 'serif' }, t('ct.empty')), h('p', { class: 'muted' }, t('ct.emptyBody')),
-        h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('find', 'findContacts', {}, 'ct.found') }, t(ui.busy === 'find' ? 'ct.finding' : 'ct.find'))),
+      : !st.secrets.serper
+        // The search needs the Serper key: the empty screen leads to it instead of a button that can only fail.
+        ? h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
+          h('p', { class: 'serif' }, t('ct.empty')), h('p', { class: 'muted' }, t('ct.needKey')),
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => ctx.setup(4) }, t('ct.addKey')))
+        : h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
+          h('p', { class: 'serif' }, t('ct.empty')), h('p', { class: 'muted' }, t('ct.emptyBody')),
+          h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('find', 'findContacts', {}, 'ct.found') }, t(ui.busy === 'find' ? 'ct.finding' : 'ct.find'))),
   ].filter(Boolean));
 }
 
@@ -104,14 +113,15 @@ function table(rows) {
 async function toggle(r, on) {
   if (approvable(r) && on) { ui.picked.add(r.id); return paint(); }
   if (approvable(r) && !on) { ui.picked.delete(r.id); return paint(); }
-  await call(on ? 'include' : 'exclude', { contact: r.id });
-  ui.rows = null; await load();
+  await call(on ? 'include' : 'exclude', { contact: r.id }).catch(() => {});
+  ui.rows = null; await load(); // redraw either way: a refused change puts the box back as it was
 }
 
 async function approve() {
   const ids = ui.rows.filter((r) => approvable(r) && ui.picked.has(r.id)).map((r) => r.id);
   if (!ids.length) return toast(t('ct.noSel'));
-  const r = await call('approve', { ids });
+  let r;
+  try { r = await call('approve', { ids }); } catch { return; }
   toast(t('ct.approved', { n: r.approved }));
   ui.picked.clear(); ui.rows = null; await load(); ctx.refresh();
 }
@@ -133,7 +143,7 @@ function preview(r) {
     r.reply ? h('div', { class: 'banner' }, h('b', {}, `${t('ct.reply')} · ${r.reply.from}`), h('div', {}, r.reply.subject), h('div', { class: 'faint' }, r.reply.snippet)) : null,
     h('div', { class: 'inline wrap' },
       r.text && !SENT.includes(r.status) ? h('button', { class: 'btn', type: 'button', onclick: () => edit(r) }, t('ct.edit')) : null,
-      r.domain ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: async () => { await call('exclude', { domain: r.domain }); ui.rows = null; load(); } }, t('ct.exDomain')) : null));
+      r.domain ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: async () => { try { await call('exclude', { domain: r.domain }); } catch { return; } ui.rows = null; load(); } }, t('ct.exDomain')) : null));
 }
 
 function edit(r) {
@@ -145,7 +155,8 @@ function edit(r) {
     h('div', { class: 'actions' },
       h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, t('ct.cancel')),
       h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
-        await call('editDraft', { id: r.id, subject: subject.value, text: text.value });
+        // a refused edit (lint, length) keeps the dialog open with the text, so nothing typed is lost
+        try { await call('editDraft', { id: r.id, subject: subject.value, text: text.value }); } catch { return; }
         dlg.close(); ui.rows = null; load();
       } }, t('ct.save'))));
   dlg.addEventListener('close', () => dlg.remove());

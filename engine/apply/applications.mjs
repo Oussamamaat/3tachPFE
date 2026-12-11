@@ -30,10 +30,15 @@ export function offerEmail(o) {
   return publishedEmails(o.description, { allowFree: asks })[0] || null;
 }
 
-/** Same company already applied to (any offer) or already emailed: shown to the student before applying again. */
-export function alreadyApplied(o) {
+/** Companies already applied to (any offer) or already emailed, folded. Read once for a whole list of offers. */
+export function appliedCompanies() {
+  return new Set([...ledger().map((x) => fold(x.company)), ...contacts().filter((c) => c.sentAt).map((c) => fold(c.company))].filter(Boolean));
+}
+
+/** Same company already applied to or emailed: shown to the student before applying again. */
+export function alreadyApplied(o, companies = appliedCompanies()) {
   const co = fold(o.company);
-  return !!co && (ledger().some((x) => fold(x.company) === co) || contacts().some((c) => c.sentAt && fold(c.company) === co));
+  return !!co && companies.has(co);
 }
 
 /** The student applied on the site: one ledger row, tracked in Suivi. */

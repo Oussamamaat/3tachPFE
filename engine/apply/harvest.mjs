@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { request } from '../net.mjs';
 import { readJson, writeJson } from '../store.mjs';
-import { relevant, fold } from '../outreach/find.mjs';
+import { fold } from '../outreach/find.mjs';
 
 const SOURCES = JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; 3tachPFE/0.1; student internship search)' };
@@ -114,26 +114,62 @@ const MA = {
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 const countryName = (code) => { try { return code ? regionNames.of(String(code).toUpperCase()) : ''; } catch { return code || ''; } };
 const strip = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const intern = (title) => INTERN_TITLE.test(String(title || ''));
+const DETAIL_CAP = 15; // new detail pages read per company and run; the rest wait for the next run
 
+// Company job APIs. Each takes (slug, cache): cache = the raw offer cache (id -> offer), so a posting whose details were
+// read on an earlier run is not fetched again. Only internships are kept (the ranking drops the rest anyway), which keeps
+// the cache and seen.json small and avoids downloading thousands of job descriptions.
 export const ATS = {
-  greenhouse: async (slug) => (await json(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`))?.jobs?.map((j) => ({
-    id: `gh:${slug}:${j.id}`, company: j.company_name || slug, title: j.title, location: (j.location?.name || '').trim(), url: j.absolute_url,
-    description: strip(decode(j.content)).slice(0, 5000), postedAt: j.first_published || j.updated_at || null, source: 'greenhouse', region: '' })) || [],
-  lever: async (slug) => { const d = await json(`https://api.lever.co/v0/postings/${slug}?mode=json`); return Array.isArray(d) ? d.map((j) => ({
+  // List first (titles only, small), then the full text of the internships only: `?content=true` on boards like Stripe or
+  // GitLab is several MB for a handful of internships.
+  greenhouse: async (slug, cache = {}) => {
+    const list = (await json(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs`))?.jobs || [];
+    const out = [];
+    let fetched = 0;
+    for (const j of list) {
+      if (!intern(j.title)) continue;
+      const id = `gh:${slug}:${j.id}`;
+      if (cache[id]) { out.push(cache[id]); continue; }
+      if (fetched++ >= DETAIL_CAP) continue;
+      const d = await json(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs/${j.id}`);
+      if (!d) continue;
+      out.push({ id, company: d.company_name || j.company_name || slug, title: d.title || j.title, location: ((d.location || j.location)?.name || '').trim(),
+        url: d.absolute_url || j.absolute_url, description: strip(decode(d.content)).slice(0, 5000), postedAt: d.first_published || j.first_published || d.updated_at || j.updated_at || null,
+        source: 'greenhouse', region: '' });
+    }
+    return out;
+  },
+  lever: async (slug) => { const d = await json(`https://api.lever.co/v0/postings/${slug}?mode=json`); return Array.isArray(d) ? d.filter((j) => intern(j.text)).map((j) => ({
     id: `lv:${slug}:${j.id}`, company: slug, title: j.text, location: [].concat(j.categories?.location || []).join(', '), url: j.hostedUrl,
     description: (j.descriptionPlain || strip(j.description)).slice(0, 5000), postedAt: j.createdAt ? new Date(+j.createdAt).toISOString() : null, source: 'lever', region: '' })) : []; },
-  ashby: async (slug) => (await json(`https://api.ashbyhq.com/posting-api/job-board/${slug}?includeCompensation=false`))?.jobs?.map((j) => ({
+  ashby: async (slug) => ((await json(`https://api.ashbyhq.com/posting-api/job-board/${slug}?includeCompensation=false`))?.jobs || []).filter((j) => intern(j.title)).map((j) => ({
     id: `as:${slug}:${j.id}`, company: j.company || slug, title: j.title, location: j.location || '', url: j.jobUrl, description: (j.descriptionPlain || '').slice(0, 5000),
-    postedAt: j.publishedAt || null, source: 'ashby', region: '' })) || [],
-  smartrecruiters: async (entry) => {
+    postedAt: j.publishedAt || null, source: 'ashby', region: '' })),
+  // The list has no description: without one, an internship could only match on its title. Read the posting's text
+  // (once, cached) so keywords and sectors count like on the other sources.
+  smartrecruiters: async (entry, cache = {}) => {
     const [slug, country] = entry.split('@');
     const d = await json(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=100${country ? `&country=${country}` : ''}`);
-    return (d?.content || []).map((j) => ({ id: `sr:${slug}:${j.id}`, company: j.company?.name || slug, title: j.name,
-      location: [j.location?.city, countryName(j.location?.country)].filter(Boolean).join(', '), url: `https://jobs.smartrecruiters.com/${slug}/${j.id}`,
-      description: '', postedAt: j.releasedDate || null, source: 'smartrecruiters', region: (j.location?.country || '').toUpperCase() }));
+    const out = [];
+    let fetched = 0;
+    for (const j of d?.content || []) {
+      if (!intern(j.name)) continue;
+      const id = `sr:${slug}:${j.id}`;
+      if (cache[id]?.description) { out.push(cache[id]); continue; }
+      const o = { id, company: j.company?.name || slug, title: j.name,
+        location: [j.location?.city, countryName(j.location?.country)].filter(Boolean).join(', '), url: `https://jobs.smartrecruiters.com/${slug}/${j.id}`,
+        description: '', postedAt: j.releasedDate || null, source: 'smartrecruiters', region: (j.location?.country || '').toUpperCase() };
+      if (fetched++ < DETAIL_CAP) {
+        const s = (await json(`https://api.smartrecruiters.com/v1/companies/${slug}/postings/${j.id}`))?.jobAd?.sections || {};
+        o.description = textOf([s.jobDescription?.text, s.qualifications?.text, s.additionalInformation?.text].filter(Boolean).join(' ')).slice(0, 5000);
+      }
+      out.push(o);
+    }
+    return out;
   },
   // Workday public CXS API, slug "tenant|wdN|site": search internship words, read new postings' details (cached).
-  workday: async (slug) => {
+  workday: async (slug, cache = {}) => {
     const [t, wd, site] = String(slug).split('|');
     if (!/^[a-z0-9-]+$/i.test(t || '') || !/^wd\d+$/.test(wd || '') || !site) return [];
     const base = `https://${t}.${wd}.myworkdayjobs.com`;
@@ -143,7 +179,6 @@ export const ATS = {
       const d = await json(`${base}/wday/cxs/${t}/${site}/jobs`, { method: 'POST', headers: H, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: term }) });
       for (const p of d?.jobPostings || []) if (p.externalPath && INTERN_TITLE.test(p.title)) seen.set(p.externalPath, p);
     }
-    const cache = readJson('apply/wd-cache.json', {});
     const out = [];
     let fetched = 0;
     for (const p of seen.values()) {
@@ -157,7 +192,6 @@ export const ATS = {
       out.push(cache[id]);
       await sleep(400);
     }
-    writeJson('apply/wd-cache.json', cache);
     return out;
   },
 };
@@ -174,52 +208,123 @@ export function regionOf(o) {
   return '';
 }
 
+// The student's terms compiled once per run (same rule as outreach/find.mjs relevant(): whole words, accents and case
+// folded, singular or plural, terms of 4+ letters), instead of one RegExp and one fold of a 5,000-character
+// description per term and per offer.
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const termRe = (x) => { const f = fold(x); return f.length >= 4 ? new RegExp(`(^|[^a-z0-9])${esc(f.replace(/[sx]$/, ''))}[sx]?([^a-z0-9]|$)`) : null; };
+const hits = (res, text) => res.reduce((n, re) => n + (re && re.test(text) ? 1 : 0), 0);
+
 /**
  * Keep and rank: an internship, in one of the student's regions, about what the student wants. Higher = better.
  * score: titles in the offer title 3, sector/keyword in title 2, anywhere in the text 1 each (max 6), Morocco +2, fresh +1.
+ * ranker(profile) compiles the student's lists once and returns o -> {score, region} | null.
  */
-export function rank(o, profile, now = Date.now()) {
+export function ranker(profile, now = Date.now()) {
   const t = profile.targeting || {};
-  const region = regionOf(o);
-  if (!(profile.regions?.length ? profile.regions : ['MA']).includes(region)) return null;
-  // boards mix jobs and internships: the title must say it is one (hi-talents lists internships only)
-  if (!INTERN_TITLE.test(o.title) && o.source !== 'hi-talents') return null;
-  if (o.validThrough && Date.parse(o.validThrough) < now) return null;
-  const inTitle = (list) => list.filter((x) => relevant(o.title, { keywords: [x] })).length;
-  const inText = [...(t.titles || []), ...(t.sectors || []), ...(t.keywords || [])].filter((x) => relevant(`${o.title} ${o.description}`, { keywords: [x] })).length;
-  if (!inText) return null;
-  const age = o.postedAt ? (now - Date.parse(o.postedAt)) / 864e5 : 99;
-  const score = 3 * inTitle(t.titles || []) + 2 * inTitle([...(t.sectors || []), ...(t.keywords || [])]) + Math.min(6, inText) + (region === 'MA' ? 2 : 0) + (age <= 14 ? 1 : 0);
-  return { score, region };
+  const regions = profile.regions?.length ? profile.regions : ['MA'];
+  const titles = (t.titles || []).map(termRe);
+  const others = [...(t.sectors || []), ...(t.keywords || [])].map(termRe);
+  const all = [...titles, ...others];
+  return (o) => {
+    const region = regionOf(o);
+    if (!regions.includes(region)) return null;
+    // boards mix jobs and internships: the title must say it is one (hi-talents lists internships only)
+    if (!INTERN_TITLE.test(o.title) && o.source !== 'hi-talents') return null;
+    if (o.validThrough && Date.parse(o.validThrough) < now) return null;
+    const inText = hits(all, fold(`${o.title} ${o.description || ''}`));
+    if (!inText) return null;
+    const ti = fold(o.title);
+    const age = o.postedAt ? (now - Date.parse(o.postedAt)) / 864e5 : 99;
+    const score = 3 * hits(titles, ti) + 2 * hits(others, ti) + Math.min(6, inText) + (region === 'MA' ? 2 : 0) + (age <= 14 ? 1 : 0);
+    return { score, region };
+  };
+}
+export const rank = (o, profile, now = Date.now()) => ranker(profile, now)(o);
+
+// ---------- raw cache: every internship read, whatever the targeting, so a change of lists re-ranks without the network ----------
+const RAW_TTL = 60 * 864e5; // an offer no source has listed for 60 days is forgotten
+function loadRaw() {
+  const raw = readJson('apply/raw.json', null);
+  if (raw) return raw;
+  // first run after the update: the Workday details already read are kept
+  const at = new Date().toISOString();
+  return Object.fromEntries(Object.entries(readJson('apply/wd-cache.json', {})).map(([id, o]) => [id, { ...o, fetchedAt: at }]));
+}
+function pruneRaw(raw, now = Date.now()) {
+  for (const [id, o] of Object.entries(raw)) {
+    if (now - Date.parse(o.fetchedAt || 0) > RAW_TTL || (o.validThrough && Date.parse(o.validThrough) < now)) delete raw[id];
+  }
+  return raw;
 }
 
-/** One harvest run. Returns { found, kept, errors }. Offers are stored in apply/offers.json keyed by id. */
-export async function harvest(profile, { only = null, log = () => {} } = {}) {
+/**
+ * Rank every known offer again for the profile as it is now (no network). The student's work is never lost: an offer
+ * with a packet, a filled form or another status than 'new' stays; an untouched one that no longer matches (lists changed,
+ * offer expired, not listed for 60 days) leaves the list. Earlier fields (packet, fill, approval…) are kept.
+ */
+export function rerank(profile, { raw = loadRaw(), now = Date.now() } = {}) {
   const store = readJson('apply/offers.json', {});
+  const score = ranker(profile, now);
+  const touched = (s) => (s.status && s.status !== 'new') || s.packet || s.fill;
+  const at = new Date(now).toISOString();
+  let listed = 0;
+  for (const id of new Set([...Object.keys(store), ...Object.keys(raw)])) {
+    const prev = store[id];
+    const { fetchedAt, ...o } = raw[id] || prev;
+    const r = score(o);
+    const stale = !raw[id] && prev && now - Date.parse(prev.firstSeen || 0) > RAW_TTL;
+    if (r && !stale) { store[id] = { ...prev, ...o, ...r, status: prev?.status || 'new', firstSeen: prev?.firstSeen || at }; listed++; }
+    else if (prev && !touched(prev)) delete store[id];
+  }
+  writeJson('apply/offers.json', store);
+  return { listed };
+}
+
+/** Run tasks with at most n at once. */
+export async function pool(tasks, n) {
+  let i = 0;
+  const worker = async () => { while (i < tasks.length) await tasks[i++](); };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(n, tasks.length)) }, worker));
+}
+
+/**
+ * One harvest run. Returns { found, kept, listed, errors }. Offers are stored in apply/offers.json keyed by id.
+ * Sources run in parallel (`concurrency` at once), but every host is still read one request at a time with the same
+ * delays as before: the boards' politeness rules do not change, the run just stops waiting on ~100 hosts in a row.
+ */
+export async function harvest(profile, { only = null, log = () => {}, concurrency = 6 } = {}) {
   const seen = readJson('apply/seen.json', {});
+  const raw = loadRaw();
   const words = slugWords(profile.targeting);
   const regions = profile.regions?.length ? profile.regions : ['MA'];
   const got = [];
   const errors = [];
-  const run = async (name, fn) => { try { const r = await fn(); got.push(...r); log(`${name}: ${r.length}`); } catch (e) { errors.push(`${name}: ${e.message}`); } };
-  if (regions.includes('MA')) for (const [name, cfg] of Object.entries(SOURCES.morocco)) if (!only || only.includes(name)) await run(name, () => MA[name](cfg, seen, words));
-  // Company job APIs: international companies, many with Moroccan, European or Gulf sites.
+  const hosts = new Map(); // host key -> tasks, run in order
+  const add = (host, name, fn) => {
+    if (!hosts.has(host)) hosts.set(host, []);
+    hosts.get(host).push(async () => { try { const r = await fn(); got.push(...r); log(`${name}: ${r.length}`); } catch (e) { errors.push(`${name}: ${e.message}`); } });
+  };
+  if (regions.includes('MA')) for (const [name, cfg] of Object.entries(SOURCES.morocco)) if (!only || only.includes(name)) add(name, name, () => MA[name](cfg, seen, words));
+  // Company job APIs: international companies, many with Moroccan, European or Gulf sites. Greenhouse, Lever, Ashby and
+  // SmartRecruiters each serve every company from one host; each Workday tenant has its own.
   for (const api of ['workday', 'smartrecruiters', 'greenhouse', 'lever', 'ashby']) {
     if (only && !only.includes(api)) continue;
-    for (const slug of SOURCES[api] || []) await run(`${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug));
+    for (const slug of SOURCES[api] || []) {
+      const host = api === 'workday' ? `workday:${String(slug).split('|').slice(0, 2).join('.')}` : api;
+      add(host, `${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug, raw));
+    }
   }
-  let kept = 0;
-  for (const o of got) {
-    seen[o.id] = 1;
-    const r = rank(o, profile);
-    if (!r) continue;
-    const prev = store[o.id];
-    store[o.id] = { ...o, ...r, status: prev?.status || 'new', firstSeen: prev?.firstSeen || new Date().toISOString() };
-    kept++;
-  }
-  writeJson('apply/offers.json', store);
+  await pool([...hosts.values()].map((list) => async () => { for (const task of list) await task(); }), concurrency);
+  const at = new Date().toISOString();
+  for (const o of got) { seen[o.id] = 1; raw[o.id] = { ...o, fetchedAt: at }; }
+  pruneRaw(raw);
+  writeJson('apply/raw.json', raw);
   writeJson('apply/seen.json', seen);
-  return { found: got.length, kept, errors };
+  const score = ranker(profile);
+  const kept = got.filter((o) => score(o)).length;
+  const { listed } = rerank(profile, { raw });
+  return { found: got.length, kept, listed, errors };
 }
 
 /** Ranked offers, best first; the same offer posted on two boards is shown once. */
