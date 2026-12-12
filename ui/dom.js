@@ -34,7 +34,21 @@ export function loadError(retry, msg) {
     h('button', { class: 'btn', type: 'button', onclick: retry }, document.documentElement.lang === 'en' ? 'Try again' : 'Réessayer'));
 }
 
+// Engine messages are English; in the French UI the common ones are shown in French.
+const FR = [
+  [/mailbox not set up/i, 'Boîte mail non configurée : ajoutez-la dans Réglages.'],
+  [/no CV uploaded/i, 'Aucun CV : ajoutez-le dans Réglages.'],
+  [/choose an AI model first/i, 'Choisissez d’abord un modèle d’IA dans Réglages.'],
+  [/No API key saved for the AI model/i, 'Aucune clé d’IA enregistrée : ajoutez-la dans Réglages.'],
+  [/AI service refused this API key/i, 'Le service d’IA refuse cette clé.'],
+  [/this offer link cannot be opened/i, 'Ce lien ne peut pas être ouvert depuis l’application.'],
+  [/the form is not open/i, 'Le formulaire n’est plus ouvert : remplissez-le à nouveau.'],
+  [/fetch failed|aborted|timed? ?out/i, 'Pas de connexion, ou le service ne répond pas.'],
+  [/^busy: /i, 'Une autre tâche est en cours, patientez un instant.'],
+];
+const friendly = (m) => (document.documentElement.lang === 'en' ? m : (FR.find(([re]) => re.test(m)) || [null, m])[1]);
+
 export async function call(method, args) {
   try { return await window.tach.call(method, args); }
-  catch (e) { toast(String(e.message || e).replace(/^Error invoking remote method 'api': Error: /, '')); throw e; }
+  catch (e) { toast(friendly(String(e.message || e).replace(/^Error invoking remote method 'api': Error: /, ''))); throw e; }
 }

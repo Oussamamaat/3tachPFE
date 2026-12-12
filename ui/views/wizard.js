@@ -8,6 +8,15 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const W = { step: 0, reached: 0, profile: null, fields: [], cv: null, tested: {}, hw: null, llm: null, mailKind: 'ensmr', onboarded: false };
 
 let ctxRef = null;
+const saved = () => W.s?.secrets || {};
+/** A step counts as done (green tick) only when its work exists, not just because the student walked past it. */
+function stepDone(i) {
+  if (i === 1) return !!W.cv;
+  if (i === 3) return W.tested.mail === true || (W.tested.mail === undefined && !!(W.s?.mailbox && saved().mail_password));
+  if (i === 4) return (W.tested.serper ?? saved().serper) === true && (W.tested.qev ?? saved().qev) === true;
+  if (i === 5) return W.tested.llm === true || (W.tested.llm === undefined && !!W.s?.llmReady);
+  return true;
+}
 function rail() {
   const canJump = (i) => W.onboarded || i <= W.reached;
   return h('aside', { class: 'wiz-rail' },
@@ -16,10 +25,10 @@ function rail() {
     h('p', { class: 'rail-tag' }, t('wz.tagline')),
     h('ol', { class: 'wiz-steps' }, ROMAN.map((n, i) => h('li', {},
       h('button', {
-        type: 'button', class: `wiz-step ${i < W.reached || (W.onboarded && i !== W.step) ? 'done' : ''}`, 'aria-current': i === W.step ? 'step' : undefined,
+        type: 'button', class: `wiz-step ${(i < W.reached || W.onboarded) && i !== W.step && stepDone(i) ? 'done' : ''}`, 'aria-current': i === W.step ? 'step' : undefined,
         disabled: !canJump(i), onclick: () => go(i),
-      }, h('span', { class: 'num' }, n), h('span', { class: 'grow' }, t(`wz.s${i}`)), i < W.reached && i !== W.step ? h('span', { class: 'tick' }, '✓') : null)))),
-    W.onboarded ? h('button', { class: 'btn', type: 'button', onclick: () => ctxRef.go('reglages') }, t('wz.backToApp')) : null);
+      }, h('span', { class: 'num' }, n), h('span', { class: 'grow' }, t(`wz.s${i}`)), i < W.reached && i !== W.step && stepDone(i) ? h('span', { class: 'tick' }, '✓') : null)))),
+    W.onboarded ? h('button', { class: 'btn', type: 'button', onclick: async () => { await ctxRef.refresh(); ctxRef.go('reglages'); } }, t('wz.backToApp')) : null);
 }
 
 function head(i, title, lede) {
@@ -41,8 +50,13 @@ function foot({ back = true, next, label, enabled = true, skip, skipLabel, why }
 let rerender = () => {};
 function go(i) { W.step = i; W.reached = Math.max(W.reached, i); rerender(); }
 
-function status(ok, msg) { return h('span', { class: `test-msg ${ok === true ? 'ok' : ok === false ? 'bad' : ''}`, role: 'status' }, msg); }
-const errText = (e) => String(e?.message || e || '').replace(/^Error invoking remote method 'api': Error: /, '').slice(0, 160);
+function status(ok, msg) { return h('span', { class: `test-msg ${ok === true ? 'ok' : ok === false ? 'bad' : ''}`, role: ok === false ? 'alert' : 'status' }, msg); }
+/** External link that a keyboard can reach (a real href) and that opens in the system browser. */
+const ext = (url, text, cls = 'link') => h('a', { class: cls, href: url, onclick: (e) => { e.preventDefault(); window.tach.openExternal(url); } }, text);
+const errText = (e) => {
+  const m = String(e?.message || e || '').replace(/^Error invoking remote method 'api': Error: /, '').slice(0, 160);
+  return /fetch failed|aborted|timeout|timed out|ENOTFOUND|ECONNREFUSED|EAI_AGAIN/i.test(m) ? t('wz.offline') : m;
+};
 
 // I. Language
 function stepLang(ctx) {
@@ -131,7 +145,10 @@ function stepProfile() {
     const bad = problems();
     if (bad.length) {
       err.replaceChildren(h('div', { class: 'banner warn' }, t('wz.p.missing', { list: bad.map(([, l]) => l).join(', ') })));
-      document.querySelector(`.confirm-list [name="${bad[0][0]}"]`)?.focus();
+      const f = document.querySelector(`.confirm-list [name="${bad[0][0]}"]`);
+      f?.setAttribute('aria-invalid', 'true');
+      f?.focus({ preventScroll: true });
+      err.scrollIntoView({ block: 'center', behavior: 'smooth' }); // the banner sits under the list: bring it into view
       return;
     }
     err.replaceChildren();
@@ -142,8 +159,13 @@ function stepProfile() {
     } catch (e) { err.replaceChildren(h('div', { class: 'banner danger' }, t('wz.p.saveFailed', { e: errText(e) }))); }
   };
   return [head(2, t('wz.p.title'), t('wz.p.lede')),
-    h('ul', { class: 'confirm-list' }, rows.map(([label, controls]) => h('li', {},
-      h('span', { class: 'lbl' }, label), h('span', { class: 'grow inline wrap' }, controls)))),
+    h('ul', { class: 'confirm-list' }, rows.map(([label, controls]) => {
+      const li = h('li', {}, h('span', { class: 'lbl' }, label), h('span', { class: 'grow inline wrap' }, controls));
+      // Name every field by its row label (a placeholder is not a name).
+      const cs = li.querySelectorAll('input:not([type=checkbox]),textarea');
+      if (cs.length === 1) cs[0].setAttribute('aria-label', label); else cs.forEach((c) => { if (!c.getAttribute('aria-label')) c.setAttribute('aria-label', label); });
+      return li;
+    })),
     err,
     foot({ next, label: t('wz.p.next') })];
 }
@@ -176,11 +198,11 @@ function stepMail() {
       h('label', { class: 'field', for: 'addr' }, t('wz.m.address'), addr),
       h('h2', {}, t('wz.m.app')),
       h('ol', { class: 'muted steps' },
-        h('li', {}, t('wz.m.app1a'), ' ', h('a', { class: 'link', onclick: () => window.tach.openExternal('https://myaccount.google.com/apppasswords') }, 'myaccount.google.com/apppasswords'), ' ', t('wz.m.app1b')),
+        h('li', {}, t('wz.m.app1a'), ' ', ext('https://myaccount.google.com/apppasswords', 'myaccount.google.com/apppasswords'), ' ', t('wz.m.app1b')),
         h('li', {}, t('wz.m.app2')), h('li', {}, t('wz.m.app3'))),
       h('label', { class: 'field', for: 'pw' }, t('wz.m.pw'), pw),
       h('div', { class: 'inline wrap gap14' }, h('button', { class: 'btn', type: 'button', onclick: test }, t('wz.m.test')), msg)),
-    foot({ next: () => go(4), label: t('wz.m.next'), enabled: !!W.tested.mail, skip: () => go(4), why: t('wz.needTest') })];
+    foot({ next: () => go(4), label: t('wz.m.next'), enabled: stepDone(3), skip: stepDone(3) ? null : () => go(4), why: t('wz.needTest') })];
 }
 
 // V. Keys
@@ -196,7 +218,7 @@ function stepKeys() {
       const msg = h('span', {}, status(W.tested[id] ?? null, W.tested[id] ? t('wz.k.valid') : id === 'hunter' ? t('wz.k.optional') : t('wz.k.untested')));
       return h('section', { class: 'card stack tight' },
         h('div', { class: 'inline spread wrap' }, h('h2', {}, h('span', { class: 'clay' }, `${i + 1}. `), name), h('span', { class: 'faint' }, t(`wz.k.${id}.quota`))),
-        h('p', { class: 'muted small' }, t(`wz.k.${id}.why`), ' ', h('a', { class: 'link', onclick: () => window.tach.openExternal(url) }, host)),
+        h('p', { class: 'muted small' }, t(`wz.k.${id}.why`), ' ', ext(url, host)),
         h('div', { class: 'inline wrap gap10' }, input,
           h('button', { class: 'btn', type: 'button', onclick: async (e) => {
             const btn = e.currentTarget;
@@ -214,7 +236,7 @@ function stepKeys() {
           } }, t('wz.test')), msg));
     }),
     h('p', { class: 'faint' }, t('wz.k.note')),
-    foot({ next: () => go(5), label: t('wz.k.next'), enabled: !!(W.tested.serper && W.tested.qev), skip: () => go(5), why: t('wz.needTest') })];
+    foot({ next: () => go(5), label: t('wz.k.next'), enabled: stepDone(4), skip: stepDone(4) ? null : () => go(5), why: t('wz.needTest') })];
 }
 
 // VI. LLM
@@ -247,7 +269,7 @@ function stepLlm(ctx) {
     cur === 'gemini' ? h('p', { class: 'warn-text' }, t('wz.l.geminiWarn')) : null,
     h('div', { class: 'inline wrap gap10' },
       cur === 'ollama' ? h('span', { class: 'muted grow' }, t('wz.l.ollamaHelp')) : key,
-      h('a', { class: 'link small', onclick: () => window.tach.openExternal(keyUrls[cur]) }, t(cur === 'ollama' ? 'wz.l.install' : 'wz.l.getkey')),
+      ext(keyUrls[cur], t(cur === 'ollama' ? 'wz.l.install' : 'wz.l.getkey'), 'link small'),
       h('button', { class: 'btn', type: 'button', onclick: async (e) => {
         const btn = e.currentTarget;
         btn.disabled = true;
@@ -262,9 +284,9 @@ function stepLlm(ctx) {
         } catch (err) { msg.replaceChildren(status(false, `${t('wz.k.refused')} ${errText(err)}`)); }
         finally { btn.disabled = false; }
       } }, t('wz.test')), msg),
-    !W.tested.llm ? h('p', { class: 'faint' }, t('wz.l.skipNote')) : null,
-    foot({ next: () => finish(ctx), label: t(W.onboarded ? 'wz.l.done' : 'wz.l.finish'), enabled: !!W.tested.llm,
-      skip: W.tested.llm ? null : () => finish(ctx), skipLabel: t('wz.l.skip'), why: t('wz.needTest') })];
+    !stepDone(5) ? h('p', { class: 'faint' }, t('wz.l.skipNote')) : null,
+    foot({ next: () => finish(ctx), label: t(W.onboarded ? 'wz.l.done' : 'wz.l.finish'), enabled: stepDone(5),
+      skip: stepDone(5) ? null : () => finish(ctx), skipLabel: t('wz.l.skip'), why: t('wz.needTest') })];
 }
 
 export async function load() {
@@ -282,6 +304,8 @@ export function render(s, ctx) {
   rerender = ctx.rerender;
   ctxRef = ctx;
   W.onboarded = !!s.onboarded;
+  W.s = s;
+  if (W.llm == null && s.llm?.provider) W.llm = s.llm.provider; // reopened from Réglages: show what is saved, not the suggestion
   // Saved mailbox: read once. (It used to be re-applied on every redraw, so clicking "Gmail" snapped back to "ENSMR".)
   if (s.mailbox && !W.mailInit) { W.mailKind = s.mailbox.kind; W.mailAddr ??= s.mailbox.address; }
   W.mailInit = true;

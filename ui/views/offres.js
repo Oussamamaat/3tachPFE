@@ -13,7 +13,8 @@ let root, ctx;
 export function render(s, c) {
   ctx = c;
   root = h('div', { class: 'page offres' });
-  if (ui.rows) paint(); else { root.append(h('p', { class: 'muted' }, '…')); load(); }
+  if (ui.rows) paint(); else root.append(h('p', { class: 'muted' }, '…'));
+  load(); // refresh in the background: the list may have changed since the last visit
   return root;
 }
 
@@ -101,8 +102,8 @@ function aside(o) {
     !o.email && !done && o.fill ? fillPanel(o) : null,
     h('div', { class: 'inline wrap' }, primary,
       o.letter && !done && !o.email ? h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => run('applied', 'markApplied', { id: o.id }, 'of.marked') }, t('of.markApplied')) : null,
-      o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }) }, t('of.folder')) : null,
-      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }) }, t('of.see')) : null,
+      o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }).catch(() => {}) }, t('of.folder')) : null,
+      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }).catch(() => {}) }, t('of.see')) : null,
       !done ? h('button', { class: 'btn btn-quiet', type: 'button', disabled: busy, onclick: () => run('dismiss', 'dismissOffer', { id: o.id, on: o.status !== 'dismissed' }) }, t(o.status === 'dismissed' ? 'of.restore' : 'of.dismiss')) : null),
     h('p', { class: 'faint' }, t(o.email ? 'of.footEmail' : 'of.foot')));
 }

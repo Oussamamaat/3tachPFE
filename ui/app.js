@@ -69,20 +69,31 @@ function sidebar(s) {
 }
 
 let wizardLoaded = false;
+// Every action redraws the page; put the keyboard focus back on the same control so Tab does not restart from the top.
+const focusKey = (el) => (el && el !== document.body && el.closest?.('#root') ? [el.tagName, el.id, el.dataset?.route, el.getAttribute('name'), el.getAttribute('aria-label'), (el.textContent || '').trim().slice(0, 40)].join('|') : null);
+function restoreFocus(key) {
+  if (!key) return;
+  for (const el of document.querySelectorAll('#root button, #root a[href], #root input, #root select, #root textarea, #root [tabindex="0"]')) {
+    if (focusKey(el) === key) { el.focus({ preventScroll: true }); return; }
+  }
+}
 export async function render() {
   const s = state.status;
   const root = document.getElementById('root');
+  const key = focusKey(document.activeElement);
   if (!s.onboarded || state.route === 'setup') {
     if (!wizardLoaded) {
       try { await wizard.load(); wizardLoaded = true; } catch { return bootError(); }
     }
     root.replaceChildren(wizard.render(s, { go, refresh, rerender: render }));
+    restoreFocus(key);
     return;
   }
   const view = NAV.find(([id]) => id === state.route)[2];
   root.replaceChildren(h('div', { class: 'app' },
     sidebar(s),
     h('main', { class: 'main', id: 'main' }, h('div', { class: 'drag' }), view.render(s, { go, refresh, setup, route: state.route }))));
+  restoreFocus(key);
 }
 
 refresh();

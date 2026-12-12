@@ -31,7 +31,7 @@ export function render(s, ctx) {
         return h('li', {},
           h('span', { class: 'what' }, h('b', {}, t(`rg.${key}`)), h('span', { class: 'faint' }, t(`rg.${key}.why`))),
           h('span', { class: 'chip nowrap' }, h('span', { class: `dot ${dot}` }), st ? t(`rg.st.${st}`) : '…'),
-          h('button', { class: `btn ${firstMissing && firstMissing[0] === key ? 'btn-primary' : ''}`, type: 'button', onclick: () => ctx.setup(step) },
+          h('button', { class: `btn ${firstMissing && firstMissing[0] === key ? 'btn-primary' : ''}`, type: 'button', 'aria-label': `${t(st === 'ok' ? 'rg.edit' : 'rg.set')}: ${t(`rg.${key}`)}`, onclick: () => ctx.setup(step) },
             t(st === 'ok' ? 'rg.edit' : 'rg.set')));
       })),
       h('div', { class: 'inline' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ctx.setup(0) }, t('rg.all'))));

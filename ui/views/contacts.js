@@ -14,7 +14,9 @@ const approvable = (r) => r.status === 'ready' && !r.problems?.length && !!r.ema
 export function render(s, c) {
   ctx = c; st = s;
   root = h('div', { class: 'page contacts' });
-  if (ui.rows) paint(); else { root.append(h('p', { class: 'muted' }, '…')); load(); }
+  // Show what we have, then fetch again: autopilot, Claude or another screen may have changed the list since.
+  if (ui.rows) paint(); else root.append(h('p', { class: 'muted' }, '…'));
+  load();
   return root;
 }
 
@@ -93,15 +95,17 @@ function paintKeepFocus() {
 }
 
 function table(rows) {
+  if (!rows.length) return h('div', { class: 'card grow-3 muted' }, t('of.none'));
   return h('div', { class: 'table-wrap grow-3' },
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ['inc', 'co', 'who', 'addr', 'state'].map((k) => h('th', { scope: 'col' }, t(`ct.h.${k}`))))),
       h('tbody', {}, rows.map((r) => {
         const off = r.status === 'excluded';
-        return h('tr', { 'aria-selected': String(r.id === ui.sel), onclick: () => { ui.sel = r.id; paint(); } },
+        return h('tr', { 'aria-selected': String(r.id === ui.sel), tabindex: '0', onclick: () => { ui.sel = r.id; paint(); },
+          onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); ui.sel = r.id; paint(); } } },
           h('td', { onclick: (e) => e.stopPropagation() },
             h('input', { type: 'checkbox', 'aria-label': `${t('ct.h.inc')} ${r.company}`, checked: !off && (approvable(r) ? ui.picked.has(r.id) : true),
-              disabled: SENT.includes(r.status) || ui.busy, onchange: (e) => toggle(r, e.target.checked) })),
+              disabled: SENT.includes(r.status) || !!ui.busy, onchange: (e) => toggle(r, e.target.checked) })),
           h('td', {}, h('b', {}, r.company), r.region !== 'MA' ? h('div', { class: 'faint' }, r.region) : null),
           h('td', {}, r.name || t('ct.inbox'), r.title ? h('div', { class: 'faint clip' }, r.title) : null),
           h('td', {}, h('div', { class: `mono addr ${off ? 'faint' : ''}` }, r.email || '—'),

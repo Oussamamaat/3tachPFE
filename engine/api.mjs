@@ -28,6 +28,8 @@ const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
  * secrets: { has(name), set(name, value), del(name) } — values never leave the main process through the API.
  * Each method: { fn(args, ctx), uiOnly?: true }. ctx.actor is 'ui' or 'claude'.
  */
+const ymdLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 export function createApi({ secrets, hooks = {} }) {
   const llmCfg = () => {
     const l = readJson('prefs.json', {}).llm;
@@ -69,7 +71,7 @@ export function createApi({ secrets, hooks = {} }) {
         caps: g.caps,
         window: g.window,
         // replies = answers the student still has to qualify (interview or refusal)
-        counts: { applications: apps.ledger().length, offers: offersList().filter((o) => ['new', 'ready'].includes(o.status)).length, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
+        counts: { sentToday: out.sentToday(ymdLocal()).length, applications: apps.ledger().length, offers: offersList().filter((o) => ['new', 'ready'].includes(o.status)).length, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
         events: track.events(),
         busy,
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
@@ -184,6 +186,7 @@ export function createApi({ secrets, hooks = {} }) {
     sendNow: { fn: ({ batch } = {}, ctx) => {
       if (busy) throw new Error(`busy: ${busy} is running`);
       mailAccount(); // fail now with a clear message instead of "started" and a silent log line
+      out.attachment(profile.getProfile()); // same for a missing CV
       sendRun(ctx.actor, typeof batch === 'string' ? { batch: batch.slice(0, 60) } : {}).catch((e) => log('warn', 'send run failed', { msg: e.message }));
       return { started: true };
     } },

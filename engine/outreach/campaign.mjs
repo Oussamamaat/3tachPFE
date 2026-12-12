@@ -198,7 +198,7 @@ const sentLog = () => {
   for (const l of raw.split('\n')) { if (!l.trim()) continue; try { const x = JSON.parse(l); if (x && typeof x.at === 'string') out.push(x); } catch { /* skip */ } }
   return out;
 };
-const sentToday = (today) => sentLog().filter((x) => x.at.slice(0, 10) === today);
+export const sentToday = (today) => sentLog().filter((x) => x.at.slice(0, 10) === today);
 export function followupDay(fromDay, days = 4) {
   const d = new Date(fromDay + 'T12:00:00'); d.setDate(d.getDate() + days);
   while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1);
