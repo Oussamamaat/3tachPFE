@@ -11,7 +11,7 @@ const PATTERNS = [
   /\b(sk|pk|gsk|sk-or-v1)[-_][A-Za-z0-9_-]{16,}\b/g, // Groq / OpenRouter / OpenAI-style keys
   /\bAIza[0-9A-Za-z_-]{30,}\b/g,                     // Google (Gemini) API keys
   /\b[a-z]{4} [a-z]{4} [a-z]{4} [a-z]{4}\b/g,        // Gmail app password as Google shows it
-  /\b(Bearer|token|apikey|api_key|key|password|pass)(["'\s:=]+)[^\s"'&,}]{6,}/gi,
+  /\b(Bearer|token|apikey|api_key|key|password|pass)(\s*[:=]\s*["']?|["']\s*:\s*["']?|\s+(?=[A-Za-z0-9_-]*\d))[^\s"'&,}]{6,}/gi,
 ];
 
 export function redact(input) {

@@ -16,7 +16,7 @@ import * as track from './track.mjs';
 import { log } from './audit.mjs';
 import fs from 'node:fs';
 import { isAllowed } from './net.mjs';
-import { harvest as harvestRun, offers as offersList } from './apply/harvest.mjs';
+import { harvest as harvestRun, offers as offersList, rerank } from './apply/harvest.mjs';
 import { buildPacket, packetDir } from './apply/packet.mjs';
 import * as apps from './apply/applications.mjs';
 import * as run from './apply/run.mjs';
@@ -28,11 +28,14 @@ const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
  * secrets: { has(name), set(name, value), del(name) } — values never leave the main process through the API.
  * Each method: { fn(args, ctx), uiOnly?: true }. ctx.actor is 'ui' or 'claude'.
  */
+const ymdLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 export function createApi({ secrets, hooks = {} }) {
   const llmCfg = () => {
     const l = readJson('prefs.json', {}).llm;
     if (!l) throw new Error('choose an AI model first');
-    return { provider: l.provider, model: l.model, key: PROVIDERS[l.provider]?.local ? null : secrets.get('llm') };
+    if (!Object.hasOwn(PROVIDERS, l.provider)) throw new Error('choose an AI model first');
+    return { provider: l.provider, model: l.model, key: PROVIDERS[l.provider].local ? null : secrets.get('llm') };
   };
   const mailAccount = () => {
     const mb = readJson('prefs.json', {}).mailbox;
@@ -59,6 +62,8 @@ export function createApi({ secrets, hooks = {} }) {
         onboarded: !!prefs.onboarded,
         mailbox: prefs.mailbox || null,
         llm: prefs.llm || null,
+        // the model is only usable with a key (or a local one)
+        llmReady: !!prefs.llm && Object.hasOwn(PROVIDERS, prefs.llm.provider) && (!!PROVIDERS[prefs.llm.provider].local || !!secrets.has('llm')),
         lang: prefs.lang || 'fr',
         name: readJson('profile.json', {})?.personal?.first_name || '',
         autopilot: g.autopilot,
@@ -66,7 +71,7 @@ export function createApi({ secrets, hooks = {} }) {
         caps: g.caps,
         window: g.window,
         // replies = answers the student still has to qualify (interview or refusal)
-        counts: { applications: apps.ledger().length, offers: offersList().filter((o) => ['new', 'ready'].includes(o.status)).length, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
+        counts: { sentToday: out.sentToday(ymdLocal()).length, applications: apps.ledger().length, offers: offersList().filter((o) => ['new', 'ready'].includes(o.status)).length, ...out.counts(), replies: track.rows().filter((r) => r.stage === 'reply').length, interviews: track.counts().interview },
         events: track.events(),
         busy,
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
@@ -99,7 +104,13 @@ export function createApi({ secrets, hooks = {} }) {
     // ---- Onboarding (Phase 1) ----
     fields: { fn: () => profile.fieldPacks().map(({ id, fr, en }) => ({ id, fr, en })) },
     getProfile: { fn: () => profile.getProfile() },
-    saveProfile: { fn: (patch, ctx) => { const p = profile.saveProfile(patch); audit(ctx.actor, 'profile', { keys: Object.keys(patch) }); return p; } },
+    saveProfile: { fn: (patch, ctx) => {
+      const p = profile.saveProfile(patch);
+      audit(ctx.actor, 'profile', { keys: Object.keys(patch) });
+      // New lists or regions: the offers already read are ranked again at once, no new search needed.
+      if (patch && (patch.targeting || patch.regions)) { try { rerank(p); } catch (e) { log('warn', 'rerank failed', { msg: e.message }); } }
+      return p;
+    } },
 
     importCv: { uiOnly: true, fn: async ({ name, bytes }) => {
       if (!hooks.runWorker) throw new Error('no worker runner');
@@ -128,7 +139,10 @@ export function createApi({ secrets, hooks = {} }) {
 
     detectHardware: { fn: () => detectHardware() },
     setLlm: { fn: ({ provider, model }, ctx) => {
-      if (!PROVIDERS[provider]) throw new Error('unknown provider');
+      if (typeof provider !== 'string' || !Object.hasOwn(PROVIDERS, provider)) throw new Error('unknown provider');
+      // One key slot: a key typed for another service must never be sent to this one.
+      const prev = readJson('prefs.json', {}).llm?.provider;
+      if (prev && prev !== provider) secrets.del('llm');
       writeJson('prefs.json', { ...readJson('prefs.json', {}), llm: { provider, model: typeof model === 'string' ? model.slice(0, 80) : undefined } });
       audit(ctx.actor, 'llm', { provider });
       return { provider };
@@ -171,6 +185,8 @@ export function createApi({ secrets, hooks = {} }) {
     // Starts sending in the background (random gaps of minutes between emails); the gates decide what goes.
     sendNow: { fn: ({ batch } = {}, ctx) => {
       if (busy) throw new Error(`busy: ${busy} is running`);
+      mailAccount(); // fail now with a clear message instead of "started" and a silent log line
+      out.attachment(profile.getProfile()); // same for a missing CV
       sendRun(ctx.actor, typeof batch === 'string' ? { batch: batch.slice(0, 60) } : {}).catch((e) => log('warn', 'send run failed', { msg: e.message }));
       return { started: true };
     } },
@@ -186,14 +202,19 @@ export function createApi({ secrets, hooks = {} }) {
       const p = profile.getProfile();
       if (!p.targeting?.keywords?.length && !p.targeting?.sectors?.length) throw new Error('add keywords or sectors in your profile first');
       const r = await harvestRun(p, { only: Array.isArray(only) ? only.filter((x) => typeof x === 'string').slice(0, 10) : null });
-      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, errors: r.errors.length });
-      return { found: r.found, kept: r.kept, errors: r.errors.length };
+      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length });
+      return { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length };
     }) },
+    // Re-rank the offers already read for the current profile lists (no network, instant).
+    rerankOffers: { fn: () => rerank(profile.getProfile()) },
     // url is kept for display; the app opens it only through openOffer (stored URL, allowlisted host).
-    offers: { fn: () => offersList().map((o) => {
-      const f = packetDir(o.id) + '/lettre.txt';
-      return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
-    }) },
+    offers: { fn: () => {
+      const companies = apps.appliedCompanies(); // ledger + contacts read once, not once per offer
+      return offersList().map((o) => {
+        const f = packetDir(o.id) + '/lettre.txt';
+        return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o, companies), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
+      });
+    } },
     buildPacket: { fn: ({ id }, ctx) => job('packet', async () => {
       const r = await buildPacket(profile.getProfile(), apps.getOffer(id), { llmCfg: optLlm() });
       audit(ctx.actor, 'packet', { offer: id, errors: r.errors.length });
@@ -244,8 +265,9 @@ export function createApi({ secrets, hooks = {} }) {
     setSecret: { uiOnly: true, fn: ({ name, value }, ctx) => {
       if (!SECRET_NAMES.includes(name)) throw new Error('unknown secret');
       if (typeof value !== 'string' || value.length > 512) throw new Error('bad value');
-      value ? secrets.set(name, value.trim()) : secrets.del(name);
-      audit(ctx.actor, 'secret', { name, set: !!value });
+      const v = value.trim();
+      v ? secrets.set(name, v) : secrets.del(name);
+      audit(ctx.actor, 'secret', { name, set: !!v });
       return { ok: true };
     } },
   };

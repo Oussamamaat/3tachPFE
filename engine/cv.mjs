@@ -54,10 +54,17 @@ export async function importCv({ name, bytes }, runWorker) {
   const buf = Buffer.from(bytes);
   const type = checkUpload(buf, name);
   const file = `cv/original.${type}`;
+  const incoming = `cv/incoming.${type}`;
   fs.mkdirSync(dir('cv'), { recursive: true });
-  fs.writeFileSync(dir(file), buf);
-  const { text } = await runWorker('parse-cv', { path: dir(file), type }, 20000);
-  if (!text || text.trim().length < 40) throw new Error('no readable text in this CV (scanned image?)');
+  // Parse a copy first: a CV that fails to read must never replace the good one already in use.
+  fs.writeFileSync(dir(incoming), buf);
+  let text;
+  try {
+    ({ text } = await runWorker('parse-cv', { path: dir(incoming), type }, 20000));
+    if (!text || text.trim().length < 40) throw new Error('no readable text in this CV (scanned image?)');
+  } catch (e) { fs.rmSync(dir(incoming), { force: true }); throw e; }
+  for (const old of fs.readdirSync(dir('cv'))) if (/^original\./.test(old) && old !== `original.${type}`) fs.rmSync(dir('cv', old), { force: true });
+  fs.renameSync(dir(incoming), dir(file));
   fs.writeFileSync(dir('cv/text.txt'), text);
   return { type, file, text, adaptable: type === 'tex', original: path.basename(name).slice(0, 120) };
 }

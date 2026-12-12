@@ -1,6 +1,6 @@
 // Suivi: everything sent, in one table (layout from Suivi.dc.html). The student marks interviews and refusals.
 // Reply subjects and senders come from outside: they only ever reach the page as text.
-import { h, call } from '../dom.js';
+import { h, call, loadError } from '../dom.js';
 import { t, dateFmt } from '../i18n.js';
 
 const ui = { data: null, tab: 'all' };
@@ -13,12 +13,15 @@ const day = (iso) => (iso ? dateFmt(new Date(iso.length === 10 ? iso + 'T12:00:0
 
 export function render(s, c) {
   ctx = c;
-  root = h('div', { class: 'page' });
+  root = h('div', { class: 'page' }, h('p', { class: 'muted' }, '…'));
   load();
   return root;
 }
 
-async function load() { ui.data = await call('track'); paint(); }
+async function load() {
+  try { ui.data = await call('track'); } catch { root.replaceChildren(loadError(load)); return; }
+  paint();
+}
 
 function summary(c) {
   if (c.interview) return t(c.interview > 1 ? 'tr.sum.interviews' : 'tr.sum.interview', { n: c.interview });
@@ -59,7 +62,7 @@ function row(r) {
 }
 
 function action(r) {
-  const mark = (outcome) => async () => { await call('markOutcome', { id: r.id, outcome }); await load(); ctx.refresh(); };
+  const mark = (outcome) => async () => { try { await call('markOutcome', { id: r.id, outcome }); } catch { return; } await load(); ctx.refresh(); };
   const note = r.note ? h('div', { class: 'faint tr-note' }, t(r.note.key, { ...r.note.vars, d: r.note.vars?.d ? day(r.note.vars.d) : '' })) : null;
   if (r.stage === 'reply') return h('div', { class: 'tr-actions' }, note,
     h('div', { class: 'inline end' },
