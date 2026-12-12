@@ -13,7 +13,7 @@ export const PROVIDERS = {
 export async function chat(cfg, { system, user, jsonMode = false, maxTokens = 900, temperature = 0.4 }) {
   const p = PROVIDERS[cfg.provider];
   if (!p) throw new Error('unknown LLM provider');
-  if (!p.local && !cfg.key) throw new Error('LLM key missing');
+  if (!p.local && !cfg.key) throw new Error('No API key saved for the AI model');
   const t0 = Date.now();
   const { status, body } = await json(`${p.baseURL}/chat/completions`, {
     method: 'POST',
@@ -26,7 +26,7 @@ export async function chat(cfg, { system, user, jsonMode = false, maxTokens = 90
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
     }),
   });
-  if (status === 401 || status === 403) throw new Error('LLM key refused');
+  if (status === 401 || status === 403) throw new Error('The AI service refused this API key');
   if (status === 429) throw new Error('LLM quota reached, try later');
   if (status >= 400) throw new Error(`LLM error ${status}`);
   const text = body?.choices?.[0]?.message?.content ?? '';

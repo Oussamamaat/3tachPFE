@@ -32,7 +32,8 @@ export function createApi({ secrets, hooks = {} }) {
   const llmCfg = () => {
     const l = readJson('prefs.json', {}).llm;
     if (!l) throw new Error('choose an AI model first');
-    return { provider: l.provider, model: l.model, key: PROVIDERS[l.provider]?.local ? null : secrets.get('llm') };
+    if (!Object.hasOwn(PROVIDERS, l.provider)) throw new Error('choose an AI model first');
+    return { provider: l.provider, model: l.model, key: PROVIDERS[l.provider].local ? null : secrets.get('llm') };
   };
   const mailAccount = () => {
     const mb = readJson('prefs.json', {}).mailbox;
@@ -59,6 +60,8 @@ export function createApi({ secrets, hooks = {} }) {
         onboarded: !!prefs.onboarded,
         mailbox: prefs.mailbox || null,
         llm: prefs.llm || null,
+        // the model is only usable with a key (or a local one)
+        llmReady: !!prefs.llm && Object.hasOwn(PROVIDERS, prefs.llm.provider) && (!!PROVIDERS[prefs.llm.provider].local || !!secrets.has('llm')),
         lang: prefs.lang || 'fr',
         name: readJson('profile.json', {})?.personal?.first_name || '',
         autopilot: g.autopilot,
@@ -134,7 +137,10 @@ export function createApi({ secrets, hooks = {} }) {
 
     detectHardware: { fn: () => detectHardware() },
     setLlm: { fn: ({ provider, model }, ctx) => {
-      if (!PROVIDERS[provider]) throw new Error('unknown provider');
+      if (typeof provider !== 'string' || !Object.hasOwn(PROVIDERS, provider)) throw new Error('unknown provider');
+      // One key slot: a key typed for another service must never be sent to this one.
+      const prev = readJson('prefs.json', {}).llm?.provider;
+      if (prev && prev !== provider) secrets.del('llm');
       writeJson('prefs.json', { ...readJson('prefs.json', {}), llm: { provider, model: typeof model === 'string' ? model.slice(0, 80) : undefined } });
       audit(ctx.actor, 'llm', { provider });
       return { provider };
@@ -177,6 +183,7 @@ export function createApi({ secrets, hooks = {} }) {
     // Starts sending in the background (random gaps of minutes between emails); the gates decide what goes.
     sendNow: { fn: ({ batch } = {}, ctx) => {
       if (busy) throw new Error(`busy: ${busy} is running`);
+      mailAccount(); // fail now with a clear message instead of "started" and a silent log line
       sendRun(ctx.actor, typeof batch === 'string' ? { batch: batch.slice(0, 60) } : {}).catch((e) => log('warn', 'send run failed', { msg: e.message }));
       return { started: true };
     } },
@@ -255,8 +262,9 @@ export function createApi({ secrets, hooks = {} }) {
     setSecret: { uiOnly: true, fn: ({ name, value }, ctx) => {
       if (!SECRET_NAMES.includes(name)) throw new Error('unknown secret');
       if (typeof value !== 'string' || value.length > 512) throw new Error('bad value');
-      value ? secrets.set(name, value.trim()) : secrets.del(name);
-      audit(ctx.actor, 'secret', { name, set: !!value });
+      const v = value.trim();
+      v ? secrets.set(name, v) : secrets.del(name);
+      audit(ctx.actor, 'secret', { name, set: !!v });
       return { ok: true };
     } },
   };

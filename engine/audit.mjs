@@ -10,10 +10,10 @@ export function audit(actor, action, detail = {}) {
 }
 
 export function readAudit(limit = 200) {
-  try {
-    const lines = fs.readFileSync(dir('audit.log'), 'utf8').trim().split('\n');
-    return lines.slice(-limit).map((l) => JSON.parse(l));
-  } catch { return []; }
+  let raw; try { raw = fs.readFileSync(dir('audit.log'), 'utf8'); } catch { return []; }
+  const rows = [];
+  for (const l of raw.trim().split('\n').slice(-limit)) { try { rows.push(JSON.parse(l)); } catch { /* half-written line */ } }
+  return rows;
 }
 
 // Plain log for troubleshooting, always redacted.

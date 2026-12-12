@@ -17,7 +17,7 @@ export function render(s, ctx) {
       ['serper', 4, s.secrets.serper ? 'ok' : 'missing'],
       ['qev', 4, s.secrets.qev ? 'ok' : 'missing'],
       ['hunter', 4, s.secrets.hunter ? 'ok' : 'optional'],
-      ['llm', 5, s.llm ? 'ok' : 'missing'],
+      ['llm', 5, s.llmReady ? 'ok' : 'missing'],
     ];
     const firstMissing = items.find(([, , st]) => st === 'missing');
     const missing = items.filter(([, , st]) => st === 'missing').length;
