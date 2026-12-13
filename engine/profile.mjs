@@ -50,7 +50,12 @@ export function saveProfile(patch) {
   }
   if (patch.regions) { if (!Array.isArray(patch.regions) || !patch.regions.every((r) => REGIONS.includes(r))) throw new Error('bad regions'); p.regions = [...new Set(patch.regions)]; }
   if ('featured_project' in patch) p.featured_project = str(patch.featured_project, 300);
-  if (patch.cv) p.cv = { type: patch.cv.type, file: patch.cv.file, adaptable: !!patch.cv.adaptable, original: str(patch.cv.original, 120) };
+  if (patch.cv) {
+    // Only the file the app itself stored can be the CV: no other file of the data folder may go out as an attachment.
+    const m = /^cv\/original\.(pdf|docx|tex)$/.exec(String(patch.cv.file));
+    if (!m || patch.cv.type !== m[1]) throw new Error('bad CV file');
+    p.cv = { type: m[1], file: patch.cv.file, adaptable: !!patch.cv.adaptable, original: str(patch.cv.original, 120) };
+  }
   for (const k of ['skills', 'languages']) if (Array.isArray(patch[k])) p[k] = patch[k].slice(0, 60).map((s) => str(s, 80)).filter(Boolean);
   for (const k of ['experience', 'projects']) if (Array.isArray(patch[k])) p[k] = patch[k].slice(0, 20).map(cleanEntry);
   if (patch.confirmed) for (const [k, v] of Object.entries(patch.confirmed)) if (/^[a-z_]{1,30}$/.test(k)) p.confirmed[k] = !!v;

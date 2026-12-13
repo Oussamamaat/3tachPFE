@@ -22,7 +22,7 @@ const errText = (body) => String(body?.error?.message || body?.[0]?.error?.messa
 
 function classify(status, body) {
   const msg = errText(body);
-  if (status === 401 || status === 403 || /api.?key|unauthori[sz]ed|invalid.*key/i.test(msg)) return new LlmError('key', 'LLM key refused');
+  if (status === 401 || status === 403 || /api.?key|unauthori[sz]ed|invalid.*key/i.test(msg)) return new LlmError('key', 'The AI service refused this API key');
   if (status === 429) return new LlmError('quota', 'LLM quota reached, try later');
   if (status === 503 || status === 502 || /high demand|overloaded|unavailable/i.test(msg)) return new LlmError('busy', `LLM busy: ${msg}`);
   if (status === 404 || /model.*(not found|does not exist|not supported|decommissioned|unavailable)|no endpoints/i.test(msg)) return new LlmError('model', `model not available: ${msg}`);
@@ -43,7 +43,7 @@ async function send(cfg, path, init) {
 export async function chat(cfg, { system, user, jsonMode = false, maxTokens = 900, temperature = 0.4 }) {
   const p = PROVIDERS[cfg.provider];
   if (!p) throw new Error('unknown LLM provider');
-  if (!p.local && !cfg.key) throw new LlmError('key', 'LLM key missing');
+  if (!p.local && !cfg.key) throw new LlmError('key', 'No API key saved for the AI model');
   const t0 = Date.now();
   // Gemini "thinks" by default and the thinking eats max_tokens; keep it low for short factual writing.
   // ('minimal' was refused by gemini-flash-latest in Dec 2026; if a model refuses the level, ask again without it.)

@@ -1,7 +1,7 @@
 // Offres (auto-apply route): ranked internships for the student's targeting -> packet (letter + CV) -> apply.
 // Layout from Offres.dc.html. Offer text comes from the web: it only reaches the page as text (h() never parses HTML),
 // and links open only through the engine (stored URL, allowlisted host), never from a URL the page holds.
-import { h, call, toast } from '../dom.js';
+import { h, call, toast, loadError } from '../dom.js';
 import { t, dateFmt } from '../i18n.js';
 
 const ui = { rows: null, sel: null, busy: '', show: 'open' };
@@ -13,12 +13,17 @@ let root, ctx;
 export function render(s, c) {
   ctx = c;
   root = h('div', { class: 'page offres' });
-  if (ui.rows) paint(); else { root.append(h('p', { class: 'muted' }, '…')); load(); }
+  if (ui.rows) paint(); else root.append(h('p', { class: 'muted' }, '…'));
+  load(); // refresh in the background: the list may have changed since the last visit
   return root;
 }
 
 async function load() {
-  ui.rows = await call('offers');
+  try {
+    const [rows, p] = await Promise.all([call('offers'), call('getProfile')]);
+    ui.rows = rows;
+    ui.noTargeting = !p.targeting?.keywords?.length && !p.targeting?.sectors?.length;
+  } catch { root.replaceChildren(loadError(() => { root.replaceChildren(h('p', { class: 'muted' }, '…')); load(); })); return; }
   if (!ui.rows.some((o) => o.id === ui.sel)) ui.sel = ui.rows.find((o) => OPEN.includes(o.status))?.id || ui.rows[0]?.id || null;
   paint();
 }
@@ -26,11 +31,9 @@ async function load() {
 async function run(key, method, args, done) {
   ui.busy = key; paint();
   let r = null;
-  // The search stores each site's offers as it answers: show them while the slower sites are still read.
-  const live = key === 'harvest' ? setInterval(load, 8000) : null;
   try { r = await call(method, args); if (done) toast(t(done, r)); }
   catch { /* toast already shown by call() */ }
-  finally { clearInterval(live); ui.busy = ''; await load(); ctx.refresh(); }
+  finally { ui.busy = ''; await load(); ctx.refresh(); }
   return r;
 }
 
@@ -49,6 +52,11 @@ function paint() {
     ui.busy === 'harvest' ? h('div', { class: 'banner', role: 'status' }, t('of.searching')) : null,
     ui.rows.length
       ? h('div', { class: 'ct-split' }, list(rows), aside(sel))
+      : ui.noTargeting
+        // The search ranks by the student's lists: with none, the button could only fail. Lead to the profile instead.
+        ? h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
+          h('p', { class: 'serif' }, t('of.empty')), h('p', { class: 'muted' }, t('of.needProfile')),
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => ctx.setup(2) }, t('of.editProfile')))
       : h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
         h('p', { class: 'serif' }, t('of.empty')), h('p', { class: 'muted' }, t('of.emptyBody')),
         h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('harvest', 'harvestOffers', {}, 'of.found') }, t(ui.busy === 'harvest' ? 'of.searching' : 'of.find'))),
@@ -95,8 +103,8 @@ function aside(o) {
     !o.email && !done && o.fill ? fillPanel(o) : null,
     h('div', { class: 'inline wrap' }, primary,
       o.letter && !done && !o.email ? h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => run('applied', 'markApplied', { id: o.id }, 'of.marked') }, t('of.markApplied')) : null,
-      o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }) }, t('of.folder')) : null,
-      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }) }, t('of.see')) : null,
+      o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }).catch(() => {}) }, t('of.folder')) : null,
+      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }).catch(() => {}) }, t('of.see')) : null,
       !done ? h('button', { class: 'btn btn-quiet', type: 'button', disabled: busy, onclick: () => run('dismiss', 'dismissOffer', { id: o.id, on: o.status !== 'dismissed' }) }, t(o.status === 'dismissed' ? 'of.restore' : 'of.dismiss')) : null),
     h('p', { class: 'faint' }, t(o.email ? 'of.footEmail' : 'of.foot')));
 }
@@ -108,7 +116,11 @@ function fillPanel(o) {
     o.approved ? h('div', { class: 'faint' }, t('of.approvedNote')) : null);
   if (f.state === 'closed') return h('div', { class: 'banner warn' }, t('of.closed'));
   if (f.reason !== 'missing') return h('div', { class: 'banner warn' }, t(`of.why.${f.reason}`) === `of.why.${f.reason}` ? String(f.reason || '') : t(`of.why.${f.reason}`));
-  const inputs = f.missing.map((m) => ({ m, el: h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
+  // A choice field gets the site's own options: a typed answer that matches none of them sent the student round the
+  // "missing" loop again on the next fill.
+  const inputs = f.missing.map((m) => ({ m, el: m.options?.length
+    ? h('select', { 'aria-label': m.label }, h('option', { value: '' }, '—'), m.options.map((x) => h('option', { value: x }, x)))
+    : h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
   return h('div', { class: 'banner warn stack' }, h('b', {}, t('of.missing', { n: f.missing.length })),
     inputs.map(({ m, el }) => h('label', { class: 'field' }, h('span', {}, m.label), el)),
     h('div', { class: 'inline wrap' },

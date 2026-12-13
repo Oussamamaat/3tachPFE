@@ -15,8 +15,20 @@ export function dir(...parts) {
   return p;
 }
 
+// A file of the wrong shape (null, {} for a list...) counts as unreadable, so one bad file cannot break the whole app.
+// Unparseable files are kept next to the original as <name>.corrupt so nothing is lost for good.
 export function readJson(name, fallback) {
-  try { return JSON.parse(fs.readFileSync(dir(name), 'utf8')); } catch { return fallback; }
+  const p = dir(name);
+  let raw;
+  try { raw = fs.readFileSync(p, 'utf8'); } catch { return fallback; }
+  try {
+    const v = JSON.parse(raw);
+    if (fallback !== undefined && fallback !== null && (Array.isArray(fallback) ? !Array.isArray(v) : typeof fallback === 'object' && (v === null || typeof v !== 'object' || Array.isArray(v)))) return fallback;
+    return v;
+  } catch {
+    try { if (raw.trim()) fs.copyFileSync(p, `${p}.corrupt`); } catch { /* best effort */ }
+    return fallback;
+  }
 }
 
 export function writeJson(name, value) {

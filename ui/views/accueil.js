@@ -3,7 +3,8 @@ import { t, dateFmt } from '../i18n.js';
 
 function nextStep(s) {
   const c = s.counts;
-  if (!s.onboarded || !s.mailbox || !s.secrets.serper) return ['setup', {}, 'setup'];
+  // Réglages lists what is missing, each with its own button (not the whole wizard again from step I)
+  if (!s.onboarded || !s.mailbox || !s.secrets.serper) return ['setup', {}, 'reglages'];
   if (c.replies > 0) return ['replies', { n: c.replies }, 'suivi'];
   if (c.contacts === 0) return ['contacts', {}, 'contacts'];
   if (s.approvals.done < s.approvals.needed) return ['approve', { n: s.approvals.needed - s.approvals.done }, 'contacts'];
@@ -35,7 +36,7 @@ export function render(s, { go, refresh }) {
         h('h2', { id: 'pilot' }, t('pilot.title')),
         h('button', {
           class: 'switch', type: 'button', 'aria-pressed': String(s.autopilot), disabled: locked && !s.autopilot,
-          onclick: async () => { await call('setAutopilot', { on: !s.autopilot }); refresh(); },
+          onclick: async () => { await call('setAutopilot', { on: !s.autopilot }).catch(() => {}); refresh(); },
         }, h('span', { class: 'track' }, h('span', { class: 'knob' })),
           h('span', {}, h('b', {}, t(s.autopilot ? 'pilot.state.on' : 'pilot.state.off')), h('br'),
             h('span', { class: 'faint' }, locked ? t('pilot.locked', { n: s.approvals.needed - s.approvals.done })

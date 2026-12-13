@@ -201,8 +201,14 @@ export function attachment(profile) {
   return [{ filename: `${nice}.${file.split('.').pop()}`, path: dir(file) }];
 }
 
-const sentLog = () => { try { return fs.readFileSync(dir('outreach/sent.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
-const sentToday = (today) => sentLog().filter((x) => x.at.slice(0, 10) === today);
+// Line by line: a half-written last line (crash, power cut) must not make the daily cap and the duplicate guard forget everything.
+const sentLog = () => {
+  let raw; try { raw = fs.readFileSync(dir('outreach/sent.jsonl'), 'utf8'); } catch { return []; }
+  const out = [];
+  for (const l of raw.split('\n')) { if (!l.trim()) continue; try { const x = JSON.parse(l); if (x && typeof x.at === 'string') out.push(x); } catch { /* skip */ } }
+  return out;
+};
+export const sentToday = (today) => sentLog().filter((x) => x.at.slice(0, 10) === today);
 export function followupDay(fromDay, days = 4) {
   const d = new Date(fromDay + 'T12:00:00'); d.setDate(d.getDate() + days);
   while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1);
