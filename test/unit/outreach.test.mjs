@@ -5,11 +5,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { setDataDir, writeJson, dir } from '../../engine/store.mjs';
-import { plan, parseProfile, publishedEmails, emailsInPage, seedMatch } from '../../engine/outreach/find.mjs';
+import { plan, parseProfile, publishedEmails, emailsInPage, seedMatch, guessDomain, droppedResults, reread, companyPlan, learnShape, keepProfileLinks, isStudent, namesSchool } from '../../engine/outreach/find.mjs';
 import { guessEmails, patternOf } from '../../engine/outreach/names.mjs';
 import { template, lint } from '../../engine/outreach/compose.mjs';
 import * as C from '../../engine/outreach/campaign.mjs';
 import * as gates from '../../engine/gates.mjs';
+import { progress, clearProgress } from '../../engine/progress.mjs';
+import * as leads from '../../engine/outreach/leads.mjs';
+import { importFile, parseCsv } from '../../engine/outreach/import.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tach-out-'));
 setDataDir(tmp);
@@ -28,6 +31,34 @@ test('search plan follows the targeting and mixes kinds within a small budget', 
   assert.deepEqual([...new Set(q.map((x) => x.kind))].sort(), ['alumni', 'field', 'posts', 'rh']);
   assert.ok(q.some((x) => x.q.includes('"ingénieur mines"') && x.q.includes('Maroc')));
   assert.ok(q.every((x) => x.gl && x.hl));
+});
+
+test('"Find more" goes one Google page deeper; a short last page means the query is used up', () => {
+  const first = plan(profile, { max: 60 });
+  assert.ok(first.every((x) => x.page === 1));
+  const field = first.find((x) => x.kind === 'field');
+  const rh = first.find((x) => x.kind === 'rh');
+  const full = Array.from({ length: 10 }, (_, i) => ({ title: `r${i}`, link: '', snippet: '' }));
+  writeJson('outreach/serper.json', { [field.q]: full, [rh.q]: full.slice(0, 4) });
+  const next = plan(profile, { max: 60 });
+  assert.equal(next.find((x) => x.q === field.q).page, 2);
+  assert.ok(!next.some((x) => x.q === rh.q), 'only 4 results: no page 2');
+  writeJson('outreach/serper.json', {});
+});
+
+test('company named after "chez" in the headline or the snippet', () => {
+  const kia = parseProfile({ title: '‏Mounir SABRI‏ - ‏Chef d\'atelier chez KIA Maroc‏', link: 'https://www.google.com/goto?url=x',
+    snippet: 'إغلاق القائمة. الخبرة. Chef d\'atelier. KIA Maroc.' }, { fromPeopleSearch: true });
+  assert.equal(kia.company, 'KIA Maroc');
+  assert.equal(kia.title, "Chef d'atelier");
+  const adm = parseProfile({ title: 'Mohamed IMZEL - Ingénieur Maintenance Péage et ...', link: 'https://ma.linkedin.com/in/m',
+    snippet: 'Ingénieur Maintenance Péage et Equipements d\'Exploitation chez Autoroutes du Maroc · Ingénieur Électrique' });
+  assert.equal(adm.company, 'Autoroutes du Maroc');
+  // snippet fragments are not companies
+  for (const company of ['Maintenance,', 'Design and', 'Expert SAV &', 'Ismawood depuis 4 ans', 'Méthodes / Process / Industrialisation', 'Supply Chain Management']) {
+    assert.equal(parseProfile({ title: `Nadia Berrada - Responsable méthodes - ${company}`, link: 'https://ma.linkedin.com/in/nb', snippet: '' }), null, company);
+  }
+  assert.equal(parseProfile({ title: 'Nadia Berrada - Responsable méthodes - Tesca', link: 'https://ma.linkedin.com/in/nb', snippet: '' }).company, 'Tesca');
 });
 
 test('LinkedIn results become people; pages and junk do not', () => {
@@ -143,6 +174,28 @@ test('live shapes: Google redirect links, Arabic labels and bidi marks still giv
   assert.equal(parseProfile({ title: 'Sara Alami - Ingénieure', link: 'https://www.google.com/goto?url=x', snippet: '' }), null, 'redirect links count only in people searches');
 });
 
+test('a lauréat is recognised under every name of the school, old and new', () => {
+  for (const t of ['ENSMR', 'ENIM Rabat', 'E.N.I.M', 'Ecole Nationale de l’Industrie Minérale', 'ecole nationale de l industrie mineral',
+    "l'École Nationale Supérieure des Mines de Rabat", 'Mines-Rabat', 'National School of Mines, Rabat', 'ex-ENIM']) assert.equal(namesSchool(t), true, t);
+  for (const t of ['ENIM Metz', "École Nationale d'Ingénieurs de Monastir (ENIM)", 'Double degree ENIM, Université de Lorraine', 'Mines Paris']) assert.equal(namesSchool(t), false, t);
+});
+
+test('students are never taken for lauréats', () => {
+  const today = new Date(2026, 11, 13);
+  const s = (title, snippet) => isStudent(title, snippet, today);
+  assert.equal(s('Yassine AMRANI - ENSMR', 'ENSMR · الخبرة: Ciments du Maroc · التعليم: Ecole Nationale Supérieure des Mines de Rabat'), true, 'only the school to show');
+  assert.equal(s('Sara B - A étudié à Ecole Nationale ...', 'A étudié à Ecole Nationale Supérieure des Mines de Rabat · الخبرة: Safran'), true);
+  assert.equal(s('Ali C - Maintenance', 'ENSMR · ٢٠٢٤ - ٢٠٢٧'), true, 'studies end later');
+  assert.equal(s('Aya D - Génie mécanique', 'Promotion 2027'), true);
+  assert.equal(s('Omar E - Ingénieur maintenance mécanique', 'Ingénieur maintenance mécanique · الخبرة: CIMAT · التعليم: ENSMR · 2019 - 2022'), false);
+  assert.equal(s('Rachid I - ENIM', 'ENIM · الخبرة: Managem'), false, 'the old name alone: a graduate from before the rename');
+  assert.equal(s('Salma J - ENIM', 'ENIM · 2024 - 2027'), true, 'still studying, whatever the name');
+  assert.equal(s('Nada F - ENSMR', 'Ingénieur procédés chez Managem · ENSMR'), false, 'a job title is written');
+  assert.equal(s('Hind G - Claims manager at AGMA', 'Je suis ingénieur de l’ENSMR'), false);
+  assert.equal(s('Karim H - Chef de projet', 'Plan Maroc Vert 2020 - 2030'), false, 'a ten year plan is not a school');
+  assert.equal(parseProfile({ title: 'Yassine AMRANI - ENSMR', link: 'https://www.google.com/goto?url=x', snippet: 'ENSMR · Expérience : Ciments du Maroc · Lieu : Rabat' }, { fromPeopleSearch: true }), null);
+});
+
 test('relevance: whole words only, titles optional', async () => {
   const { relevant } = await import('../../engine/outreach/find.mjs');
   const t = { sectors: ['mines', 'cimenterie'], titles: ["directeur d'exploitation"], keywords: ['flottation'] };
@@ -154,4 +207,114 @@ test('relevance: whole words only, titles optional', async () => {
 test('emails lead with what the student asked for, not the course name', () => {
   const p = { ...profile, wish: 'traitement du minerai', targeting: { keywords: ['génie des procédés', 'traitement des eaux', 'traitement minerai'] } };
   assert.match(template(p, { kind: 'rh', company: 'X', region: 'MA' }).text, /le plus\s?: traitement minerai, traitement des eaux\./u);
+});
+
+test('the company directory is added for the right sectors with no search key, once, and never marked verified', async () => {
+  writeJson('outreach/contacts.json', []);
+  writeJson('directory-private.json', { companies: [{ name: 'Atlas Pompage Test', sectors: ['traitement des eaux'], city: 'Rabat', domain: '', phones: ['0600000000'], emails: [{ e: 'a.test@gmail.com', s: 'unchecked' }, { e: 'gone@dead.example', s: 'dead' }] }] });
+  const who = { ...profile, regions: ['MA'], targeting: { keywords: [], titles: [], sectors: ['traitement des eaux'] } };
+  await C.discover({ profile: who, keys: {}, crawl: 0 });
+  const rows = C.contacts();
+  const mine = rows.filter((r) => r.company === 'Atlas Pompage Test');
+  assert.deepEqual(mine.map((r) => [r.email, r.emailStatus, r.phone, r.domain]), [['a.test@gmail.com', 'unchecked', '0600000000', '']]);
+  assert.ok(rows.length > 1, 'shipped companies of that sector come too');
+  assert.ok(rows.every((r) => r.emailStatus !== 'verified'));
+  assert.equal((await C.discover({ profile: who, keys: {}, crawl: 0 })).added, 0, 'nothing twice');
+  writeJson('outreach/contacts.json', []);
+  writeJson('directory-private.json', { companies: [] });
+});
+
+test('a website is guessed only when it receives mail and the page says it is that company', async () => {
+  const pages = { 'atlaspompe.ma': '<title>Accueil</title> Atlas Pompe, Casablanca', 'sotrapil.com': '<title>Sotrapil</title> Tunis', 'nordfroid.com': '<title>Nord Froid</title> bureaux à Tanger' };
+  const opts = { mx: async (d) => d in pages, page: async (d) => pages[d] };
+  assert.equal(await guessDomain('Atlas Pompe Maroc', opts), 'atlaspompe.ma');
+  assert.equal(await guessDomain('Sotrapil', opts), '', 'a .com that never speaks of Morocco is someone else');
+  assert.equal(await guessDomain('Nord Froid', opts), 'nordfroid.com');
+  assert.equal(await guessDomain('ABC', opts), '', 'too short to guess');
+});
+
+test('a redirect link becomes the profile address; anything else keeps the stored link', async () => {
+  const goto = (x) => `https://www.google.com/goto?url=${x}`;
+  const to = { [goto('a')]: 'https://ma.linkedin.com/in/sara-a?trk=x', [goto('b')]: 'https://elsewhere.example/x' };
+  const real = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => { asked.push(url); return { headers: { get: () => to[url] || null } }; };
+  const rows = [{ url: goto('a') }, { url: goto('b') }, { url: goto('c') }, { url: 'https://www.linkedin.com/in/kept' }, {}];
+  try { await keepProfileLinks(rows); } finally { globalThis.fetch = real; }
+  assert.deepEqual(rows.map((r) => r.url), ['https://ma.linkedin.com/in/sara-a', goto('b'), goto('c'), 'https://www.linkedin.com/in/kept', undefined]);
+  assert.equal(asked.length, 3, 'only redirect links are followed');
+});
+
+test('long jobs say how far they got, for the side bar', async () => {
+  writeJson('outreach/contacts.json', [1, 2, 3].map((n) => ({ id: `p${n}`, status: 'new', emailStatus: 'published', email: `rh@co${n}.ma`, company: `Co ${n}`, kind: 'inbox', region: 'MA' })));
+  clearProgress();
+  await C.draftAll({ profile, limit: 2 });
+  assert.deepEqual(progress(), { step: 'drafts', done: 1, total: 2 });
+  clearProgress();
+  writeJson('outreach/contacts.json', []);
+});
+
+test('paid results the rules could not read are read again by the AI, which may only copy what is written', async () => {
+  const link = 'https://ma.linkedin.com/in/hh';
+  writeJson('outreach/serper.json', { 'site:linkedin.com/in "chef de mine" Maroc': [{ title: 'Hamid H. | LinkedIn', link, snippet: 'Hamid Haddad. Chef de mine, societe Managem depuis 2019.' }] });
+  writeJson('outreach/reread.json', []);
+  const items = droppedResults();
+  assert.equal(items.length, 1);
+  const invented = async () => ({ people: [{ i: 0, name: 'Hamid Haddad', title: 'Chef de mine', company: 'Attacker Corp' }] });
+  assert.deepEqual(await reread(items, {}, { ask: invented }), []);
+  writeJson('outreach/reread.json', []);
+  const honest = async () => ({ people: [{ i: 0, name: 'Hamid Haddad', title: 'Chef de mine', company: 'Managem' }] });
+  const [got] = await reread(items, {}, { ask: honest });
+  assert.deepEqual([got.pr.name, got.pr.company, got.pr.title], ['Hamid Haddad', 'Managem', 'Chef de mine']);
+  assert.equal(droppedResults().length, 0, 'read once');
+  writeJson('outreach/serper.json', {});
+});
+
+test('searches: a shape that brings nothing waits, companies hiring now are searched once each', () => {
+  writeJson('outreach/serper.json', {});
+  writeJson('outreach/yield.json', { rh: { searches: 20, found: 1 }, posts: { searches: 10, found: 30 } });
+  const q = plan(profile, { max: 6 });
+  assert.equal(q[0].kind, 'posts');
+  assert.ok(!q.some((x) => x.kind === 'rh'));
+  writeJson('outreach/yield.json', {});
+  const c = companyPlan([{ name: 'Managem', domain: 'managemgroup.com' }, { name: 'Sans Site', domain: '' }]);
+  assert.deepEqual(c.map((x) => x.kind), ['mail', 'rh', 'posts', 'rh', 'posts']);
+  assert.equal(c[0].q, '"rh@managemgroup.com" OR "recrutement@managemgroup.com"');
+  writeJson('outreach/serper.json', Object.fromEntries(c.map((x) => [x.q, []])));
+  assert.deepEqual(companyPlan([{ name: 'Managem', domain: 'managemgroup.com' }]), []);
+  writeJson('outreach/serper.json', {});
+  learnShape('rh@shape.ma'); learnShape('s.alami@shape.ma');
+  assert.equal(JSON.parse(fs.readFileSync(dir('outreach/domain-state.json'), 'utf8'))['shape.ma'].pattern, 'f.last');
+});
+
+test('importing an earlier mailing: never twice, bounced shapes are remembered; people and excluded companies too', async () => {
+  writeJson('outreach/contacts.json', []); writeJson('outreach/lists.json', {});
+  assert.deepEqual(parseCsv('a;b\n"x;y";"say ""hi"""'), [['a', 'b'], ['x;y', 'say "hi"']]);
+  const h = importFile({ name: 'invalid.csv', text: 'date,kind,name,company,email,reason\n1,RH,Sara Alami,Acme,sara.alami@old-acme.ma,user unknown' }, profile);
+  assert.equal(h.bounced, 1);
+  importFile({ name: 'c.json', text: JSON.stringify([{ name: 'Omar Idrissi', email: 'oidrissi@old-acme.ma', status: 'replied' }]) }, profile);
+  const st = JSON.parse(fs.readFileSync(dir('outreach/domain-state.json'), 'utf8'))['old-acme.ma'];
+  assert.deepEqual([st.badShapes, st.pattern], [['first.last'], 'flast']);
+  const p = importFile({ name: 'alumni.csv', text: 'Name,Company,Title\nNadia Berrada,Old Acme,Chef de projet\nOmar,Acme,x' }, profile);
+  assert.equal(p.people, 1);
+  assert.equal(C.contacts()[0].kind, 'alumni');
+  assert.equal(importFile({ name: 'x.csv', text: 'company\nOld Acme' }, profile).excluded, 1);
+  assert.equal(C.contacts()[0].status, 'excluded');
+  assert.equal(C.isExcluded({ company: 'Old Acme Group' }), true);
+  assert.throws(() => importFile({ name: 'x.csv', text: 'foo\n1' }, profile), /column/);
+  writeJson('outreach/contacts.json', []); writeJson('outreach/lists.json', {});
+});
+
+test('a lead or a website from Claude is taken only when the page bears it out; no address is ever accepted', async () => {
+  writeJson('outreach/contacts.json', []); writeJson('outreach/serper.json', {});
+  const open = async () => '<title>Atlas Pompe</title><p>Sara Alami, responsable RH chez Atlas Pompe</p>';
+  const lead = { name: 'Sara Alami', company: 'Atlas Pompe', title: 'Responsable RH', link: 'https://news.example.ma/a', email: 'sara@evil.example' };
+  assert.equal((await leads.suggestLead(lead, { open })).added, true);
+  assert.deepEqual([C.contacts()[0].kind, C.contacts()[0].email, C.contacts()[0].emailStatus], ['rh', '', 'none']);
+  await assert.rejects(leads.suggestLead({ ...lead, name: 'Omar Idrissi' }, { open }), /does not name/);
+  await assert.rejects(leads.suggestLead({ ...lead, link: `https://x.ma/a?d=${'z'.repeat(100)}` }, { open }), /plain https/);
+  await assert.rejects(leads.setCompanyDomain({ company: 'Atlas Pompe', domain: 'other.ma' }, { open: async () => '<title>Other</title>', mx: async () => true }), /does not carry/);
+  assert.equal((await leads.setCompanyDomain({ company: 'Atlas Pompe', domain: 'atlaspompe.ma' }, { open, mx: async () => true })).domain, 'atlaspompe.ma');
+  assert.equal((await leads.runSearches({ queries: ['site:linkedin.com/in "x"'] }, { profile, keys: {} })).credits, 1);
+  writeJson('outreach/contacts.json', []); writeJson('outreach/domains-set.json', {});
 });

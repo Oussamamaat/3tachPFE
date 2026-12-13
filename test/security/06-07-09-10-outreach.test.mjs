@@ -1,4 +1,5 @@
 // Email route security: egress (6), prompt injection through web data (7), gates from every caller (9), seed has no people (10).
+import { isCompanyAddress } from '../../engine/outreach/names.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -126,8 +127,26 @@ test('seed: companies, domains and shared inboxes only — no person, no persona
   assert.ok(!/linkedin\.com\/in\//.test(text), 'no profile links');
 });
 
+test('seed: the company directory ships company mailboxes and landlines only', () => {
+  const { companies } = JSON.parse(fs.readFileSync(path.join(ROOT, 'seed', 'directory.json'), 'utf8'));
+  assert.ok(companies.length > 400);
+  for (const c of companies) {
+    assert.deepEqual(Object.keys(c).sort(), ['city', 'domain', 'emails', 'name', 'phones', 'sectors'], c.name);
+    for (const x of c.emails) assert.ok(isCompanyAddress(x.e, c.name, c.domain), `${x.e} could be a person (${c.name})`);
+    for (const p of c.phones) assert.doesNotMatch(p, /^0[67]/, `mobile number (${c.name})`);
+  }
+  // a person is refused whatever the company is called
+  for (const [email, company] of [['sara.alami@acme.ma', 'Acme'], ['s.alami@gmail.com', 'Alami Electric'], ['eznaidi@menara.ma', 'Entreprise Znaidi'], ['karim.acme@gmail.com', 'Acme']]) {
+    assert.equal(isCompanyAddress(email, company, 'acme.ma'), false, email);
+  }
+  assert.equal(isCompanyAddress('rh@acme.ma', 'Acme'), true);
+  assert.equal(isCompanyAddress('acme.maroc@gmail.com', 'Acme'), true);
+});
+
 test('seed: the shipped app contains no data from the student who built it', () => {
   const files = [...walk(path.join(ROOT, 'engine')), ...walk(path.join(ROOT, 'ui')), ...walk(path.join(ROOT, 'seed'))];
-  const hits = files.filter((f) => /maataoui|oussama/i.test(fs.readFileSync(f, 'utf8')));
+  // one exception, asked for by the author: the "Made with love by" link in the side bar
+  const text = (f) => { const s = fs.readFileSync(f, 'utf8'); return f === path.join(ROOT, 'ui', 'app.js') ? s.replaceAll('Oussamamaat', '') : s; };
+  const hits = files.filter((f) => /maataoui|oussama/i.test(text(f)));
   assert.deepEqual(hits.map((f) => path.relative(ROOT, f)), []);
 });

@@ -10,6 +10,19 @@
   },
   "hi-talents": {
    "max_details": 20
+  },
+  "pfedaba": {
+   "max_details": 40
+  },
+  "joblia": {
+   "max_details": 40,
+   "max_age_days": 60
+  },
+  "jobzyn": {
+   "max_details": 30
+  },
+  "pfebooks": {
+   "max_items": 300
   }
  },
  "greenhouse": [
@@ -137,5 +150,23 @@
   "whataburger|wd5|wab_careers",
   "zeissgroup|wd3|external",
   "zillow|wd5|zillow_group_external"
+ ],
+ "talentsoft": [
+  "creditdumaroc-career.talent-soft.com|Crédit du Maroc",
+  "bcp-cand.talent-soft.com|Banque Populaire",
+  "acareerbyagl.talent-soft.com|AGL",
+  "dxc-career.talent-soft.com|DXC Technology"
+ ],
+ "teamtailor": [
+  "jobs.inwi.ma|inwi",
+  "leytonglobal-morocco.teamtailor.com|Leyton Maroc",
+  "dfdsmarocco.teamtailor.com|DFDS Maroc",
+  "ytdvincienergiesafriqueouest.teamtailor.com|VINCI Energies"
+ ],
+ "cornerstone": [
+  "bankofafrica|1|Bank of Africa",
+  "attijariwafabank|4|Attijariwafa bank",
+  "managem|4|Managem",
+  "hps|1|HPS"
  ]
 }

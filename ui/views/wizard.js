@@ -279,7 +279,7 @@ function stepLlm(ctx) {
           if (key.value) await call('setSecret', { name: 'llm', value: key.value });
           key.value = '';
           const r = await call('testLlm');
-          W.tested.llm = r.ok; msg.replaceChildren(status(r.ok, r.ok ? t('wz.l.answered', { s: (r.ms / 1000).toFixed(1) }) : t('wz.k.refused')));
+          W.tested.llm = r.ok; msg.replaceChildren(status(r.ok, r.ok ? t('wz.l.answered', { s: (r.ms / 1000).toFixed(1) }) : t(r.reason ? `wz.l.err.${r.reason}` : 'wz.k.refused', { model: 'qwen2.5:7b' })));
           if (r.ok) rerender();
         } catch (err) { msg.replaceChildren(status(false, `${t('wz.k.refused')} ${errText(err)}`)); }
         finally { btn.disabled = false; }

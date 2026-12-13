@@ -1,0 +1,30 @@
+/* Opening animation: the four arrows meet, the mark slides left and "3tach" opens behind it.
+   The word's box opens from 0 to its full width, so the centred lockup grows and carries the mark left.
+   Plain CSS (no inline styles: the CSP allows only 'self' stylesheets). splash.js removes it. */
+.splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--paper); --u: .30px; cursor: default; }
+.splash .sp-lockup { display: flex; align-items: center; }
+.splash svg { display: block; height: calc(325 * var(--u)); overflow: visible; }
+.splash .sp-mk { width: calc(321 * var(--u)); }
+
+.splash .sp-arrow { fill: var(--clay); opacity: 0; transform-box: view-box;
+  animation: sp-arrive 950ms cubic-bezier(.16,1,.3,1) forwards; }
+.splash .sp-a0 { --dx: 170px;  --dy: 170px;  animation-delay: 150ms; } /* bottom-right */
+.splash .sp-a1 { --dx: -170px; --dy: 170px;  animation-delay: 220ms; } /* bottom-left */
+.splash .sp-a2 { --dx: 170px;  --dy: -170px; animation-delay: 290ms; } /* top-right */
+.splash .sp-a3 { --dx: -170px; --dy: -170px; animation-delay: 360ms; } /* top-left */
+@keyframes sp-arrive { 0% { opacity: 0; transform: translate(var(--dx), var(--dy)); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
+.splash .sp-mk g { transform-box: fill-box; transform-origin: center; animation: sp-settle 460ms cubic-bezier(.33,1,.68,1) 1120ms both; }
+@keyframes sp-settle { 0% { transform: scale(1); } 40% { transform: scale(.93); } 100% { transform: scale(1); } }
+
+.splash .sp-word { overflow: hidden; width: 0; animation: sp-open 950ms cubic-bezier(.65,0,.35,1) 1500ms forwards; }
+@keyframes sp-open { to { width: calc(1100 * var(--u)); } }
+.splash .sp-wd { width: calc(1100 * var(--u)); flex: none; }
+.splash .sp-ink { fill: var(--ink); opacity: 0; transform: translateX(-90px); animation: sp-word 1000ms cubic-bezier(.22,1,.36,1) 1580ms forwards; }
+@keyframes sp-word { to { opacity: 1; transform: none; } }
+.splash .sp-pfe { fill: var(--clay); opacity: 0; transform: translateY(24px); animation: sp-pfe 520ms cubic-bezier(.22,1,.36,1) 2300ms forwards; }
+@keyframes sp-pfe { to { opacity: 1; transform: none; } }
+
+.splash.leave { animation: sp-leave 480ms cubic-bezier(.4,0,.2,1) forwards; pointer-events: none; }
+.splash.leave .sp-lockup { transition: transform 480ms cubic-bezier(.4,0,.2,1); transform: scale(.97); }
+@keyframes sp-leave { to { opacity: 0; visibility: hidden; } }

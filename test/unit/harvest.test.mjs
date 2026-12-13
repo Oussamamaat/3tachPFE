@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { setDataDir, readJson, writeJson } from '../../engine/store.mjs';
-import { harvest, rerank, offers, pool, rank } from '../../engine/apply/harvest.mjs';
+import { harvest, rerank, offers, pool, rank, jobzynOffer, ATS } from '../../engine/apply/harvest.mjs';
 import { relevant } from '../../engine/outreach/find.mjs';
 
 setDataDir(fs.mkdtempSync(path.join(os.tmpdir(), 'tach-harvest-')));
@@ -113,4 +113,24 @@ test('compiled ranking scores exactly like the per-term relevant() rule it repla
     const want = old(o);
     assert.equal(r ? r.score - 2 : null, want, title); // -2: the Morocco bonus, the same in both
   }
+});
+
+test('joblia posts keep the apply link and the address; portal and job pages of the new boards are read', async () => {
+  const before = globalThis.fetch;
+  const ld = '{"@context":"https://schema.org","@type":"JobPosting","title":"Stage PFE flottation","hiringOrganization":{"name":"Mine Co"},"description":"flottation","jobLocation":{"address":{"addressLocality":"Safi","addressCountry":"MA"}}}';
+  globalThis.fetch = async (url) => {
+    const u = new URL(url);
+    const body = u.pathname === '/offre-sitemap.xml' ? '<url><loc>https://joblia.ma/offres-emploi/stage-pfe-mine-co/</loc></url>'
+      : u.hostname === 'joblia.ma' ? `<script type="application/ld+json">${ld}</script><article><a href="https://www.facebook.com/x">f</a><a href="https://careers.mine.example/apply">Postuler</a> rh&#64;mine-co.ma</article>`
+        : u.pathname === '/jobs.rss' ? '<item><title>Stage PFE</title><link>https://x.teamtailor.com/jobs/7-stage</link><tt:location><tt:city>Rabat</tt:city><tt:country>Morocco</tt:country></tt:location></item>' : '';
+    return new Response(body, { status: body ? 200 : 404 });
+  };
+  try {
+    const r = await harvest({ regions: ['MA'], targeting: { keywords: ['flottation'], sectors: [], titles: [] } }, { only: ['joblia'] });
+    assert.deepEqual(r.mails, [{ company: 'Mine Co', email: 'rh@mine-co.ma', url: 'https://joblia.ma/offres-emploi/stage-pfe-mine-co/' }]);
+    assert.equal(Object.values(readJson('apply/offers.json', {})).find((o) => o.source === 'joblia').applyUrl, 'https://careers.mine.example/apply');
+    assert.equal((await ATS.teamtailor('x.teamtailor.com|X'))[0].location, 'Rabat, Morocco');
+  } finally { globalThis.fetch = before; }
+  const jz = jobzynOffer('<title>Stage PFE @ Atlas | Jobzyn</title><script>self.__next_f.push([1,"{\\"slug\\":\\"stage-pfe\\",\\"city\\":[\\"Rabat\\"]}"])</script>', 'https://www.jobzyn.com/companies/atlas/jobs/stage-pfe', 'jz:1');
+  assert.deepEqual([jz.company, jz.title, jz.location], ['Atlas', 'Stage PFE', 'Rabat, Morocco']);
 });

@@ -3,9 +3,10 @@
 // same sources and politeness (robots.txt-permitted sitemaps, delays, per-run caps), but every request goes through
 // net.mjs and the IT-only filter is replaced by the student's targeting.
 import fs from 'node:fs';
-import { request } from '../net.mjs';
+import { request, isAllowed } from '../net.mjs';
 import { readJson, writeJson } from '../store.mjs';
-import { fold } from '../outreach/find.mjs';
+import { report } from '../progress.mjs';
+import { fold, emailsInPage, publishedEmails } from '../outreach/find.mjs';
 
 const SOURCES = JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; 3tachPFE/0.1; student internship search)' };
@@ -19,7 +20,15 @@ async function text(url, opts = {}) {
 }
 async function json(url, opts) { try { return JSON.parse(await text(url, opts)); } catch { return null; } }
 
-const decode = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&#039;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ');
+// HTML entities: numeric ones, accented letters (&eacute; = e + acute accent: French boards write accents this way) and common signs.
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»',
+  hellip: '…', ndash: '–', mdash: '—', times: '×', euro: '€', deg: '°', oelig: 'œ', OElig: 'Œ', szlig: 'ß' };
+const MARK = { acute: '́', grave: '̀', circ: '̂', uml: '̈', cedil: '̧', tilde: '̃', ring: '̊' };
+export const decode = (s) => String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+  if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1)); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ' '; }
+  const a = e.match(/^([a-z])(acute|grave|circ|uml|cedil|tilde|ring)$/i);
+  return ENT[e] ?? (a ? (a[1] + MARK[a[2]]).normalize('NFC') : m);
+});
 const textOf = (html) => decode(String(html || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const sitemapUrls = (xml) => [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
   loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1], lastmod: (m[1].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || null,
@@ -74,7 +83,79 @@ async function details(cands, seen, max, delay, toOffer) {
   return out;
 }
 
+const newest = (a, b) => String(b.lastmod || '').localeCompare(String(a.lastmod || ''));
+// catalogue topics and aggregator posts are named by subject: say they are internships so the ranking sees it
+const pfeTitle = (t) => (INTERN_TITLE.test(t) ? t : `PFE – ${t}`);
+const SHARE = /joblia\.ma|facebook|whatsapp|telegram|twitter|x\.com\/|instagram|youtube|pinterest|linkedin\.com\/(sharing|shareArticle)|gravatar|wp\.com|createNewAlert/i;
+
+/** Jobzyn job page (Next.js flight data): title and company from <title>, the rest from the job object. */
+export function jobzynOffer(html, url, id) {
+  const slug = String(url).split('/jobs/')[1]?.split(/[?#]/)[0] || '';
+  const head = decode((String(html).match(/<title>([^<]*)<\/title>/) || [])[1] || '').match(/^(.*?)\s+@\s+(.*?)\s*\|\s*Jobzyn/);
+  if (!head) return null;
+  let flight = '';
+  for (const m of String(html).matchAll(/self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g)) { try { flight += JSON.parse('"' + m[1] + '"'); } catch {} }
+  const seg = flight.slice(Math.max(0, flight.indexOf(`"slug":"${slug}"`))).slice(0, 60000);
+  const str = (v) => { try { return textOf(JSON.parse(`"${v}"`)); } catch { return ''; } };
+  const cities = ((seg.match(/"city":\[([^\]]*)\]/) || [])[1] || '').split(',').map((c) => c.replace(/"/g, '').trim()).filter(Boolean);
+  const body = [...seg.matchAll(/"(?:introduction|content)":"((?:[^"\\]|\\.)*)"/g)].slice(0, 7).map((m) => str(m[1])).filter(Boolean);
+  return { id, company: head[2], title: head[1], location: cities.map((c) => `${c}, Morocco`).join(' · '), url, description: body.join('\n').slice(0, 5000),
+    postedAt: (seg.match(/"publishedAt":"\$D([^"]+)"/) || [])[1] || null, source: 'jobzyn', region: cities.length ? 'MA' : '' };
+}
+
 const MA = {
+  // PFE aggregator: every post is an internship, so all are read over time, those about the student's field first.
+  pfedaba: async (cfg, seen, words) => {
+    const cands = sitemapUrls(await text('https://pfedaba.ma/sitemap.xml')).filter((u) => u.loc.includes('/stages/'))
+      .map((u) => ({ ...u, id: `pfd:${u.loc.split('/').pop().split('-').pop()}`, hit: slugHit(u.loc.split('/').pop(), words) }))
+      .sort((a, b) => b.hit - a.hit || newest(a, b));
+    return details(cands, seen, cfg.max_details ?? 40, 1200, (html, c) => {
+      const j = jsonLdJobs(html)[0];
+      if (!j) return null;
+      const o = ldOffer(j, c.id, 'pfedaba', c.loc);
+      return { ...o, title: pfeTitle(o.title) };
+    });
+  },
+  // Relay of company campaigns: the real apply link and, on some posts, the address to write to.
+  joblia: async (cfg, seen, words) => {
+    const maxAge = Date.now() - (cfg.max_age_days ?? 60) * 864e5;
+    const cands = sitemapUrls(await text('https://joblia.ma/offre-sitemap.xml'))
+      .filter((u) => u.loc.includes('/offres-emploi/') && (!u.lastmod || +new Date(u.lastmod) >= maxAge))
+      .map((u) => { const slug = u.loc.replace(/\/$/, '').split('/').pop(); return { ...u, slug, id: `jbl:${slug}` }; })
+      .filter((u) => internish(u.slug) || slugHit(u.slug, words)).sort(newest);
+    return details(cands, seen, cfg.max_details ?? 40, 1200, (html, c) => {
+      const j = jsonLdJobs(html)[0];
+      if (!j) return null;
+      const o = ldOffer(j, c.id, 'joblia', c.loc);
+      const article = (html.match(/<article[\s\S]*?<\/article>/) || [html])[0];
+      const link = [...article.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => decode(m[1])).find((u) => !SHARE.test(u)) || '';
+      const mail = emailsInPage(article).find((e) => !e.endsWith('@joblia.ma')) || '';
+      return { ...o, url: link && isAllowed(link) ? link : c.loc, applyUrl: link,
+        description: [o.description.slice(0, 4400), mail && `Candidature par email : ${mail}`, link && `Postuler : ${link}`].filter(Boolean).join('\n') };
+    });
+  },
+  jobzyn: async (cfg, seen, words) => {
+    // the sitemap lists the bare host, which only redirects to www
+    const cands = sitemapUrls(await text('https://www.jobzyn.com/sitemap.xml')).filter((u) => /\/companies\/[^/]+\/jobs\//.test(u.loc))
+      .map((u) => ({ ...u, loc: u.loc.replace('://jobzyn.com/', '://www.jobzyn.com/') }))
+      .map((u) => ({ ...u, slug: u.loc.split('/jobs/')[1] })).map((u) => ({ ...u, id: `jz:${u.slug}` }))
+      .filter((u) => internish(u.slug) || slugHit(u.slug, words)).sort(newest);
+    return details(cands, seen, cfg.max_details ?? 30, 1200, (html, c) => jobzynOffer(html, c.loc, c.id));
+  },
+  // Company PFE books: one feed request carries every topic with its full text (company form or address inside).
+  pfebooks: async (cfg) => {
+    let xml = '';
+    for (const where of ['', '&search_location=Maroc']) xml += await text(`https://pfebooks.com/?feed=job_feed&posts_per_page=${cfg.max_items ?? 300}${where}`);
+    return rssItems(xml).map((it) => {
+      const body = textOf(xmlTag(it, 'content:encoded'));
+      const location = decode(xmlTag(it, 'job_listing:location'));
+      const due = body.match(/(?:date limite|deadline)[^0-9]{0,20}(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/i);
+      return { id: `pfb:${(xmlTag(it, 'guid').match(/p=(\d+)/) || [])[1] || xmlTag(it, 'link')}`, company: decode(xmlTag(it, 'job_listing:company')),
+        title: pfeTitle(decode(xmlTag(it, 'title'))), location, url: xmlTag(it, 'link'), description: body.slice(0, 5000),
+        validThrough: due ? `${due[3]}-${due[2].padStart(2, '0')}-${due[1].padStart(2, '0')}T23:59:59` : null, postedAt: isoDate(xmlTag(it, 'pubDate')),
+        source: 'pfebooks', region: /maroc|morocco/i.test(location) ? 'MA' : '' };
+    }).filter((o, i, all) => o.title && o.url && all.findIndex((x) => x.id === o.id) === i);
+  },
   'stagiaires.ma': async (cfg, seen, words) => {
     const maxAge = Date.now() - (cfg.max_age_days ?? 45) * 864e5;
     const urls = [];
@@ -117,10 +198,63 @@ const strip = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g,
 const intern = (title) => INTERN_TITLE.test(String(title || ''));
 const DETAIL_CAP = 15; // new detail pages read per company and run; the rest wait for the next run
 
+const xmlTag = (x, n) => ((x.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '').trim();
+const rssItems = (xml) => [...String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+const isoDate = (s) => { const d = new Date(s || NaN); return Number.isNaN(+d) ? null : d.toISOString(); };
+
 // Company job APIs. Each takes (slug, cache): cache = the raw offer cache (id -> offer), so a posting whose details were
 // read on an earlier run is not fetched again. Only internships are kept (the ranking drops the rest anyway), which keeps
 // the cache and seen.json small and avoids downloading thousands of job descriptions.
 export const ATS = {
+  // Career sites Moroccan employers use. Talentsoft, "host|Company": public RSS; the place may only be on the posting's page.
+  talentsoft: async (entry, cache = {}) => {
+    const [host, name] = String(entry).split('|');
+    const out = [];
+    let fetched = 0;
+    for (const it of rssItems(await text(`https://${host}/handlers/offerRss.ashx?LCID=1036&top=200`))) {
+      const url = decode(xmlTag(it, 'link'));
+      const title = decode(xmlTag(it, 'title')).replace(/^\d{4}-\d+\s*-\s*/, '');
+      if (!url || !intern(title)) continue;
+      const id = `ts:${host.split('.')[0]}:${(url.match(/idOffre=(\d+)/) || [])[1] || xmlTag(it, 'guid')}`;
+      if (cache[id]) { out.push(cache[id]); continue; }
+      let location = [...it.matchAll(/<category>([^<]*)<\/category>/g)].map((m) => decode(m[1]).trim())
+        .filter((c) => c && !c.includes('/') && !/^(stage|cdi|cdd|alternance|int[ée]rim|freelance|internship|apprentissage|vie|temps (plein|partiel))$/i.test(c)).pop() || '';
+      if (!location && fetched++ < DETAIL_CAP) {
+        try { location = textOf(((await text(url)).match(/Lieu\s*:\s*([^.<"]{2,60})/) || [])[1]); } catch { /* next run */ }
+        await sleep(500);
+      }
+      out.push({ id, company: name || host, title, location, url, description: textOf(decode(xmlTag(it, 'description'))).slice(0, 5000), postedAt: isoDate(xmlTag(it, 'pubDate')), source: 'talentsoft', region: '' });
+    }
+    return out;
+  },
+  // Teamtailor, "host|Company": public RSS with city and country.
+  teamtailor: async (entry) => {
+    const [host, name] = String(entry).split('|');
+    return rssItems(await text(`https://${host}/jobs.rss`)).map((it) => {
+      const url = xmlTag(it, 'link');
+      const location = [...new Set([...it.matchAll(/<tt:location>([\s\S]*?)<\/tt:location>/g)].map((m) => [xmlTag(m[1], 'tt:city'), xmlTag(m[1], 'tt:country')].filter(Boolean).join(', ')).filter(Boolean))].join(' · ');
+      return { id: `tt:${host.split('.')[0]}:${(url.match(/\/jobs\/(\d+)/) || [])[1] || xmlTag(it, 'guid')}`, company: name || host, title: decode(xmlTag(it, 'title')), location, url,
+        description: textOf(decode(xmlTag(it, 'description'))).slice(0, 5000), postedAt: isoDate(xmlTag(it, 'pubDate')), source: 'teamtailor', region: '' };
+    }).filter((o) => o.title && o.url && intern(o.title));
+  },
+  // Cornerstone, "tenant|siteId|Company": the career page hands every visitor an anonymous token for its own search.
+  cornerstone: async (entry) => {
+    const [corp, site, name] = String(entry).split('|');
+    const page = await text(`https://${corp}.csod.com/ux/ats/careersite/${site}/home?c=${corp}`);
+    const ctx = JSON.parse((page.match(/csod\.context=(\{.*?\});/s) || [])[1] || 'null');
+    if (!ctx) return [];
+    const body = { careerSiteId: +site, careerSitePageId: +site, pageNumber: 1, pageSize: 100, cultureId: ctx.cultureID || 1, searchText: '', cultureName: ctx.cultureName || 'en-US',
+      states: [], countryCodes: [], cities: [], placeID: '', radius: null, postingsWithinDays: null, customFieldCheckboxKeys: [], customFieldDropdowns: [], customFieldRadios: [] };
+    const d = await json(`${ctx.endpoints.cloud}rec-job-search/external/jobs`, { method: 'POST', headers: { ...UA, 'Content-Type': 'application/json', Authorization: `Bearer ${ctx.token}` }, body: JSON.stringify(body) });
+    const day = (s) => { const m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+    return (d?.data?.requisitions || []).map((r) => ({
+      id: `cs:${corp}:${r.requisitionId}`, company: name || corp, title: textOf(r.displayJobTitle),
+      location: (r.locations || []).map((l) => [l.city, countryName(l.country)].filter(Boolean).join(', ')).filter(Boolean).join(' · '),
+      url: `https://${corp}.csod.com/ux/ats/careersite/${site}/home/requisition/${r.requisitionId}?c=${corp}`, description: textOf(r.externalDescription).slice(0, 5000),
+      postedAt: day(r.postingEffectiveDate), validThrough: day(r.postingExpirationDate) ? `${day(r.postingExpirationDate)}T23:59:59` : null,
+      source: 'cornerstone', region: (r.locations || []).some((l) => l.country === 'MA') ? 'MA' : '',
+    })).filter((o) => o.title && intern(o.title));
+  },
   // List first (titles only, small), then the full text of the internships only: `?content=true` on boards like Stripe or
   // GitLab is several MB for a handful of internships.
   greenhouse: async (slug, cache = {}) => {
@@ -308,14 +442,21 @@ export async function harvest(profile, { only = null, log = () => {}, concurrenc
   if (regions.includes('MA')) for (const [name, cfg] of Object.entries(SOURCES.morocco)) if (!only || only.includes(name)) add(name, name, () => MA[name](cfg, seen, words));
   // Company job APIs: international companies, many with Moroccan, European or Gulf sites. Greenhouse, Lever, Ashby and
   // SmartRecruiters each serve every company from one host; each Workday tenant has its own.
-  for (const api of ['workday', 'smartrecruiters', 'greenhouse', 'lever', 'ashby']) {
+  // The remote-first foreign boards carry IT posts: not worth the wait for another field looking only in Morocco.
+  const abroad = regions.some((r) => r !== 'MA') || /informatique|logiciel|software|data|d[ée]veloppeur|esn|cloud|devops|r[ée]seau|cyber|t[ée]l[ée]com/i
+    .test([...(profile.targeting?.sectors || []), ...(profile.targeting?.keywords || []), ...(profile.targeting?.titles || [])].join(' '));
+  for (const api of ['talentsoft', 'teamtailor', 'cornerstone', 'workday', 'smartrecruiters', 'greenhouse', 'lever', 'ashby']) {
     if (only && !only.includes(api)) continue;
+    if (!abroad && ['greenhouse', 'lever', 'ashby'].includes(api)) continue;
     for (const slug of SOURCES[api] || []) {
-      const host = api === 'workday' ? `workday:${String(slug).split('|').slice(0, 2).join('.')}` : api;
+      const host = api === 'workday' ? `workday:${String(slug).split('|').slice(0, 2).join('.')}` : ['talentsoft', 'teamtailor', 'cornerstone'].includes(api) ? String(slug).split('|')[0] : api;
       add(host, `${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug, raw));
     }
   }
-  await pool([...hosts.values()].map((list) => async () => { for (const task of list) await task(); }), concurrency);
+  const total = [...hosts.values()].reduce((n, list) => n + list.length, 0);
+  let finished = 0;
+  report('sources', 0, total);
+  await pool([...hosts.values()].map((list) => async () => { for (const task of list) { await task(); report('sources', ++finished, total); } }), concurrency);
   const at = new Date().toISOString();
   for (const o of got) { seen[o.id] = 1; raw[o.id] = { ...o, fetchedAt: at }; }
   pruneRaw(raw);
@@ -324,7 +465,9 @@ export async function harvest(profile, { only = null, log = () => {}, concurrenc
   const score = ranker(profile);
   const kept = got.filter((o) => score(o)).length;
   const { listed } = rerank(profile, { raw });
-  return { found: got.length, kept, listed, errors };
+  // company addresses published by the offers that match: they go to Contacts without any search
+  const mails = got.filter((o) => score(o)).flatMap((o) => publishedEmails(o.description).filter((e) => !/@(joblia|pfebooks|pfedaba|jobzyn|stagiaires|rekrute)\./.test(e)).slice(0, 2).map((email) => ({ company: o.company, email, url: o.url })));
+  return { found: got.length, kept, listed, errors, mails };
 }
 
 /** Ranked offers, best first; the same offer posted on two boards is shown once. */

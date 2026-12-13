@@ -4,9 +4,21 @@ import { h, call } from '../dom.js';
 import { t } from '../i18n.js';
 
 let profile = null;
+let imported = null; // the last import's result, kept while the screen redraws
 
 export function render(s, ctx) {
   const page = h('div', { class: 'page' });
+  const importCard = () => {
+    const input = h('input', { type: 'file', id: 'histfile', accept: '.csv,.json', class: 'visually-hidden', onchange: async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { imported = { ok: true, ...(await call('importData', { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })) }; } catch (err) { imported = { ok: false, msg: err.message }; }
+      draw();
+    } });
+    return h('section', { class: 'card stack' },
+      h('h2', {}, t('rg.import')), h('p', { class: 'muted' }, t('rg.import.why')),
+      h('div', { class: 'inline' }, input, h('label', { class: 'btn', for: 'histfile' }, t('rg.import.btn'))),
+      imported ? h('p', { class: imported.ok ? 'ok-text' : 'warn-text', role: 'status' }, imported.ok ? t('rg.import.done', imported) : imported.msg) : null);
+  };
   const draw = () => {
     const p = profile;
     const items = [
@@ -34,7 +46,8 @@ export function render(s, ctx) {
           h('button', { class: `btn ${firstMissing && firstMissing[0] === key ? 'btn-primary' : ''}`, type: 'button', 'aria-label': `${t(st === 'ok' ? 'rg.edit' : 'rg.set')}: ${t(`rg.${key}`)}`, onclick: () => ctx.setup(step) },
             t(st === 'ok' ? 'rg.edit' : 'rg.set')));
       })),
-      h('div', { class: 'inline' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ctx.setup(0) }, t('rg.all'))));
+      h('div', { class: 'inline' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ctx.setup(0) }, t('rg.all'))),
+      importCard());
   };
   draw();
   call('getProfile').then((p) => { profile = p; draw(); }).catch(() => {});

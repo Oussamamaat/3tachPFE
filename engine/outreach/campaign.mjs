@@ -4,18 +4,20 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { readJson, writeJson, appendLine, dir } from '../store.mjs';
+import { report } from '../progress.mjs';
 import { audit, log } from '../audit.mjs';
 import * as gates from '../gates.mjs';
 import { send as smtpSend, imap, isEmail } from '../mail.mjs';
-import { guessEmails, isGeneric } from './names.mjs';
-import { plan, search, parseProfile, publishedEmails, relevant, ASKS_FOR_CV, resolveDomain, crawlInboxes, seed, seedMatch, fold } from './find.mjs';
-import { verifyContact, domainState } from './verify.mjs';
+import { guessEmails, isGeneric, isShared, isFreeHost, patternOf } from './names.mjs';
+import { plan, search, parseProfile, publishedEmails, relevant, ASKS_FOR_CV, resolveDomain, crawlInboxes, seed, seedMatch, directory, droppedResults, reread, companyPlan, sameName, learnShape, fold, keepProfileLinks, namesSchool } from './find.mjs';
+import { verifyContact, domainState, hasMx } from './verify.mjs';
 import { compose, followup, lint } from './compose.mjs';
 
 const FILE = 'outreach/contacts.json';
 export const contacts = () => readJson(FILE, []);
 const save = (rows) => writeJson(FILE, rows);
-export const lists = () => ({ excluded: { emails: [], domains: [], companies: [] }, optout: [], ...readJson('outreach/lists.json', {}) });
+// history: addresses from the student's earlier mailing (imported), never written to again.
+export const lists = () => ({ excluded: { emails: [], domains: [], companies: [] }, optout: [], history: { sent: [], bounced: [] }, ...readJson('outreach/lists.json', {}) });
 const saveLists = (l) => writeJson('outreach/lists.json', l);
 const id = () => crypto.randomBytes(6).toString('hex');
 const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -32,7 +34,8 @@ export function update(cid, patch) {
 
 export function isExcluded(r, l = lists()) {
   const e = String(r.email || '').toLowerCase();
-  return l.excluded.emails.includes(e) || l.excluded.domains.includes(r.domain) || l.excluded.companies.includes(fold(r.company));
+  // "OCP" also leaves out "OCP Group"
+  return l.excluded.emails.includes(e) || l.excluded.domains.includes(r.domain) || l.excluded.companies.some((c) => c === fold(r.company) || sameName(c, r.company));
 }
 export const isOptedOut = (email, l = lists()) => l.optout.includes(String(email).toLowerCase()) || l.optout.includes('@' + String(email).split('@')[1]);
 
@@ -46,26 +49,85 @@ export function addContact(c) {
   return row;
 }
 
+/** Companies of the offers still open, with their website when already known. */
+function hiring() {
+  const domains = readJson('outreach/domains.json', {});
+  const names = Object.values(readJson('apply/offers.json', {})).filter((o) => ['new', 'ready'].includes(o.status || 'new') && o.region === 'MA' && o.company)
+    .sort((a, b) => (b.score || 0) - (a.score || 0)).map((o) => o.company);
+  // then companies where alumni work: a spontaneous application has its best chance there
+  names.push(...contacts().filter((c) => c.kind === 'alumni' && c.company).map((c) => c.company));
+  return [...new Map(names.map((n) => [fold(n), n])).values()].map((name) => ({ name, domain: seedMatch(name)?.domain || domains[fold(name)] || '' }));
+}
+
 // ---------- 1. discover ----------
 /** Searches people from the student's targeting, plus shared inboxes of seed companies in the student's sectors. */
-export async function discover({ profile, keys, max = 24, crawl = 8 }) {
+// `queries`: run exactly these searches (written by Claude, approved by the student) and nothing else.
+export async function discover({ profile, keys, max = 24, crawl = 24, llmCfg = null, queries = null }) {
   const rows = contacts();
   const added = [];
-  // One person = one row, whatever link form the search returned (Google redirect links change).
-  const key = (c) => (c.email ? c.email.toLowerCase() : `${fold(c.name)}|${fold(c.company)}`);
-  const seen = new Set(rows.map(key));
+  // One person = one row, whatever link form the search returned (Google redirect links change) and however the
+  // company was read ("Royal air" one run, "Royal Air Maroc Express" the next): same address, same name or same profile.
+  const idKeys = (c) => [c.email && `e:${c.email.toLowerCase()}`, c.name && `n:${fold(c.name)}`,
+    c.url && !/google\.com\/goto/.test(c.url) && `u:${c.url.toLowerCase()}`, !c.email && !c.name && `c:${fold(c.company)}`].filter(Boolean);
+  const seen = new Set(rows.flatMap(idKeys));
+  const l = lists();
+  const written = new Set([...l.history.sent, ...l.history.bounced]);
   const add = (c) => {
-    const k = key(c);
-    if (seen.has(k)) return;
-    seen.add(k);
+    if (c.email && written.has(c.email.toLowerCase())) return;
+    const k = idKeys(c);
+    if (k.some((x) => seen.has(x))) return;
+    k.forEach((x) => seen.add(x));
     const row = { id: id(), status: 'new', emailStatus: c.email ? 'published' : 'none', created: new Date().toISOString(), ...c };
+    if (isExcluded(row, l)) row.status = 'excluded';
     rows.push(row); added.push(row);
   };
 
   const t = profile.targeting;
-  const results = keys.serper ? await search(plan(profile, { max }), keys.serper) : [];
-  for (const q of results) for (const res of q.results) {
+  const sectors = (t?.sectors || []).map(fold);
+  const regions = profile.regions?.length ? profile.regions : ['MA'];
+  const wanted = (x) => x.sectors.some((y) => sectors.includes(fold(y)));
+
+  // The company directory first: no search, no key. Added before the searches so those only bring back other addresses.
+  if (!queries && regions.includes('MA')) for (const c of directory().filter(wanted)) {
+    // at most 3 addresses per company, the ones seen on its site today first; dead domains are never listed
+    for (const x of c.emails.filter((x) => x.s !== 'dead').sort((a, b) => (b.s === 'published') - (a.s === 'published')).slice(0, 3)) {
+      const host = x.e.split('@')[1];
+      add({ kind: 'inbox', name: '', title: '', company: c.name, domain: c.domain || (isFreeHost(host) ? '' : host), region: 'MA', email: x.e, emailStatus: x.s,
+        phone: c.phones[0] || '', source: 'seed' });
+    }
+  }
+
+  function person(pr, res, q) {
     const text = `${res.title} ${res.snippet}`.replace(/[‎‏‪-‮⁦-⁩]/g, '');
+    let kind = q.kind;
+    if (kind === 'alumni' && !namesSchool(text)) kind = 'field'; // only call someone an alumnus when the result says so
+    // The person must be in the student's sectors: the text says so, or the company is a seed company of those sectors,
+    // or their headline carries the exact job title this search asked for ("Responsable méthodes" at ENGIE, SGTM…).
+    // (A loose title word is not enough: "directeur d'exploitation" also means port or logistics manager.)
+    const sm = seedMatch(pr.company);
+    const asked = q.kind === 'field' ? (q.q.match(/"([^"]+)"/) || [])[1] : '';
+    const inSector = relevant(text, t, { titles: false }) || (sm && sm.sectors.some((x) => sectors.includes(fold(x))))
+      || (!!asked && fold(pr.title).includes(fold(asked)));
+    // a search about one company: anyone it shows at that company is wanted
+    if (!inSector && !q.loose && kind !== 'alumni' && !(q.company && sameName(pr.company, q.company))) return;
+    add({ kind, name: pr.name, title: pr.title, company: pr.company, domain: '', region: q.region, email: '', url: pr.url, source: res.link });
+  }
+
+  const results = keys.serper ? await search(queries || plan(profile, { max }), keys.serper) : [];
+  // Companies with an internship offer on the list right now: search each for its mailbox, recruiters and posts.
+  // A refused query here must not lose the run.
+  if (keys.serper && !queries) results.push(...await search(companyPlan(hiring()), keys.serper).catch(() => []));
+  const tally = readJson('outreach/yield.json', {});
+  for (const q of results) { const before = added.length; for (const res of q.results) {
+    const text = `${res.title} ${res.snippet}`.replace(/[‎‏‪-‮⁦-⁩]/g, '');
+    if (q.kind === 'mail') {
+      // the company's own shared mailboxes; a personal address here only shows how its addresses are written
+      for (const e of publishedEmails(text).filter((e) => e.endsWith('@' + q.domain))) {
+        if (isShared(e)) add({ kind: 'inbox', name: '', title: '', company: q.company, domain: q.domain, region: q.region, email: e, source: res.link });
+        else learnShape(e);
+      }
+      continue;
+    }
     // Addresses published in a recruiting post, only when the post is about what the student wants.
     if (relevant(text, t) && (q.kind === 'posts' || ASKS_FOR_CV.test(text))) {
       for (const e of publishedEmails(text, { allowFree: ASKS_FOR_CV.test(text) })) {
@@ -77,46 +139,76 @@ export async function discover({ profile, keys, max = 24, crawl = 8 }) {
     }
     if (q.kind === 'posts') continue;
     const pr = parseProfile(res, { fromPeopleSearch: true });
-    if (!pr) continue;
-    let kind = q.kind;
-    if (kind === 'alumni' && !/ensmr|enim|mines de rabat/i.test(text)) kind = 'field'; // only call someone an alumnus when the result says so
-    // The person must be in the student's sectors: the text says so, or the company is a seed company of those sectors.
-    // (A job title alone is not enough: "directeur d'exploitation" also means port or logistics manager.)
-    const sm = seedMatch(pr.company);
-    const inSector = relevant(text, t, { titles: false }) || (sm && sm.sectors.some((x) => (t?.sectors || []).map(fold).includes(fold(x))));
-    if (!inSector && kind !== 'alumni') continue;
-    add({ kind, name: pr.name, title: pr.title, company: pr.company, domain: '', region: q.region, email: '', url: pr.url, source: res.link });
+    if (pr) person(pr, res, q);
+  }
+    const shape = q.shape || q.kind;
+    tally[shape] = { searches: (tally[shape]?.searches || 0) + 1, found: (tally[shape]?.found || 0) + added.length - before };
+  }
+  writeJson('outreach/yield.json', tally);
+  // Searches already paid for hold people the rules could not read: the student's AI model reads those again.
+  if (llmCfg) for (const { item, pr } of await reread(droppedResults(), llmCfg)) {
+    const kind = /ENSMR/.test(item.q) ? 'alumni' : /talent acquisition/.test(item.q) ? 'rh' : 'field';
+    const region = /Dubai/.test(item.q) ? 'GULF' : /France/.test(item.q) ? 'EU' : /S[ée]n[ée]gal/.test(item.q) ? 'AFRICA' : 'MA';
+    if (regions.includes(region)) person(pr, item, { kind, region, q: item.q });
   }
 
-  // Seed companies in the student's sectors: their published shared inboxes (crawl a few that have none yet).
-  const sectors = (profile.targeting?.sectors || []).map(fold);
-  const regions = profile.regions?.length ? profile.regions : ['MA'];
-  let crawled = 0;
-  for (const s of seed().filter((x) => regions.includes(x.region) && x.sectors.some((y) => sectors.includes(fold(y))))) {
-    let inboxes = s.inboxes;
-    if (!inboxes.length && crawled < crawl) { crawled++; inboxes = await crawlInboxes(s.domain).catch(() => []); }
-    for (const e of inboxes) add({ kind: 'inbox', name: '', title: '', company: s.name, domain: s.domain, region: s.region, email: e, source: 'seed' });
+  // Seed companies in the student's sectors: their published shared inboxes. Sites without one in the list are read
+  // once each, a few at a time, `crawl` new ones per run.
+  const targets = queries ? [] : seed().filter((x) => regions.includes(x.region) && wanted(x));
+  const visited = readJson('outreach/crawled.json', {});
+  const todo = targets.filter((x) => !x.inboxes.length && !x.listed && x.domain && !visited[x.domain]).slice(0, crawl);
+  for (let i = 0; i < todo.length; i += 6) {
+    report('sites', i, todo.length);
+    await Promise.all(todo.slice(i, i + 6).map(async (x) => { visited[x.domain] = await crawlInboxes(x.domain).catch(() => []); }));
+    writeJson('outreach/crawled.json', visited);
   }
+  for (const s of targets) for (const e of s.inboxes.length ? s.inboxes : visited[s.domain] || []) add({ kind: 'inbox', name: '', title: '', company: s.name, domain: s.domain, region: s.region, email: e, source: 'seed' });
+  await keepProfileLinks(rows);
   save(rows);
   return { added: added.length, searches: results.length };
 }
 
 // ---------- 2. emails: guess + verify ----------
-export async function findEmails({ keys, limit = 30 }) {
+// Who is looked up first when credits or time run short: alumni answer most, then directors.
+const worth = (r) => (r.kind === 'alumni' ? 0 : /directeur|directrice|director|drh|chef|head/i.test(r.title || '') ? 1 : r.kind === 'rh' ? 2 : 3);
+
+export async function findEmails({ keys, limit = 30, listed = 20 }) {
   const rows = contacts();
   const l = lists();
   let done = 0;
-  for (const r of rows.filter((x) => x.status === 'new' && x.emailStatus === 'none' && x.name)) {
+  const bounced = new Set(l.history.bounced);
+  const waiting = rows.filter((x) => x.status === 'new' && x.emailStatus === 'none' && x.name).sort((a, b) => worth(a) - worth(b));
+  for (const r of waiting) {
     if (done >= limit) break;
+    report('emails', done, Math.min(waiting.length, limit));
     done++;
     if (!r.domain) r.domain = await resolveDomain(r.company, keys.serper).catch(() => '');
     if (!r.domain) { r.emailStatus = 'invalid'; r.why = 'company website not found'; continue; }
-    const pattern = domainState()[r.domain]?.pattern || seed().find((s) => s.domain === r.domain)?.pattern || 'first.last';
-    r.candidates = guessEmails(r.name, r.domain, pattern);
+    // Moroccan sites often have no mail server of their own: the group mails from its .com (vinci-energies.ma -> .com)
+    if (await hasMx(r.domain) === false) {
+      const com = r.domain.replace(/\.(co\.ma|ma|fr|net|org|co)$/, '.com');
+      if (com !== r.domain && await hasMx(com)) r.domain = com;
+    }
+    const bad = domainState()[r.domain]?.badShapes || [];
+    const pattern = domainState()[r.domain]?.pattern || seed().find((s) => s.domain === r.domain)?.pattern || (bad.includes('first.last') ? 'flast' : 'first.last');
+    // never an address that already bounced; shapes that bounced at this company are tried last
+    const shapeBad = (e) => bad.includes(patternOf(r.name, e));
+    r.candidates = guessEmails(r.name, r.domain, pattern).filter((e) => !bounced.has(e)).sort((a, b) => shapeBad(a) - shapeBad(b));
     const v = await verifyContact(r, keys).catch((e) => ({ email: r.candidates[0] || '', emailStatus: 'guessed', why: e.message }));
     Object.assign(r, { email: v.email, emailStatus: v.emailStatus, why: v.why || '' });
+    r.risk = !!v.email && v.emailStatus !== 'verified' && shapeBad(v.email);
     if (v.optout && v.email) { l.optout.push(v.email.toLowerCase()); r.status = 'optout'; }
     save(rows); // progress survives a crash
+  }
+  // Addresses held but never checked: confirm a few per run with what is left of the free daily credits.
+  const unchecked = keys.qev || keys.hunter ? rows.filter((x) => x.status === 'new' && x.emailStatus === 'unchecked').slice(0, listed) : [];
+  for (const [i, r] of unchecked.entries()) {
+    report('emails', i, unchecked.length);
+    const v = await verifyContact({ name: '', domain: r.email.split('@')[1], candidates: [r.email] }, keys).catch(() => null);
+    if (!v || v.emailStatus === 'guessed') break; // no credits left, or the service is down
+    Object.assign(r, { emailStatus: v.emailStatus, why: v.why || '' });
+    if (v.optout) { l.optout.push(r.email.toLowerCase()); r.status = 'optout'; }
+    save(rows);
   }
   saveLists(l);
   return { checked: done };
@@ -126,8 +218,12 @@ export async function findEmails({ keys, limit = 30 }) {
 export async function draftAll({ profile, llmCfg = null, limit = 40 }) {
   const rows = contacts();
   let n = 0;
-  for (const r of rows.filter((x) => x.status === 'new' && x.email && ['verified', 'published', 'guessed', 'catchall'].includes(x.emailStatus))) {
+  // best first: a checked address, then one the company publishes, then the uncertain ones
+  const order = ['verified', 'published', 'catchall', 'guessed', 'unchecked'];
+  const todo = rows.filter((x) => x.status === 'new' && x.email && !x.risk && order.includes(x.emailStatus)).sort((a, b) => order.indexOf(a.emailStatus) - order.indexOf(b.emailStatus));
+  for (const r of todo) {
     if (n >= limit) break;
+    report('drafts', n, Math.min(todo.length, limit));
     const m = await compose(profile, r, { llmCfg });
     Object.assign(r, { subject: m.subject, text: m.text, lang: m.lang, ai: m.ai, problems: m.problems, status: 'ready' });
     n++;
@@ -227,12 +323,13 @@ export async function sendDue({ account, profile, actor = 'ui', batch = id(), no
   try {
     for (const r of due) {
       if (out.sent + out.followups >= max) break;
+      report('send', out.sent + out.followups, Math.min(due.length, max));
       const isFollow = r.status !== 'approved' && r.status !== 'ready';
       const log0 = sentToday(ymd(now()));
       const ctx = {
-        sentToday: log0.length, sentTodayCompany: log0.filter((x) => x.domain === r.domain).length,
+        sentToday: log0.length, sentTodayCompany: log0.filter((x) => (x.domain || x.to) === (r.domain || String(r.email).toLowerCase())).length,
         approved: r.status === 'approved' || isFollow, optedOut: isOptedOut(r.email, l) || isExcluded(r, l),
-        duplicate: !isFollow && prior.has(r.email.toLowerCase()), lintOk: !(r.problems?.length), batch, now: now(),
+        duplicate: !isFollow && (prior.has(r.email.toLowerCase()) || l.history.sent.includes(r.email.toLowerCase())), lintOk: !(r.problems?.length), batch, now: now(),
       };
       // A test run only writes to the student's own mailbox: no window or cap applies, the content checks still do.
       const verdict = redirectTo ? { ok: !r.problems?.length && !isFollow, reasons: ['test'] } : gates.check('email', ctx);

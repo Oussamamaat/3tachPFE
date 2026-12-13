@@ -81,10 +81,11 @@ function aside(o) {
   const p = o.packet;
   const checks = [
     [!!o.letter && !p?.problems?.length, o.letter ? (p?.problems?.length ? t('of.c.letterBad', { p: p.problems.join(', ') }) : t('of.c.letter')) : t('of.c.noLetter')],
-    [!!p?.files?.includes('letter_pdf') && p.files.includes('cv'), p?.errors?.length ? t('of.c.files', { e: p.errors[0] }) : !p ? t('of.c.noLetter')
-      : !p.files?.includes('cv') ? t('of.c.noCv') : t('of.c.pdf')],
+    // files row only once a packet exists (before that the letter row already says nothing is written)
+    p ? [!!p.files?.includes('letter_pdf') && p.files.includes('cv'), p.errors?.length ? t('of.c.files', { e: p.errors[0] })
+      : !p.files?.includes('cv') ? t('of.c.noCv') : t('of.c.pdf')] : null,
     [!o.again, o.again ? t('of.c.again') : t('of.c.first')],
-  ];
+  ].filter(Boolean);
   const done = ['applied', 'emailed'].includes(o.status);
   const primary = done ? null
     : !o.letter ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('packet', 'buildPacket', { id: o.id }, 'of.built') }, t(ui.busy === 'packet' ? 'of.building' : 'of.build'))

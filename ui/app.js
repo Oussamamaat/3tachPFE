@@ -53,6 +53,28 @@ export async function setup(step) {
   go('setup');
 }
 
+// The running job: its name, its step and a bar. One box, kept across page redraws and updated on its own.
+const jobName = h('b', { role: 'status' }), jobStep = h('div', { class: 'faint' }), jobBar = h('progress', { max: '1' });
+const jobBox = h('div', { class: 'job', hidden: true }, jobName, jobStep, jobBar);
+function paintJob(p) {
+  jobBox.hidden = !p;
+  if (!p) return;
+  const name = t(`job.${p.job}`);
+  if (jobName.textContent !== name) jobName.textContent = name; // announced once, not every second
+  jobStep.textContent = p.step ? `${t(`job.step.${p.step}`)}${p.total ? ` · ${p.done}/${p.total}` : ''}` : '';
+  jobBar.setAttribute('aria-label', name);
+  // no count for this step: a moving bar, never a made-up percentage
+  if (p.total) jobBar.value = p.done / p.total; else jobBar.removeAttribute('value');
+}
+setInterval(async () => {
+  if (state.status?.onboarded) paintJob(await window.tach.call('progress').catch(() => null));
+}, 1000);
+
+// The author's credit, at the foot of the side bar.
+const GITHUB = 'https://github.com/Oussamamaat';
+const credit = () => h('div', { class: 'credit' }, `${t('app.credit')} `,
+  h('a', { href: GITHUB, onclick: (e) => { e.preventDefault(); window.tach.openExternal(GITHUB); } }, 'Oussamamaat'));
+
 function sidebar(s) {
   return h('nav', { class: 'sidebar', 'aria-label': 'Navigation' },
     h('div', { class: 'drag' }),
@@ -61,11 +83,13 @@ function sidebar(s) {
       class: 'nav-item', type: 'button', 'aria-current': state.route === id ? 'page' : undefined, onclick: () => go(id), 'data-route': id,
     }, icon(d), h('span', { class: 'label' }, t(`nav.${id}`)), h('span', { class: 'count' }, countKey && s.counts[countKey] ? s.counts[countKey] : ''))),
     h('div', { class: 'spacer' }),
+    jobBox,
     h('div', { class: 'foot' },
       h('div', { class: 'inline' }, h('span', { class: `dot ${s.autopilot ? 'on' : ''}` }), h('span', {}, t(s.autopilot ? 'pilot.on' : 'pilot.off'))),
       h('div', { class: 'langs', role: 'group', 'aria-label': 'Langue / Language' },
         ['fr', 'en'].map((l, i) => [i ? h('span', {}, '·') : null,
-          h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }).catch(() => {}); refresh(); } }, l.toUpperCase())]))));
+          h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }).catch(() => {}); refresh(); } }, l.toUpperCase())])),
+      credit()));
 }
 
 let wizardLoaded = false;

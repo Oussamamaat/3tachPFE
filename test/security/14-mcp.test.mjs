@@ -93,7 +93,8 @@ test('helper off → a clear message, no crash', async () => {
 test('Claude Code settings: read-only tools pre-allowed; send, submit, approve, override never; no shell or file edits', () => {
   const st = claudeSettings();
   const allow = st.permissions.allow.join(' ');
-  for (const t of ['send_emails', 'send_test', 'submit_application', 'approve_emails', 'approve_application', 'override_gate', 'set_limits', 'update_profile', 'answer_field', 'find_contacts', 'exclude', 'include'])
+  for (const t of ['send_emails', 'send_test', 'submit_application', 'approve_emails', 'approve_application', 'override_gate', 'set_limits', 'update_profile', 'answer_field', 'find_contacts', 'exclude', 'include',
+    'suggest_lead', 'set_company_domain', 'add_offer_link', 'run_searches'])
     assert.ok(!allow.includes(`__${t}`), `${t} must ask the student`);
   assert.deepEqual(st.permissions.allow, READ_ONLY.map((t) => `mcp__3tachpfe__${t}`));
   for (const d of ['Bash', 'Edit', 'Write', 'Read(./helper.json)']) assert.ok(st.permissions.deny.includes(d), d);
