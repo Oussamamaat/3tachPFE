@@ -1,12 +1,14 @@
-Version 0.1.1 : configuration sans blocage, recherche d'offres plus rapide.
+Version 0.1.2 : plus de contacts et d'offres, et rien de ce qui est trouvé ne se perd.
 
-- Configuration : chaque étape (CV, boîte mail, clés, modèle d'IA) peut être passée avec « Plus tard » ou « Terminer sans IA ». Les boutons expliquent pourquoi ils sont grisés.
-- Profil : plus de confirmation ligne par ligne ; la vérification au clic sur « continuer » indique ce qui manque.
-- Réglages : la page liste ce qui est prêt ou manquant et rouvre l'étape voulue.
-- Contacts : les cases « Inclure » fonctionnent de nouveau ; les listes se rafraîchissent à chaque visite.
-- Offres : recherche en parallèle, formulaire rempli sans tout recommencer.
-- Sécurité des données : un CV illisible ne remplace plus l'ancien ; la limite d'envoi quotidienne reste en vigueur même après une coupure ; une clé d'IA n'est plus envoyée à un autre service.
-- Accessibilité : navigation au clavier, contrastes, lecteurs d'écran.
+- Contacts : la recherche trouve plus d'entreprises et d'adresses (annuaire d'entreprises intégré, sites web retrouvés gratuitement, recherches plus larges).
+- Contacts : nouvel onglet « Tous les trouvés », avec le statut de chaque personne et son profil LinkedIn, même sans adresse.
+- Contacts : bouton « Tout inclure ».
+- Lauréats : les étudiants ne sont plus proposés ; l'école est reconnue sous ses deux noms, ENSMR et ENIM.
+- Offres : plus de sites consultés, dont joblia.ma ; les offres s'affichent pendant la recherche.
+- Barre latérale : l'avancement de la tâche en cours.
+- Réglages : import d'un ancien envoi, d'une liste de personnes ou d'entreprises à éviter.
+- IA : Gemini fonctionne de nouveau, et les erreurs disent pourquoi.
+- Animation d'ouverture, et correction d'un plantage du pilote graphique sur certains portables.
 
 Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires », puis
 « Exécuter quand même ».
