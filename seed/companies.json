@@ -88,7 +88,9 @@
     "logiciel"
    ],
    "pattern": null,
-   "inboxes": [],
+   "inboxes": [
+    "recrutement@achmitech.com"
+   ],
    "region": "MA"
   },
   {
@@ -133,7 +135,7 @@
    "sectors": [
     "banque"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -144,7 +146,7 @@
    "sectors": [
     "logiciel"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -272,7 +274,7 @@
    "sectors": [
     "industrie"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -283,7 +285,7 @@
    "sectors": [
     "distribution"
    ],
-   "pattern": null,
+   "pattern": "f.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -427,7 +429,7 @@
     "automobile",
     "équipementiers"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -633,7 +635,9 @@
     "assurance"
    ],
    "pattern": null,
-   "inboxes": [],
+   "inboxes": [
+    "recrutement@axa.ma"
+   ],
    "region": "MA"
   },
   {
@@ -1138,7 +1142,7 @@
    "sectors": [
     "banque"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -1284,7 +1288,7 @@
     "logiciel",
     "ESN"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -1812,7 +1816,7 @@
    "sectors": [
     "ESN"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -1864,7 +1868,7 @@
     "automobile",
     "équipementiers"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -2032,7 +2036,9 @@
     "distribution"
    ],
    "pattern": null,
-   "inboxes": [],
+   "inboxes": [
+    "recrutement@autohall.ma"
+   ],
    "region": "MA"
   },
   {
@@ -2086,7 +2092,7 @@
     "mines",
     "métaux"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -2744,7 +2750,7 @@
     "carrières",
     "BTP"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -2885,7 +2891,7 @@
    "sectors": [
     "logiciel"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -3425,7 +3431,9 @@
     "logiciel"
    ],
    "pattern": null,
-   "inboxes": [],
+   "inboxes": [
+    "recrutement@neo-techit.com"
+   ],
    "region": "MA"
   },
   {
@@ -3625,7 +3633,7 @@
     "ESN",
     "logiciel"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -4297,7 +4305,7 @@
    "sectors": [
     "télécom"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -4423,7 +4431,7 @@
    "sectors": [
     "logiciel"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -4880,7 +4888,7 @@
     "traitement des eaux",
     "environnement"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -4956,7 +4964,7 @@
    "sectors": [
     "assurance"
    ],
-   "pattern": null,
+   "pattern": "first.last",
    "inboxes": [],
    "region": "MA"
   },
@@ -5055,7 +5063,9 @@
     "logiciel"
    ],
    "pattern": null,
-   "inboxes": [],
+   "inboxes": [
+    "jobs@weringroup.ma"
+   ],
    "region": "MA"
   },
   {
@@ -5128,6 +5138,616 @@
    "city": "Casablanca",
    "sectors": [],
    "pattern": null,
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Orange",
+   "domain": "orange.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Bank Al-Maghrib",
+   "domain": "bkam.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Eurafric Information",
+   "domain": "eurafric-information.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recrutement@eurafric-information.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Jet Contractors",
+   "domain": "jet-contractors.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recrutement@jet-contractors.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Argoteam",
+   "domain": "argoteamgroup.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "careers@argoteamgroup.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Tarmiz",
+   "domain": "tarmiz.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "job@tarmiz.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Alton",
+   "domain": "alton.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "hiring@alton.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "AFD.TECH",
+   "domain": "afdtech.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recrutement@afdtech.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Novatec Tanger",
+   "domain": "novatectanger.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recruitment@novatectanger.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Siya Consulting",
+   "domain": "siya-consulting.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "contact@siya-consulting.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "ICC Consulting",
+   "domain": "icc.consulting",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Synorys",
+   "domain": "synorys.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Matious",
+   "domain": "matious.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recrutement@matious.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Bestmark",
+   "domain": "bestmark.org",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "rh@bestmark.org"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Linkojob",
+   "domain": "linkojob.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "contact@linkojob.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Induver Maroc",
+   "domain": "induvermaroc.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "recrutement@induvermaroc.ma"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Itimdex",
+   "domain": "itimdex.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "pfe@itimdex.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "CPL Network",
+   "domain": "cpl-network.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "4D",
+   "domain": "4d.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Softdigis",
+   "domain": "softdigis.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "",
+   "inboxes": [
+    "jobs@softdigis.com"
+   ],
+   "region": "MA"
+  },
+  {
+   "name": "Deltalink",
+   "domain": "deltalink.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BS Inspire",
+   "domain": "bsinspire.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Gomobile",
+   "domain": "gomobile.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Neoxia Maroc",
+   "domain": "neoxia.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "VINCI Energies",
+   "domain": "vinci-energies.com",
+   "city": "",
+   "sectors": [
+    "énergie",
+    "ESN"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "mc2i",
+   "domain": "mc2i.fr",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "delaware Morocco",
+   "domain": "delaware.pro",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Cepsa Maroc",
+   "domain": "anhcepsa.ma",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Yazaki Europe",
+   "domain": "yazaki-europe.com",
+   "city": "",
+   "sectors": [
+    "automobile",
+    "équipementiers",
+    "industrie"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "TotalEnergies",
+   "domain": "totalenergies.com",
+   "city": "",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Arkema",
+   "domain": "arkema.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Magna Mirrors Morocco",
+   "domain": "magna.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "OPmobility",
+   "domain": "opmobility.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Hitachi Rail",
+   "domain": "hitachirail.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Melexis",
+   "domain": "melexis.com",
+   "city": "",
+   "sectors": [],
+   "pattern": "first.last",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Atlas Clean Energy",
+   "domain": "atlascleanenergy.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "BIMPioneers",
+   "domain": "bimpioneers.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Boeing",
+   "domain": "boeing.com",
+   "city": "",
+   "sectors": [
+    "aéronautique"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "CENIT",
+   "domain": "cenit.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Circles",
+   "domain": "circles.ma",
+   "city": "",
+   "sectors": [
+    "télécom",
+    "logiciel"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Coface",
+   "domain": "coface.ma",
+   "city": "",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "ConSAP",
+   "domain": "consap.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DFDS Maroc",
+   "domain": "dfds.com",
+   "city": "",
+   "sectors": [
+    "logistique"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "DMFP AGENCY",
+   "domain": "dmfpagency.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Easy Solutions",
+   "domain": "easysolutions.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "EIDEN Group",
+   "domain": "eiden-group.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Engie Maroc",
+   "domain": "engie.com",
+   "city": "",
+   "sectors": [
+    "énergie"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "EVOBIKE",
+   "domain": "evobike.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Futuresight",
+   "domain": "futuresight.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Inkway",
+   "domain": "inkway.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "LOGIGROUP",
+   "domain": "logigroup.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "MarHire SARL",
+   "domain": "marhire.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mastercard",
+   "domain": "mastercard.com",
+   "city": "",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Mirage Metrics",
+   "domain": "miragemetrics.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Namaryk",
+   "domain": "namaryk.com",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Sigman",
+   "domain": "sigman.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Twily",
+   "domain": "twily.ma",
+   "city": "",
+   "sectors": [
+    "ESN"
+   ],
+   "pattern": "",
+   "inboxes": [],
+   "region": "MA"
+  },
+  {
+   "name": "Visa",
+   "domain": "visa.ma",
+   "city": "",
+   "sectors": [
+    "banque"
+   ],
+   "pattern": "",
    "inboxes": [],
    "region": "MA"
   }

@@ -9,6 +9,33 @@ const COMPOUND_2ND = new Set(['zahra', 'ezzahra', 'zohra', 'ezzohra', 'amine', '
 // Shared inboxes a company publishes for applications. Only these local parts may ship in the seed.
 export const GENERIC = /^(rh|drh|recrutement|recruitment|recrute|recruiting|careers?|carrieres?|jobs?|emploi|stages?|stagiaires?|pfe|talents?|candidatures?|hr|hiring|contact|info|infos|openroles)$/i;
 export const isGeneric = (email) => GENERIC.test(String(email).split('@')[0].replace(/[0-9._-]+$/, ''));
+// Other mailboxes that belong to a company, not to a person (commercial@, direction@, siege@…).
+const DESK = /^(commercial|direction|secretariat|accueil|admin|administration|sav|export|import|vente|ventes|achat|achats|technique|service|bureau|compta|comptabilite|dg|etudes|devis|marketing|communication|information|societe|agence|siege)([0-9._-].*)?$/i;
+export const isShared = (email) => isGeneric(email) || DESK.test(String(email).split('@')[0]);
+
+const FREE_HOST = /^(gmail|yahoo|hotmail|outlook|live|menara|casanet|iam|wanadoo|aol|msn|atlasnet|mtds|open)\./;
+const TRADE = /^(maroc|morocco|ma|sarl|sa|group|groupe|societe|energie|energies|energy|electric|electrique|industrie|industries|service|services|entreprise|solutions|international|box|casa|casablanca|rabat|tanger|kenitra|fes|marrakech|agadir|\d+)$/;
+const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// the company's own words, and its whole name written as one ("MC Energy" -> mcenergy)
+const nameWords = (s) => [...plain(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !TRADE.test(w)), plain(s).replace(/\b(sarl|s\.a\.r\.l|sa|s\.a)\b/g, '').replace(/[^a-z0-9]/g, '')];
+export const isFreeHost = (host) => FREE_HOST.test(String(host));
+/**
+ * May this address ship with the app? Only a mailbox that belongs to a company: a shared one, or one named after the
+ * company itself. Anything that could be a person ("s.alami", "eznaidi" for Entreprise Znaidi) is refused.
+ */
+export function isCompanyAddress(email, company, domain = '') {
+  if (isShared(email)) return true;
+  const [local, host] = String(email).toLowerCase().split('@');
+  const own = [!isFreeHost(host) && host, domain].filter(Boolean).map((d) => d.split('.')[0].replace(/[^a-z0-9]/g, ''));
+  const names = [...nameWords(company), ...own].filter((n) => n.length >= 3);
+  let named = false;
+  for (const part of local.split(/[._-]+/).filter(Boolean)) {
+    const n = names.find((x) => part.includes(x));
+    if (n && !(part.length === n.length + 1 && part.endsWith(n))) named = true; // "eznaidi" is initial + surname
+    else if (n || !(TRADE.test(part) || isShared(`${part}@x`))) return false;
+  }
+  return named;
+}
 
 function tokens(raw) {
   const s = ascii(String(raw || '').split(/[,|(]/)[0]);

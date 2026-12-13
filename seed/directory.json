@@ -1,0 +1,8929 @@
+{
+ "companies": [
+  {
+   "name": "3Ci",
+   "sectors": [
+    "énergie",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522914969"
+   ],
+   "emails": []
+  },
+  {
+   "name": "A.c.s.e.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "A.e.p.c",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "A.g. Energie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522870847"
+   ],
+   "emails": []
+  },
+  {
+   "name": "A.T.E.B.A",
+   "sectors": [
+    "énergie",
+    "bureaux d'études",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522366571",
+    "0522942287"
+   ],
+   "emails": []
+  },
+  {
+   "name": "A2es consulting s.a.r.l",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "a2es.ma",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Ab Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522626292"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ABBADI TECK- FLEXIBAT",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "flexibat.ma",
+   "phones": [
+    "0522519921"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Abener Energie sarl",
+   "sectors": [
+    "énergie",
+    "bureaux d'études"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522204730"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Abounnaim Mohammed",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522815791"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Abs Hydroclim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Acatec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522768597"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Actemium",
+   "sectors": [
+    "énergie",
+    "environnement",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "actemium.com",
+   "phones": [
+    "0522639393"
+   ],
+   "emails": []
+  },
+  {
+   "name": "acwa power",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "acwapower.com",
+   "phones": [
+    "0537287878"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ADIWATT",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "adiwatt.com",
+   "phones": [
+    "0522238834"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ae photonics Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "ae-photonics.ma",
+   "phones": [
+    "0522620888",
+    "0522620889"
+   ],
+   "emails": [
+    {
+     "e": "info@ae-photonics.ma",
+     "s": "published"
+    },
+    {
+     "e": "contact@ae-photonics.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Aeria Clim Accessoires",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523323539"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Aero Système s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522481817"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Afric transfo",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522212363"
+   ],
+   "emails": [
+    {
+     "e": "africtransfo@africtransfo.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Africa Green Energy",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Agadir",
+   "domain": "africa-green-energy.com",
+   "phones": [
+    "0522474122"
+   ],
+   "emails": [
+    {
+     "e": "contact@africa-green-energy.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Afrineg s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522214114"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Afrique Câbles s.a.",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522753510",
+    "0522753511"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Afrique Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522253768",
+    "0522251883"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Afriquia gaz",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "afriquia.ma",
+   "phones": [
+    "0522639600",
+    "0522352144"
+   ],
+   "emails": [
+    {
+     "e": "afriquiagaz@akwagroup.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Afrisolar",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522272996"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Agrico Energie s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0536698999"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air 4 Clim Instal s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522712627"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air Climavent",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522612862"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air industrie s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537702865"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air Instal s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522674366"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air Nadiclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522502501"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Air Technology",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522357725"
+   ],
+   "emails": [
+    {
+     "e": "airtechnology2014@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "AirFroid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "airfroid.ma",
+   "phones": [
+    "0522403091",
+    "0522403092"
+   ],
+   "emails": [
+    {
+     "e": "contact@airfroid.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Airmaclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522280146"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Airnam",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522602255"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ajm-h3c",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "environnement"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537770082"
+   ],
+   "emails": []
+  },
+  {
+   "name": "AlAmane Atlas services s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537672635"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ALAMIA ELECTRO",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Oujda",
+   "domain": "alamia.ma",
+   "phones": [
+    "0536701578"
+   ],
+   "emails": [
+    {
+     "e": "alamia@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Albasol",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "All Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "ALMABAT",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "almabat.ma",
+   "phones": [
+    "0522767356"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Almatherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522234423"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Alpha Bureau",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "alphabureau.ma",
+   "phones": [
+    "0537798285",
+    "0522267090"
+   ],
+   "emails": [
+    {
+     "e": "commercial1@alphabureau.ma",
+     "s": "published"
+    },
+    {
+     "e": "info@alphabureau.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Alromar Energie Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523316872"
+   ],
+   "emails": [
+    {
+     "e": "info@alromar-energie.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "ALTECH Industrie Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "altech.ma",
+   "phones": [
+    "0522715088"
+   ],
+   "emails": [
+    {
+     "e": "info@altech.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Alto solution",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "industrie"
+   ],
+   "city": "Agadir",
+   "domain": "alto-solution.com",
+   "phones": [
+    "0528230452"
+   ],
+   "emails": [
+    {
+     "e": "contact@alto-solution.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Alumétaux s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "alumetaux.com",
+   "phones": [
+    "0522984940"
+   ],
+   "emails": [
+    {
+     "e": "contact@alumetaux.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "AMEE",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "aderee.ma",
+   "phones": [
+    "0537287353",
+    "0537770196",
+    "0537688407",
+    "0524309822",
+    "0524313944"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ameka s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522216254"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Amisole",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "amisole.com",
+   "phones": [
+    "0522945129",
+    "0522949182"
+   ],
+   "emails": [
+    {
+     "e": "info@amisole.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Aqua energy",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522311305"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Aqua pompe",
+   "sectors": [
+    "énergie",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "aquapompe2.ma",
+   "phones": [
+    "0522450421",
+    "0522450423"
+   ],
+   "emails": [
+    {
+     "e": "aquapompe@yahoo.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "AQUA SOLE",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0535672733"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Aquaelec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522896688"
+   ],
+   "emails": [
+    {
+     "e": "contact@aquaelec.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Aquaplus s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522500261"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Arifiex",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522622506"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Asafu Technique s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Aspersol",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522909450"
+   ],
+   "emails": [
+    {
+     "e": "aspersol.ma@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Atlantic energy",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "atlanticenergy.ma",
+   "phones": [
+    "0522393598"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Atlas Sahara",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Laâyoune",
+   "domain": "atlassahara.ma",
+   "phones": [
+    "0528893020",
+    "0528893021"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Atlas Tabrid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522246186"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Atlas Thermique s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522768821"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Atlasol",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "atlasolar.ma",
+   "phones": [],
+   "emails": [
+    {
+     "e": "atlasol.sarl@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "AUTOMATION TECHNIQUE",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "automation-technique.com",
+   "phones": [
+    "0522249610"
+   ],
+   "emails": []
+  },
+  {
+   "name": "AVEO ENERGIE",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "environnement"
+   ],
+   "city": "Casablanca",
+   "domain": "aveo.ma",
+   "phones": [],
+   "emails": [
+    {
+     "e": "contact@aveo.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "AZ Company",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522396353"
+   ],
+   "emails": []
+  },
+  {
+   "name": "B.C.Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522706673"
+   ],
+   "emails": []
+  },
+  {
+   "name": "B.R.P.M : Bureau de recherches et de Participations Minières",
+   "sectors": [
+    "énergie",
+    "mines"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537705005"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Bahi s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522275394"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Bati - Fluide",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522264455"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Baticlima",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522672058"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Batitherm s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522940191"
+   ],
+   "emails": []
+  },
+  {
+   "name": "BAU-KO Solar Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Meknès",
+   "domain": "",
+   "phones": [],
+   "emails": [
+    {
+     "e": "info@baukosolarmaroc.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Be in solar",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [],
+   "emails": [
+    {
+     "e": "beinsolarmaroc@outlook.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "beltransfo",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "beltransfo.com",
+   "phones": [
+    "0522350271",
+    "0522354648",
+    "0522352772"
+   ],
+   "emails": [
+    {
+     "e": "contact@beltransfo.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Berdic Engineering",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522895644"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Berry Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522291621"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Best Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522932859"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Blb Group",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522362555"
+   ],
+   "emails": []
+  },
+  {
+   "name": "blu venezia",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Btz Energy S.a.r.l",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "C & F Industrie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522714788"
+   ],
+   "emails": []
+  },
+  {
+   "name": "C.E.E.M.A.",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522200044",
+    "0522200293"
+   ],
+   "emails": []
+  },
+  {
+   "name": "C.f.d.c.p s.a.r.l",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522947013"
+   ],
+   "emails": []
+  },
+  {
+   "name": "C.g.t.b.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522340125"
+   ],
+   "emails": []
+  },
+  {
+   "name": "C.p.h.m.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522310171"
+   ],
+   "emails": []
+  },
+  {
+   "name": "C3e",
+   "sectors": [
+    "énergie",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522201515"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Capsolair & Eolien",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522265754"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Casa Electro Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522556555"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Casa froid s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "casafroid.com",
+   "phones": [
+    "0522244894"
+   ],
+   "emails": [
+    {
+     "e": "casafroid@menara.ma",
+     "s": "unchecked"
+    },
+    {
+     "e": "contact@casafroid.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Casa-Mazout",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "",
+   "domain": "casamazout.com",
+   "phones": [
+    "0522592230",
+    "0522592231"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Casatherm",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "casatherm.ma",
+   "phones": [
+    "0522401523"
+   ],
+   "emails": [
+    {
+     "e": "contact@casatherm.ma",
+     "s": "unchecked"
+    },
+    {
+     "e": "info@casatherm.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Cbs Eco",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522448737"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ce3m",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Mohammedia",
+   "domain": "ce3m.ma",
+   "phones": [
+    "0523322558"
+   ],
+   "emails": [
+    {
+     "e": "administration@ce3m.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Cegelec",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "cegelec.com",
+   "phones": [
+    "0522603916"
+   ],
+   "emails": [
+    {
+     "e": "cegelec-maroc@casanet.net.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Centre Pièces & Accessoires",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522700197"
+   ],
+   "emails": []
+  },
+  {
+   "name": "CENTRELEC",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "centrelec.ma",
+   "phones": [
+    "0522345700"
+   ],
+   "emails": [
+    {
+     "e": "centrelec@centrelec.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "CERIMME",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "cerimme.ma",
+   "phones": [
+    "0522584491"
+   ],
+   "emails": [
+    {
+     "e": "cerimme@menara.ma",
+     "s": "unchecked"
+    },
+    {
+     "e": "info@cerimme.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "CERPHOS",
+   "sectors": [
+    "énergie",
+    "mines",
+    "environnement",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "cerphos.com",
+   "phones": [
+    "0522241269",
+    "0522244197"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Certelec",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522240649",
+    "0522240651",
+    "0522240652"
+   ],
+   "emails": []
+  },
+  {
+   "name": "CHAFFOTEAUX MAROC",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "CHAKIRA CABLES",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522340292"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Charika cable",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522340292"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cietec s.a.",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "cietec.ma",
+   "phones": [
+    "0522620102"
+   ],
+   "emails": [
+    {
+     "e": "cietec@cietec.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Cipres s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522234694"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cirta Clim Systeme s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522902533"
+   ],
+   "emails": []
+  },
+  {
+   "name": "CLEAN ENERGY Morocco",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0520426210"
+   ],
+   "emails": [
+    {
+     "e": "contact@cleanenergymaroc.co",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Clim & Cool",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522252485"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Clim Air Système",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522395745"
+   ],
+   "emails": [
+    {
+     "e": "climair@mnara.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Clim Atlantic",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522481981",
+    "0522229993"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Clim Consult s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522251065"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Clim Fluid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522581296"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Clim industrie s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522610202"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climabel s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Agadir",
+   "domain": "thermoking.com",
+   "phones": [
+    "0528225074"
+   ],
+   "emails": [
+    {
+     "e": "info@thermoking.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Climacam",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522626497"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climafrim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522240401",
+    "0522240426"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climalux",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522205344"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climat Star",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522662420"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climate s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522304416"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climatesa",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522403013"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climatherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522301077",
+    "0522315001",
+    "0522443973"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climatric",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "climatric.com",
+   "phones": [
+    "0522204328",
+    "0522201729"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climcom",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537638916"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climetec",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537738451"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climex s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522617880"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Climref s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522407269"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cluster solaire",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522585350"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cms industry",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522600485",
+    "0522608353"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cofely Maroc",
+   "sectors": [
+    "énergie",
+    "environnement"
+   ],
+   "city": "Casablanca",
+   "domain": "lydec.co.ma",
+   "phones": [
+    "0522224423",
+    "0522224481"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cogedra - Comptoir Général du Draa",
+   "sectors": [
+    "énergie",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0524882459",
+    "0524884207",
+    "0524885055"
+   ],
+   "emails": [
+    {
+     "e": "cogedra@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Cogeve s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "cogeve.com",
+   "phones": [
+    "0522235619",
+    "0522235645"
+   ],
+   "emails": [
+    {
+     "e": "info@cogeve.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Cold Air",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522620600"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Comaci",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522367446"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Comafro s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "comafro.com",
+   "phones": [
+    "0522630290",
+    "0522628850"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Compfort Froidclim s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537613098"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Comquête Casa s.a.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522246034"
+   ],
+   "emails": []
+  },
+  {
+   "name": "COMSYSTEL",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "comsystel.ma",
+   "phones": [
+    "0522227167"
+   ],
+   "emails": [
+    {
+     "e": "comsystelmaroc@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Concept Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Concorde Distribution s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522393665"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Confort Climat",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522253748"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Conimex Action",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522508717"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Consolair",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0540074989"
+   ],
+   "emails": [
+    {
+     "e": "consolair.maroc@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "CONSOLE Sarl",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Mohammedia",
+   "domain": "console-africa.com",
+   "phones": [
+    "0522329629"
+   ],
+   "emails": [
+    {
+     "e": "contact@console-africa.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Consultco",
+   "sectors": [
+    "énergie",
+    "bureaux d'études",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537680881"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cosumar",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522241071"
+   ],
+   "emails": []
+  },
+  {
+   "name": "CRESTRON MAROC",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0537776945"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Cyber Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522934868"
+   ],
+   "emails": []
+  },
+  {
+   "name": "D.e.t. s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522254856"
+   ],
+   "emails": []
+  },
+  {
+   "name": "D.p.i. s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537686504"
+   ],
+   "emails": []
+  },
+  {
+   "name": "DALED TECHNOLOGIE",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "deled.es",
+   "phones": [
+    "0522352560"
+   ],
+   "emails": []
+  },
+  {
+   "name": "DARDIS",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "dardis.ma",
+   "phones": [
+    "0522352560"
+   ],
+   "emails": []
+  },
+  {
+   "name": "DEAL & GIF",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "djm.ma",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Delta clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522445871"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Delta Neu Maroc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522452118"
+   ],
+   "emails": [
+    {
+     "e": "delta.neu@wanadoo.net.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Deltherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522664525",
+    "0522664526"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Dimagaz",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "dimagaz.ma",
+   "phones": [
+    "0522248519"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Dorylab",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537672227"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Douma Energie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522230297"
+   ],
+   "emails": [
+    {
+     "e": "doumaenergie.box@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Dragon gaz",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Tanger",
+   "domain": "",
+   "phones": [
+    "0539940750"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Droben maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522539683",
+    "0522539685"
+   ],
+   "emails": [
+    {
+     "e": "droben.ma@drobenenergy.co",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "E-ENERGIE",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Fès",
+   "domain": "",
+   "phones": [
+    "0535941870"
+   ],
+   "emails": [
+    {
+     "e": "contact@e-energie.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "E.g.6",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522447234"
+   ],
+   "emails": []
+  },
+  {
+   "name": "E.p.c. Casa",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522251613"
+   ],
+   "emails": []
+  },
+  {
+   "name": "E.U.SOLAR.SARL",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522473064"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Easy Therm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Eclinos Technologie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Salé",
+   "domain": "",
+   "phones": [
+    "0537877652"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Eco Confort s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522261126"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Eco sun",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Laâyoune",
+   "domain": "",
+   "phones": [
+    "0522387836"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ecodura",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522898835"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ecosolaris Maroc",
+   "sectors": [
+    "énergie",
+    "bureaux d'études"
+   ],
+   "city": "Tanger",
+   "domain": "marocsolaire.com",
+   "phones": [],
+   "emails": [
+    {
+     "e": "contact@marocsolaire.com",
+     "s": "published"
+    },
+    {
+     "e": "direction@ecosolaris.fr",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "ecosoluzioni Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522279296",
+    "0522277406"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ecotherm s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "ecotherm.ma",
+   "phones": [
+    "0522243300"
+   ],
+   "emails": [
+    {
+     "e": "contact@ecotherm.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Ecowell",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "ecowell.ma",
+   "phones": [
+    "0522677464",
+    "0522677465"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ecwa Clim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Salé",
+   "domain": "",
+   "phones": [
+    "0537786952"
+   ],
+   "emails": []
+  },
+  {
+   "name": "EDF Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522582070",
+    "0522582075"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Efacec Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522450053"
+   ],
+   "emails": []
+  },
+  {
+   "name": "EG6 plus fluide",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522447234"
+   ],
+   "emails": []
+  },
+  {
+   "name": "EGFI",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "egfimaroc.com",
+   "phones": [],
+   "emails": [
+    {
+     "e": "egfi@egfimaroc.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Eleclim",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Electriba s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537732223"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Electro Contact",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "electrocontact.com",
+   "phones": [
+    "0522234680"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Electro Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537732502"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Electro Système Agri s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522733372"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Electro Technique",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522986410",
+    "0522986439"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Elesi s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537753441"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Elexpert s.a.r.l",
+   "sectors": [
+    "énergie",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "elexpert.ma",
+   "phones": [
+    "0522451500",
+    "0522451501"
+   ],
+   "emails": [
+    {
+     "e": "marketing@elexpert.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "ELINPOWER",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "elinpower.com",
+   "phones": [
+    "0522751356"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Emé - fc s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522381081"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Eminelec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522541191",
+    "0522301886"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Enathec",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522556060"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Enel green power morocco",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Energetica",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "bureaux d'études"
+   ],
+   "city": "Témara",
+   "domain": "energetica.ma",
+   "phones": [
+    "0537605004",
+    "0537605038"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Energie Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522767491"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Energie Solaire ElHana",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522571186"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Energies continues",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "energiescontinues.com",
+   "phones": [
+    "0522302991"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Energy Poles",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537773236",
+    "0538001342"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ENERGY TRANSFO",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "energytransfo.ma",
+   "phones": [
+    "0522662744"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Enr'Afrique",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522223556"
+   ],
+   "emails": [
+    {
+     "e": "contact@enrafrique.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "ensolec maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "ensolecmaroc.ma",
+   "phones": [
+    "0536694473"
+   ],
+   "emails": [
+    {
+     "e": "ensolec.maroc@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Entreprise Alioui",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522895066"
+   ],
+   "emails": []
+  },
+  {
+   "name": "entreprise Benahmed",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537731827"
+   ],
+   "emails": []
+  },
+  {
+   "name": "entreprise Benlahcen",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537661462",
+    "0537767519"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Entreprise Bennouna",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522210835"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Entreprise Chadly s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522251835"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Entreprise Elégance Service",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522985070"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Entreprise Fiji de travaux",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537763279"
+   ],
+   "emails": []
+  },
+  {
+   "name": "entreprise Génie Energétique",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522448987",
+    "0522449607"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Entreprise Znaidi",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522353285",
+    "0522353286"
+   ],
+   "emails": []
+  },
+  {
+   "name": "éolane solar",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Marrakech",
+   "domain": "",
+   "phones": [
+    "0522535420"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ERMEC : Etude, Réalisation Mécanique, Energétique et Chaudronnerie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522251750",
+    "0522251901"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ERMELEQUE",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522243406"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Espace Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522235030"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Espace- Electrotechnique",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522351633"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Essbo Clim s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537795219"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ESSTEC",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522989508"
+   ],
+   "emails": [
+    {
+     "e": "info@esstecmorocco.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "ESTRELLA AFRIQUE FRIGO",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Tanger",
+   "domain": "afriquefrigo.com",
+   "phones": [
+    "0539321939"
+   ],
+   "emails": [
+    {
+     "e": "info@afriquefrigo.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Etablissement Technique et ingénierie",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "ets Aït Bennani",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537728692"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ets ElMoufid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Ets Richard s.a.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522305054",
+    "0522308423"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ets Zitouni Daif",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523282221"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Euroclima",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522400972"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Everest Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522996762"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Extra Amenagement",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522474424"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Extraclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522737689"
+   ],
+   "emails": []
+  },
+  {
+   "name": "F.c.e. Industries",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522236130"
+   ],
+   "emails": []
+  },
+  {
+   "name": "F.v.c.s s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Fabrilec",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "fabrilec.ma",
+   "phones": [
+    "0522268048"
+   ],
+   "emails": [
+    {
+     "e": "info@fabrilec.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "FADESOL",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "fadesol.com",
+   "phones": [
+    "0522400490",
+    "0522246670"
+   ],
+   "emails": [
+    {
+     "e": "contact@fadesol.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "FalkBati S.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522715352"
+   ],
+   "emails": []
+  },
+  {
+   "name": "FAST AIR",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522701848"
+   ],
+   "emails": [
+    {
+     "e": "fastaircasa@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Fatyas Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522938633"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Fénie Brossette",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "feniebrossette.ma",
+   "phones": [
+    "0522639100"
+   ],
+   "emails": [
+    {
+     "e": "info@feniebrossette.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Fluitherm s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522902074"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Fontana Zura",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Forum Energie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522225040"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frig Chok Equipement s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522218242"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigex",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522601213"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigi-Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522259868",
+    "0522250425"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigival",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522892365"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigmar",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522447256",
+    "0522448222"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigo Bitch",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Agadir",
+   "domain": "",
+   "phones": [
+    "0528240164"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigoc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Salé",
+   "domain": "",
+   "phones": [
+    "0537877499"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frigotec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522313881",
+    "0522313902"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frio Clima",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522725350"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Frisoclim s.n.c",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522701207"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Froid Clim Système",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522996496"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Froid ElMenzeh",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Froid Maritime s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522258377"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Froid Mixte s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0527531451"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Froid Rapide",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522741718"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Froidel s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "froidel.ma",
+   "phones": [
+    "0522245415"
+   ],
+   "emails": [
+    {
+     "e": "info@froidel.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Froidisol",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522620442"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Fullmoon Center",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522986481"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Fusion Group",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522210510"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Futur froid",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Agadir",
+   "domain": "",
+   "phones": [
+    "0528234586"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Future Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522651366"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Gaouzi",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522802274"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Gaz Al Majd",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537794712",
+    "0537281806"
+   ],
+   "emails": [
+    {
+     "e": "contact@gazalmajd.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Geclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537660519"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ged Etude s.a.r.l.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "General soft sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "general-soft.ma",
+   "phones": [
+    "0522254221"
+   ],
+   "emails": []
+  },
+  {
+   "name": "General Technics",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522400990",
+    "0522246170",
+    "0522245877"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Génération Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522550250"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Génération Maroc Technologie s.n.c.",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537262646"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Genie Froid Energie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522665820"
+   ],
+   "emails": []
+  },
+  {
+   "name": "GENIRIZON SARL",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Geoclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "geoclim.org",
+   "phones": [
+    "0522259024"
+   ],
+   "emails": [
+    {
+     "e": "geoclim.maroc@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "GERMANY ENERGIE",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522674536"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Getherm Maintenance s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537603641"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Getradis s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537756936"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Gfiae s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537202528"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Giordano Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0524335745",
+    "0524335746"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Global Energie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537612299"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Gloserma",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522340240"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Good clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522374844",
+    "0522378037"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Green energy systems",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522232041"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Green of Africa",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "greenofafrica.com",
+   "phones": [
+    "0520204050"
+   ],
+   "emails": [
+    {
+     "e": "info@greenofafrica.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Green Oil",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "",
+   "domain": "greenoil.ma",
+   "phones": [
+    "0530278455"
+   ],
+   "emails": [
+    {
+     "e": "info@greenoil.ma",
+     "s": "published"
+    },
+    {
+     "e": "dg@greenoil.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Green s.a",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "green.be",
+   "phones": [
+    "0522965811"
+   ],
+   "emails": [
+    {
+     "e": "contact@green.be",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Green Therm",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "greentherm.ma",
+   "phones": [
+    "0522252970"
+   ],
+   "emails": [
+    {
+     "e": "info@greentherm.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Grimar",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522332449",
+    "0522332565"
+   ],
+   "emails": []
+  },
+  {
+   "name": "H2O Energies s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522374498"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Haute Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522713386"
+   ],
+   "emails": []
+  },
+  {
+   "name": "High Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522446448"
+   ],
+   "emails": []
+  },
+  {
+   "name": "High-Tech Fluide",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "HONEYWELL Environmentak contorls",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522958206"
+   ],
+   "emails": []
+  },
+  {
+   "name": "hydrocentrale",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "hydrocentrale.com",
+   "phones": [],
+   "emails": [
+    {
+     "e": "contact@hydrocentrale.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "I2a Froid et climatisation",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522729121"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ibrahimi Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Icinet s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "icinet.ma",
+   "phones": [
+    "0537671115"
+   ],
+   "emails": [
+    {
+     "e": "service.client@icinet.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Ideal Clima",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537709149",
+    "0537709177"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Idéal Thermique",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522662733"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ifoulki Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522390211"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ihope Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "ihopemaroc.com",
+   "phones": [
+    "0522240556"
+   ],
+   "emails": []
+  },
+  {
+   "name": "IHOPE MAROC SARL",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "ihopemaroc.com",
+   "phones": [
+    "0522240556"
+   ],
+   "emails": [
+    {
+     "e": "ihope@ihopemaroc.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Ilou",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522507448"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Immosolar",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "immosolar.com",
+   "phones": [
+    "0522408950"
+   ],
+   "emails": []
+  },
+  {
+   "name": "imperial",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522712002"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Impianti Haoudi s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Inabensa Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522225066"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Industry integration consulting Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522220102"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ines",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "ines.ma",
+   "phones": [
+    "0522349900",
+    "0522666768",
+    "0522352229"
+   ],
+   "emails": [
+    {
+     "e": "ines@ines.ma",
+     "s": "published"
+    },
+    {
+     "e": "marketing-btp@ines.ma",
+     "s": "published"
+    },
+    {
+     "e": "sav@ines.ma",
+     "s": "published"
+    },
+    {
+     "e": "rh@ines.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Ingelec",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "ingelec.ma",
+   "phones": [
+    "0522401548"
+   ],
+   "emails": [
+    {
+     "e": "ingelec@ingelec.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Ingeteam",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "ingeteam.com",
+   "phones": [
+    "0522474122"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Intelsolar",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522238834"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Inter Afrique Climatisation",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522870669"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Inter-Isol s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522700580",
+    "0522702635"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Intissar Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "IREE MAROC",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "environnement"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "IRESEN",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Rabat",
+   "domain": "iresen.org",
+   "phones": [
+    "0537682236"
+   ],
+   "emails": [
+    {
+     "e": "contact@iresen.org",
+     "s": "published"
+    },
+    {
+     "e": "info@iresen.org",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "ISKANE",
+   "sectors": [
+    "énergie",
+    "environnement",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "iskane.ma",
+   "phones": [
+    "0522259790"
+   ],
+   "emails": [
+    {
+     "e": "info@iskane.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Isofoton Maroc s.a.r.l",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522429490"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Istek Sun Power s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "istekenergy.com",
+   "phones": [
+    "0522244488"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Italy Service",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Ivck Brothers",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522734082"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Jacimex s.a.r.l.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522820632",
+    "0522820655"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Jalal Clim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Jet Clim s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522768126"
+   ],
+   "emails": []
+  },
+  {
+   "name": "K.a.f.e.b",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "kafeb.com",
+   "phones": [
+    "0522806910"
+   ],
+   "emails": [
+    {
+     "e": "kafeb@kafeb.com",
+     "s": "unchecked"
+    },
+    {
+     "e": "kafeb@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "K.j.b solar",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Kmc Industrie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522242163"
+   ],
+   "emails": []
+  },
+  {
+   "name": "KOSELEC",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Kénitra",
+   "domain": "",
+   "phones": [
+    "0537880584"
+   ],
+   "emails": [
+    {
+     "e": "koselec@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "L.F.G engineering",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "lfg.ma",
+   "phones": [
+    "0522301567"
+   ],
+   "emails": [
+    {
+     "e": "lfg@lfg.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "LA DOUCHE SOLAIRE SARL",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522354242"
+   ],
+   "emails": []
+  },
+  {
+   "name": "LA MAISON DU SOLAIRE",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522278104"
+   ],
+   "emails": []
+  },
+  {
+   "name": "La Source du Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522570443"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Label Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "labelclim.ma",
+   "phones": [
+    "0537751535"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ladoclim s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522907516"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Lafarge ciments",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522524949"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Lamyasma",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537290836"
+   ],
+   "emails": []
+  },
+  {
+   "name": "LIFT IT",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Loca Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537604028"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Logie Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522730904"
+   ],
+   "emails": []
+  },
+  {
+   "name": "LPEE",
+   "sectors": [
+    "énergie",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "lpee.ma",
+   "phones": [],
+   "emails": [
+    {
+     "e": "lpee.dg@lpee.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Lumelco Maroc s.a.r.l",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0529010670"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Lux lighting",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "luxlighting.com",
+   "phones": [
+    "0522725792"
+   ],
+   "emails": [
+    {
+     "e": "info@luxlighting.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "LYDEC",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "lydec.ma",
+   "phones": [
+    "0522549054",
+    "0522312020"
+   ],
+   "emails": []
+  },
+  {
+   "name": "M.Clim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537722115"
+   ],
+   "emails": []
+  },
+  {
+   "name": "M.d.e. Maroc distribution Electric",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "mde.ma",
+   "phones": [
+    "0522249282"
+   ],
+   "emails": [
+    {
+     "e": "mde@mde.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "M.e.s.a.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522258030",
+    "0522253663"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Maclisa",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537692229",
+    "0537692232"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Maditherm",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522989577"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Maghreb Gaz",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "akwagroup.com",
+   "phones": [
+    "0522974062",
+    "0522974063"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Maghreb oxygène",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "maghreboxygene.ma",
+   "phones": [
+    "0522352222"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Maroc Energies Renouvelables",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "mer.ma",
+   "phones": [
+    "0537770082"
+   ],
+   "emails": [
+    {
+     "e": "info@mer.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Maroc Maintenance Environnement s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "environnement",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "mme.co.ma",
+   "phones": [],
+   "emails": [
+    {
+     "e": "mme@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Maroc Renewable",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "maroc-renewables.com",
+   "phones": [
+    "0522491098"
+   ],
+   "emails": [
+    {
+     "e": "info@maroc-renewables.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Maroc Renewables sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "maroc-renewables.com",
+   "phones": [
+    "0522491098"
+   ],
+   "emails": [
+    {
+     "e": "info@maroc-renewables.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "MAROC TRANSFO",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522964112"
+   ],
+   "emails": [
+    {
+     "e": "sbbptransfo@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Masa Global froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522617637"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Masen",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "masen.ma",
+   "phones": [
+    "0537574641"
+   ],
+   "emails": [
+    {
+     "e": "recrutement@masen.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Matrelec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "matrelec.ma",
+   "phones": [
+    "0522705193"
+   ],
+   "emails": [
+    {
+     "e": "matrelec@matrelec.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "MB ALLIANCE",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "MBS MAROC",
+   "sectors": [
+    "énergie",
+    "environnement"
+   ],
+   "city": "",
+   "domain": "mbsmaroc.com",
+   "phones": [
+    "0522014010",
+    "0522014011"
+   ],
+   "emails": [
+    {
+     "e": "mbs@mbsmaroc.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "MC ENERGY",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522717417"
+   ],
+   "emails": [
+    {
+     "e": "mcenergy.sarl@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "MCT solaire",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Salé",
+   "domain": "mctsolaire.com",
+   "phones": [
+    "0537813304"
+   ],
+   "emails": []
+  },
+  {
+   "name": "MCT SOLAIRE MAROC",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Rabat",
+   "domain": "mctsolaire.ma",
+   "phones": [
+    "0537813304"
+   ],
+   "emails": [
+    {
+     "e": "contact@mctsolaire.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Me Froc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522700153"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Medicale",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "medicable.ma",
+   "phones": [
+    "0522334234",
+    "0522334235",
+    "0522334261"
+   ],
+   "emails": [
+    {
+     "e": "medicable@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Médiclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522400909"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Mediconcept s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522448159"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Mega Clim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522725918"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Megatherm Maroc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522400476"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Menipex",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "menipex.com",
+   "phones": [
+    "0522252508"
+   ],
+   "emails": [
+    {
+     "e": "menipex@gmail.com",
+     "s": "unchecked"
+    },
+    {
+     "e": "info@menipex.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Mif Maroc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "mifmaroc.com",
+   "phones": [
+    "0522660262",
+    "0522660465"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ministère de l’énergie, des mines, de l’eau et de l’environnement département de l’énergie et des mines",
+   "sectors": [
+    "énergie",
+    "mines",
+    "environnement"
+   ],
+   "city": "Rabat",
+   "domain": "mem.gov.ma",
+   "phones": [
+    "0537688857"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Morenergy",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "morenergy.ma",
+   "phones": [
+    "0522508552"
+   ],
+   "emails": [
+    {
+     "e": "morenergy@morenergy.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Mr Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "mrclim.ma",
+   "phones": [
+    "0522664088",
+    "0522672058"
+   ],
+   "emails": [
+    {
+     "e": "contact@mrclim.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Mt Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522938982"
+   ],
+   "emails": []
+  },
+  {
+   "name": "MTM",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "mtmorocco.com",
+   "phones": [
+    "0522606117"
+   ],
+   "emails": [
+    {
+     "e": "contact@mtmorocco.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Multi Electro Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522662682"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Multi Energie Renouvelable",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "MULTIMA ELECTRIC",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523284002"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Multitech Climatisation s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522242433"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Nareva holding",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "environnement",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "nareva.ma",
+   "phones": [
+    "0529004647",
+    "0529004638"
+   ],
+   "emails": [
+    {
+     "e": "contact@nareva.ma",
+     "s": "published"
+    },
+    {
+     "e": "recrutement@nareva.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Narova",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "narova.ma",
+   "phones": [
+    "0522268282"
+   ],
+   "emails": [
+    {
+     "e": "contact@narova.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "NCE",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522658965"
+   ],
+   "emails": [
+    {
+     "e": "contact@nce.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "New Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522980408"
+   ],
+   "emails": []
+  },
+  {
+   "name": "New Global Energy Morocco",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522216270"
+   ],
+   "emails": [
+    {
+     "e": "contact@ngem.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Nexans Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522766300"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ngem : New Global Energy Morocco",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522216270"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Nice Clim",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522613071"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Nour Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Novec",
+   "sectors": [
+    "énergie",
+    "bureaux d'études"
+   ],
+   "city": "Rabat",
+   "domain": "novec.ma",
+   "phones": [
+    "0537576200",
+    "0537576800"
+   ],
+   "emails": [
+    {
+     "e": "info@novec.ma",
+     "s": "published"
+    },
+    {
+     "e": "candidature@novec.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Np sol",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": [
+    {
+     "e": "npsol.sarl@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "NRJ international",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "nrj.ma",
+   "phones": [],
+   "emails": [
+    {
+     "e": "info@nrj.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "O.C. Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522701439"
+   ],
+   "emails": []
+  },
+  {
+   "name": "OCP",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "ocpgroup.ma",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Omega Concept Maroc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522732667",
+    "0522736751"
+   ],
+   "emails": []
+  },
+  {
+   "name": "OMELEC",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "omelec.com",
+   "phones": [
+    "0522320822"
+   ],
+   "emails": [
+    {
+     "e": "info@omelec.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Omexom",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "omexom.com",
+   "phones": [
+    "0522639393"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Omni Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522256530"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ONE",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "one.org.ma",
+   "phones": [
+    "0522668080"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ONEP: Office",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "",
+   "domain": "onep.ma",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "ONHYM",
+   "sectors": [
+    "énergie",
+    "mines"
+   ],
+   "city": "Rabat",
+   "domain": "onhym.com",
+   "phones": [
+    "0537239898"
+   ],
+   "emails": [
+    {
+     "e": "rh@onhym.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Optimus Solutions",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522247987"
+   ],
+   "emails": [
+    {
+     "e": "contact@optimus-solutions.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Osani Solar",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0537613971"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ouahda électro froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522371868"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ouallal Equipement et Services",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537697555"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ouargaz - Sté d'emplissage de gaz de Ouarzazate",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0524883085",
+    "0524885490",
+    "0522220471"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ouarzazate solaire",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0524888280"
+   ],
+   "emails": [
+    {
+     "e": "ouarzazatesolaire@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Ouest-Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522350235",
+    "0522350435"
+   ],
+   "emails": [
+    {
+     "e": "contact@ouestfroid.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "OXAIR – RABAT",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "oxair.ma",
+   "phones": [
+    "0537620218"
+   ],
+   "emails": [
+    {
+     "e": "dg@oxair.ma",
+     "s": "unchecked"
+    },
+    {
+     "e": "contact@oxair.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "PELLETS DU MAROC",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522203129",
+    "0523316009"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Perfect energy",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "perfectenergy.ma",
+   "phones": [
+    "0537709432"
+   ],
+   "emails": [
+    {
+     "e": "contact@perfectenergy.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "PETROM MAROC",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "petrom.ma",
+   "phones": [
+    "0522310171",
+    "0522441220"
+   ],
+   "emails": []
+  },
+  {
+   "name": "PETROMIN OILS",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "petromin.ma",
+   "phones": [
+    "0522660006"
+   ],
+   "emails": [
+    {
+     "e": "petromin@petromin.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "PHILIPS MAROC",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "philips.com",
+   "phones": [
+    "0522790200"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Pim",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "poly-ingenierie.ma",
+   "phones": [
+    "0522314933"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Pla",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522394294"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Plasma Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537756744"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Poly Chaude",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522718399"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Poly Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522603535"
+   ],
+   "emails": []
+  },
+  {
+   "name": "POLYDIS S.A.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522526163"
+   ],
+   "emails": [
+    {
+     "e": "casablanca.polydis@polydis.co.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Power integration",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522249006"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Precima Precision Maroc",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522354520",
+    "0522350508"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Pro Energie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522932331",
+    "0522896085"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Progeclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522611126"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Projinox",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Promatrav",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537603870"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Promoclim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537704704"
+   ],
+   "emails": []
+  },
+  {
+   "name": "PUBLIC D’ESSAIS ET D’ETUDES)",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "lpee.ma",
+   "phones": [
+    "0522302791"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Pv industry",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "pvindustry.ma",
+   "phones": [
+    "0537749049"
+   ],
+   "emails": [
+    {
+     "e": "contact@pvindustry.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "R.A.D.E.E.J",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "El Jadida",
+   "domain": "radeej.ma",
+   "phones": [
+    "0523342198"
+   ],
+   "emails": []
+  },
+  {
+   "name": "R.d.s.e : réalisation et développement des structures énergétiques",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522787007",
+    "0522787006"
+   ],
+   "emails": []
+  },
+  {
+   "name": "R.v.d. Equipements Industries",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522305299",
+    "0522305296"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rabat Chauffage",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537752357"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rabat Frigo et Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0533707644"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rabat-thermic",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537707204"
+   ],
+   "emails": []
+  },
+  {
+   "name": "RADEEMA",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "",
+   "domain": "radeema.ma",
+   "phones": [
+    "0524424300",
+    "0802000123"
+   ],
+   "emails": []
+  },
+  {
+   "name": "RADEES",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Safi",
+   "domain": "radees.ma",
+   "phones": [
+    "0524619120"
+   ],
+   "emails": [
+    {
+     "e": "radees@radees.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Raditech s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522719199"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rahf Service",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522340156"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rapibat",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537754247",
+    "0537758153"
+   ],
+   "emails": []
+  },
+  {
+   "name": "RCENEA",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Tanger",
+   "domain": "",
+   "phones": [
+    "0539948630"
+   ],
+   "emails": [
+    {
+     "e": "contact@rcenea.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Redal",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Rabat",
+   "domain": "redal.ma",
+   "phones": [
+    "0537238383"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Regran Maroc sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522353490"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Repsol Maroc",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522300197"
+   ],
+   "emails": []
+  },
+  {
+   "name": "RIO",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "rio.ma",
+   "phones": [
+    "0522997125"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Rochdi Clim s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Romania Thermique",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537790961"
+   ],
+   "emails": []
+  },
+  {
+   "name": "S.a.m.i.r : Société Anonyme Marocaine de l'industrie du Raffinage",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Mohammedia",
+   "domain": "samir.ma",
+   "phones": [
+    "0523321780"
+   ],
+   "emails": []
+  },
+  {
+   "name": "s.a.r.l",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522274276"
+   ],
+   "emails": []
+  },
+  {
+   "name": "S.d.b.p : Société de distribution de butane et propane",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0537673558"
+   ],
+   "emails": []
+  },
+  {
+   "name": "S.g.d.i. s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522242697"
+   ],
+   "emails": []
+  },
+  {
+   "name": "S.m.a.e.t.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "primarios.ma",
+   "phones": [
+    "0522753531"
+   ],
+   "emails": [
+    {
+     "e": "dg.primarios@primarios.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "S.m.e. Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537709880",
+    "0537730904"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Saclimed",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537261265"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Safa Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522341777"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Salam Gaz s.a.",
+   "sectors": [
+    "énergie",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "salamgaz.ma",
+   "phones": [
+    "0537578000"
+   ],
+   "emails": [
+    {
+     "e": "rabat.salamgaz@salamgaz.ma",
+     "s": "unchecked"
+    },
+    {
+     "e": "salamgaz@salamgaz.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Sama technologie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522278002"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sami Prime",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537264547"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sani Stella",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522238316"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sani-Plomb",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537731241"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sanibati",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522933607",
+    "0522933662"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sarafem",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522661891"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sb Energie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537611209"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sbaydou",
+   "sectors": [
+    "énergie",
+    "environnement"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Schiele Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "schielemaroc.com",
+   "phones": [
+    "0522660151"
+   ],
+   "emails": [
+    {
+     "e": "schielemaroc@schielemaroc.co",
+     "s": "dead"
+    },
+    {
+     "e": "schielemaroc@schielemaroc.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Schneider Electric Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522977900"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Scorep",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522892151"
+   ],
+   "emails": [
+    {
+     "e": "contactscorep@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Secofi s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522240042"
+   ],
+   "emails": []
+  },
+  {
+   "name": "SECURITE INCENDIE & SAUVETAGE MARITIME",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "securiteincendie.ma",
+   "phones": [
+    "0522350614",
+    "0522351707"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Selteb",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537614263"
+   ],
+   "emails": []
+  },
+  {
+   "name": "SEMRE",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "bureaux d'études",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "semre.ma",
+   "phones": [
+    "0522305882"
+   ],
+   "emails": [
+    {
+     "e": "info@semre.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "SEPROSL Sarl",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "seprosi.com",
+   "phones": [
+    "0522635612"
+   ],
+   "emails": [
+    {
+     "e": "info@seprosi.com",
+     "s": "published"
+    },
+    {
+     "e": "marketing@seprosi.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Serclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537203907"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sergef Maroc s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522203026"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Seri Mac sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": [
+    {
+     "e": "contact@serimac.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Sersam",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522893271"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Service Energie",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522583347"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Shell de Maroc",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "vivoenergy.com",
+   "phones": [
+    "0522972727"
+   ],
+   "emails": []
+  },
+  {
+   "name": "SIE",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537717530"
+   ],
+   "emails": [
+    {
+     "e": "contact@siem.ma",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Siemens S.A",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "siemens.ma",
+   "phones": [
+    "0522669200",
+    "0522676800"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Silima",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537741159"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Simoclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522596725"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sireda s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522944514"
+   ],
+   "emails": []
+  },
+  {
+   "name": "sirmel",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522606060"
+   ],
+   "emails": [
+    {
+     "e": "contact@sirmel.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Sisteclen",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0529010671"
+   ],
+   "emails": [
+    {
+     "e": "info@sisteclen.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Sky Climatisation",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522933284"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sky Energy",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522400803"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Smadire",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Rabat",
+   "domain": "smadire.ma",
+   "phones": [
+    "0537720315"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Smart Energie Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "So.ma.em",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537730862"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sobaka",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522713463"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Société d'investissement Energétique",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537572389",
+    "0537714686"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Société de Réalisation des Lots Techniques s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522635445"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Société énergie éolienne du Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0529004637"
+   ],
+   "emails": []
+  },
+  {
+   "name": "société Zahid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "zahid.ma",
+   "phones": [
+    "0522230532",
+    "0522230533"
+   ],
+   "emails": [
+    {
+     "e": "contact@zahid.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Soco Frigo",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537726110",
+    "0537297591"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sococharbo",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522626582"
+   ],
+   "emails": [
+    {
+     "e": "casablanca.sococharbo@casanet.net.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Sodipit",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523311293",
+    "0523310128"
+   ],
+   "emails": []
+  },
+  {
+   "name": "SOFA",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "sofamaroc.com",
+   "phones": [
+    "0522340083"
+   ],
+   "emails": [
+    {
+     "e": "sofa@sofamaroc.com",
+     "s": "published"
+    },
+    {
+     "e": "rh@sofamaroc.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "SOFIMED",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "traitement des eaux",
+    "eau",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "sotaserv.ma",
+   "phones": [
+    "0522569668"
+   ],
+   "emails": [
+    {
+     "e": "sotaserv@sotaserv.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Sogeclife s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522408901"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Solam",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "solam.ma",
+   "phones": [
+    "0522664328"
+   ],
+   "emails": [
+    {
+     "e": "contact@solam.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Solar Network",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "smaee.com",
+   "phones": [
+    "0522390026"
+   ],
+   "emails": [
+    {
+     "e": "contact@smaee.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Solar plus Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522865939"
+   ],
+   "emails": [
+    {
+     "e": "info@solarplus-maroc.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "SOLARWAY",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "solarway.com",
+   "phones": [],
+   "emails": [
+    {
+     "e": "info@solarway.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Solen",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522952730"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Solergitech Sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "solergitech.com",
+   "phones": [
+    "0537724215"
+   ],
+   "emails": [
+    {
+     "e": "info@solergitech.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Solerine Maroc Distribution",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522209407"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Solicap Sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537682631"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Solunergy Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522209318"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Solutions Clim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Mohammedia",
+   "domain": "",
+   "phones": [
+    "0523287713"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Somap : Sté marocaine des pétroles s.a.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "somap.ma",
+   "phones": [
+    "0522240146"
+   ],
+   "emails": [
+    {
+     "e": "casablanca.somap.maroc@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Somar Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522989687"
+   ],
+   "emails": [
+    {
+     "e": "somarfroid02@hotmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Somatrat",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522603189"
+   ],
+   "emails": [
+    {
+     "e": "alsomatrat-92@hotmail.fr",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Somiciel Trav s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Somodelco",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522331750",
+    "0522331751"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sona Clime s.a.r.l",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522381081"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Soprema étanchéité Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522674845"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sora-Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537200220"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Soref s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537702120",
+    "0537726737"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sorefro s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522215395"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sosotrad",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "",
+   "phones": [
+    "0537601309"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Space Radio",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522904577"
+   ],
+   "emails": []
+  },
+  {
+   "name": "SPIE Maroc",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522659200"
+   ],
+   "emails": [
+    {
+     "e": "spiemaroc@spie.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Spring Power Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537797919"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Star Câbles",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522320154"
+   ],
+   "emails": [
+    {
+     "e": "info.starcables@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Star Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Sté Air Vent",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522664207"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ste Electro West",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522521526"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sté Marocaine d'audit Efficacité Energétique",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522870991"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sté Marocaine de Développements Industriels et Agricoles",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0520302051",
+    "0520302052",
+    "0520302053",
+    "0520302054",
+    "0522320204"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sté Radiousse Biladi",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0523436400"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Style Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522630251"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sun energy and water technologies SEWT",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Témara",
+   "domain": "sewt-solar.com",
+   "phones": [
+    "0537616297",
+    "0537747519"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sun solutions Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522408404",
+    "0522249710"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sunlight Power Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537661032"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Sunsalam",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "bureaux d'études"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522311660"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Super froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537754529"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Systherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537631895"
+   ],
+   "emails": []
+  },
+  {
+   "name": "T.I.M",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537661321"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tarraf-Air",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522275136"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Team Maroc : Transportation, Engineering and Management",
+   "sectors": [
+    "énergie",
+    "bureaux d'études",
+    "environnement",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537664444"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Technic ménage",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537721813"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Technipower s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "technipower.ma",
+   "phones": [
+    "0522278242"
+   ],
+   "emails": [
+    {
+     "e": "contact@technipower.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Techno Froid Service",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522249423"
+   ],
+   "emails": []
+  },
+  {
+   "name": "techno gaz",
+   "sectors": [
+    "énergie",
+    "industrie"
+   ],
+   "city": "Rabat",
+   "domain": "afriquia.com",
+   "phones": [
+    "0522352239"
+   ],
+   "emails": [
+    {
+     "e": "technogaz@afriquia.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Tecli froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537641877"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tecmaco Services",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522664482"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tecna : Traitement électro chimiques nord africains",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "tecna.ma",
+   "phones": [
+    "0522618535",
+    "0522620321"
+   ],
+   "emails": [
+    {
+     "e": "tecna@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Tecnoedilux",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0537682811"
+   ],
+   "emails": [
+    {
+     "e": "info@tecnoedilux.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Tectherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522898110"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tékne ingénierie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "gruppotekne.it",
+   "phones": [
+    "0522278002"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tenesol Energie Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "Rabat",
+   "domain": "sunpower.com",
+   "phones": [
+    "0537775501"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tenesol Energies Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537738354"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Thermal s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537700969"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Thermique 2000",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Thermo Access",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522260176"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Thermo Energies s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537736653"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Thermobat s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [],
+   "emails": []
+  },
+  {
+   "name": "Tidili Froid s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522872848"
+   ],
+   "emails": []
+  },
+  {
+   "name": "TISSIR PRIMAGEZ S.A.",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522639600"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Top Thermique",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537728470"
+   ],
+   "emails": [
+    {
+     "e": "top.thermique@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Total maroc",
+   "sectors": [
+    "énergie",
+    "environnement"
+   ],
+   "city": "Casablanca",
+   "domain": "total-energie.com",
+   "phones": [],
+   "emails": [
+    {
+     "e": "total-energie@temasol.com",
+     "s": "dead"
+    }
+   ]
+  },
+  {
+   "name": "Total Maroc s.a",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522220471"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Toto-isol s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522730559"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Tourelec s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522301934"
+   ],
+   "emails": [
+    {
+     "e": "tourelec1@menara.ma",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Tramont interna Maroc",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537661321"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Union Froid",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522737300"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Univerclim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522300305",
+    "0522300308"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Univers Energie",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522449748"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Univers Ingenierie et Commerce",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité"
+   ],
+   "city": "Rabat",
+   "domain": "",
+   "phones": [
+    "0537774990"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Valmont",
+   "sectors": [
+    "énergie",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Berrechid",
+   "domain": "valmont.ma",
+   "phones": [
+    "0522337206"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Veli sarl",
+   "sectors": [
+    "énergie",
+    "renouvelables"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522241700",
+    "0522249349"
+   ],
+   "emails": [
+    {
+     "e": "contact@veli.ma",
+     "s": "dead"
+    },
+    {
+     "e": "veli.velisarl@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Venclisol s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Salé",
+   "domain": "",
+   "phones": [
+    "0537855841"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Ventec Maroc",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "ventec.ma",
+   "phones": [
+    "0522677400"
+   ],
+   "emails": [
+    {
+     "e": "ventec@ventec.ma",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Ventherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522873206"
+   ],
+   "emails": [
+    {
+     "e": "ventherm@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Venticlim s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522483262"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Veolia Environnement",
+   "sectors": [
+    "énergie",
+    "environnement"
+   ],
+   "city": "Rabat",
+   "domain": "veolia.com",
+   "phones": [
+    "0537684860"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Vital environnement",
+   "sectors": [
+    "énergie",
+    "renouvelables",
+    "électricité"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522797237"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Vitogaz Maroc",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "vitogaz.ma",
+   "phones": [
+    "0522777600",
+    "0522777614"
+   ],
+   "emails": []
+  },
+  {
+   "name": "WAFA Pro",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "électricité",
+    "industrie"
+   ],
+   "city": "Mohammedia",
+   "domain": "wafapro.com",
+   "phones": [
+    "0523323549"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Wastec Service",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522736205"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Water Power",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "traitement des eaux",
+    "eau"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522666009"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Winklim",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "",
+   "domain": "",
+   "phones": [
+    "0522737717"
+   ],
+   "emails": [
+    {
+     "e": "winklim@gmail.com",
+     "s": "unchecked"
+    }
+   ]
+  },
+  {
+   "name": "Winxo –",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "winxo.com",
+   "phones": [
+    "0522424300",
+    "0522296786"
+   ],
+   "emails": [
+    {
+     "e": "info@winxo.com",
+     "s": "published"
+    }
+   ]
+  },
+  {
+   "name": "Yassine Toulfi",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522554778"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Zénitherm",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP",
+    "industrie"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0523324274",
+    "0523314094"
+   ],
+   "emails": []
+  },
+  {
+   "name": "Zguendi Group s.a.r.l.",
+   "sectors": [
+    "énergie",
+    "efficacité énergétique",
+    "BTP"
+   ],
+   "city": "Casablanca",
+   "domain": "",
+   "phones": [
+    "0522893445"
+   ],
+   "emails": []
+  },
+  {
+   "name": "ZiZ : Sté Marocaine des Carburants",
+   "sectors": [
+    "énergie"
+   ],
+   "city": "Casablanca",
+   "domain": "ziz.ma",
+   "phones": [
+    "0522352525"
+   ],
+   "emails": [
+    {
+     "e": "contact@ziz.ma",
+     "s": "unchecked"
+    }
+   ]
+  }
+ ]
+}

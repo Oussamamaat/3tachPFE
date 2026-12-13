@@ -29,6 +29,28 @@ test('links: the app opens only the stored URL of an offer, on an allowlisted ho
   assert.equal(opened.length, 1);
 });
 
+test('links: a contact profile opens only on LinkedIn, only from the stored link, only from the app screen', async () => {
+  const at = opened.length;
+  writeJson('outreach/contacts.json', [
+    { id: 'aa1', url: 'https://ma.linkedin.com/in/sara-a' },
+    { id: 'aa2', url: 'https://attacker.example/linkedin.com/in/x' },
+    { id: 'aa3', url: 'https://linkedin.com.attacker.example/in/x' },
+    { id: 'aa4', url: 'https://www.google.com/url?q=https://attacker.example' },
+    { id: 'aa5', url: 'http://www.linkedin.com/in/x' },
+    { id: 'aa6' },
+  ]);
+  await dispatch(api, 'openProfile', { id: 'aa1', url: 'https://attacker.example/x' }, 'ui');
+  assert.deepEqual(opened.slice(at), ['https://ma.linkedin.com/in/sara-a']);
+  for (const id of ['aa2', 'aa3', 'aa4', 'aa5', 'aa6', 'zz9']) await assert.rejects(dispatch(api, 'openProfile', { id }, 'ui'), /no profile link/);
+  await assert.rejects(dispatch(api, 'openProfile', { id: 'aa1' }, 'claude'));
+  assert.equal(opened.length, at + 1);
+  writeJson('outreach/contacts.json', []);
+});
+
+test('progress: nothing is reported while no job runs', async () => {
+  assert.equal(await dispatch(api, 'progress', {}, 'ui'), null);
+});
+
 test('ids: malformed or unknown offer ids are refused from every caller; the folder action is app-only', async () => {
   for (const id of ['../../profile', 'rk:1/../../x', { a: 1 }, 'RK:1', '']) {
     await assert.rejects(dispatch(api, 'markApplied', { id }, 'claude'), /bad offer id/);

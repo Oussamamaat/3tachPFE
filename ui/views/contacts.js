@@ -1,10 +1,11 @@
 // Contacts (email route): find, review, include/exclude, approve. Layout from Contacts.dc.html.
+// Two tabs: the drafts to review, and everyone found (with or without an address).
 // Every value here may come from the web, so it only ever reaches the page as text (h() never parses HTML).
 import { h, call, toast, loadError } from '../dom.js';
 import { t } from '../i18n.js';
 
-const ui = { rows: null, filter: 'all', q: '', sel: null, picked: new Set(), busy: '' };
-const SRC_DOT = { published: 'blue', verified: 'green', guessed: 'saffron', catchall: 'saffron', invalid: 'madder', none: '' };
+const ui = { rows: null, tab: 'drafts', filter: 'all', q: '', sel: null, picked: new Set(), busy: '' };
+const SRC_DOT = { published: 'blue', verified: 'green', guessed: 'saffron', catchall: 'saffron', unchecked: 'saffron', invalid: 'madder', none: '' };
 const ST_DOT = { replied: 'green', sent: 'blue', followed_up: 'blue', auto_reply: 'blue', approved: 'clay', bounced: 'madder', failed: 'madder', optout: 'madder' };
 const SENT = ['sent', 'auto_reply', 'followed_up', 'replied', 'bounced', 'optout'];
 let root, ctx, st;
@@ -36,25 +37,37 @@ async function run(key, method, args, done) {
   finally { ui.busy = ''; ui.rows = null; await load(); ctx.refresh(); }
 }
 
-function visible() {
+// The chips and the search box, shared by both tabs.
+function matches(r) {
   const q = ui.q.toLowerCase();
-  return ui.rows.filter((r) => (ui.filter === 'all' || r.kind === ui.filter) && r.status !== 'invalid' && r.emailStatus !== 'invalid'
-    && (!q || [r.company, r.name, r.email, r.domain].some((v) => String(v || '').toLowerCase().includes(q))));
+  return (ui.filter === 'all' || r.kind === ui.filter)
+    && (!q || [r.company, r.name, r.email, r.domain].some((v) => String(v || '').toLowerCase().includes(q)));
 }
+const visible = () => ui.rows.filter((r) => matches(r) && r.status !== 'invalid' && r.emailStatus !== 'invalid');
+// Everyone ever found, addresses first. Rows set aside as junk (duplicates, unreadable company) stay out.
+const found = () => ui.rows.filter((r) => !String(r.why || '').startsWith('set aside'));
 
 function paint() {
-  const rows = visible();
+  const all = ui.tab === 'all';
+  const rows = all ? found().filter(matches).sort((a, b) => !a.email - !b.email) : visible();
   const ready = ui.rows.filter(approvable);
   const picked = ready.filter((r) => ui.picked.has(r.id));
   const sel = ui.rows.find((r) => r.id === ui.sel);
   const busy = !!ui.busy;
+  // "Include all" ticks the drafts on screen (chips and search apply); rows the student excluded stay out.
+  const shown = all ? [] : rows.filter(approvable);
+  const every = shown.length > 0 && shown.every((r) => ui.picked.has(r.id));
+  const pickAll = () => { shown.forEach((r) => (every ? ui.picked.delete(r.id) : ui.picked.add(r.id))); paint(); };
   root.replaceChildren(...[
     h('header', { class: 'page-head' },
       h('div', {}, h('div', { class: 'eyebrow' }, t('ct.eyebrow', { n: ready.length })), h('h1', {}, t('nav.contacts'))),
-      ui.rows.length
-        ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy || !picked.length, onclick: approve }, t('ct.approve', { n: picked.length }))
+      ui.rows.length && !all
+        ? h('div', { class: 'inline' },
+          h('button', { class: 'btn', type: 'button', disabled: busy || !shown.length, onclick: pickAll }, t(every ? 'ct.pickNone' : 'ct.pickAll')),
+          h('button', { class: 'btn btn-primary', type: 'button', disabled: busy || !picked.length, onclick: approve }, t('ct.approve', { n: picked.length })))
         : null),
 
+    ui.rows.length ? tabs() : null,
     ui.rows.length ? toolbar(busy) : null,
     ui.busy === 'find' ? h('div', { class: 'banner', role: 'status' }, t('ct.finding')) : null,
     // Nothing can leave without a mailbox: say it here, with the way to fix it, before the student approves anything.
@@ -62,7 +75,7 @@ function paint() {
       h('button', { class: 'btn', type: 'button', onclick: () => ctx.setup(3) }, t('ct.setMail'))) : null,
 
     ui.rows.length
-      ? h('div', { class: 'ct-split' }, table(rows), preview(sel))
+      ? (all ? everyone(rows) : h('div', { class: 'ct-split' }, table(rows), preview(sel)))
       : !st.secrets.serper
         // The search needs the Serper key: the empty screen leads to it instead of a button that can only fail.
         ? h('div', { class: 'empty' }, h('img', { src: 'brand/mark-gilt.svg', alt: '' }),
@@ -72,6 +85,35 @@ function paint() {
           h('p', { class: 'serif' }, t('ct.empty')), h('p', { class: 'muted' }, t('ct.emptyBody')),
           h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('find', 'findContacts', {}, 'ct.found') }, t(ui.busy === 'find' ? 'ct.finding' : 'ct.find'))),
   ].filter(Boolean));
+}
+
+function tabs() {
+  const tab = (k, label) => h('button', { type: 'button', class: 'ct-tab', role: 'tab', 'aria-selected': String(ui.tab === k), onclick: () => { ui.tab = k; paint(); } }, label);
+  return h('div', { class: 'ct-tabs', role: 'tablist' }, tab('drafts', t('ct.tab.drafts')), tab('all', t('ct.tab.all', { n: found().length })));
+}
+
+const WHY = { 'company website not found': 'ct.why.site', 'no mail server': 'ct.why.mx', 'every guess was refused': 'ct.why.refused', 'no address to try': 'ct.why.refused', 'person opted out': 'ct.st.optout' };
+// The profile the search saw: a LinkedIn address, or Google's redirect to it.
+const PROFILE = /^https:\/\/(([a-z0-9-]+\.)?linkedin\.com\/|www\.google\.com\/goto\?)/i;
+
+function everyone(rows) {
+  if (!rows.length) return h('div', { class: 'card muted' }, t('of.none'));
+  return h('div', { class: 'table-wrap ct-all' },
+    h('table', { class: 'table' },
+      h('thead', {}, h('tr', {}, ['who', 'co', 'email', 'status', 'li'].map((k) => h('th', { scope: 'col' }, t(`ct.h.${k}`))))),
+      h('tbody', {}, rows.map((r) => {
+        const bad = r.emailStatus === 'invalid';
+        const label = r.risk ? 'ct.src.risky' : (bad && WHY[r.why]) || `ct.src.${r.emailStatus}`;
+        return h('tr', {},
+          h('td', {}, r.name || t('ct.inbox'), r.title ? h('div', { class: 'faint' }, r.title) : null),
+          h('td', {}, h('b', {}, r.company), r.region !== 'MA' ? h('div', { class: 'faint' }, r.region) : null),
+          h('td', {}, h('div', { class: 'mono addr' }, r.email || '—')),
+          h('td', {}, h('span', { class: 'chip' }, h('span', { class: `dot ${r.risk || bad ? 'madder' : SRC_DOT[r.emailStatus] || ''}` }), t(label)),
+            ['new', 'ready'].includes(r.status) ? null : h('div', { class: 'faint' }, t(`ct.st.${r.status}`))),
+          h('td', {}, PROFILE.test(r.url || '')
+            ? h('button', { class: 'btn btn-quiet', type: 'button', 'aria-label': `LinkedIn ${r.name}`, onclick: () => call('openProfile', { id: r.id }).catch(() => {}) }, t('ct.open'))
+            : '—'));
+      }))));
 }
 
 function toolbar(busy) {
@@ -109,7 +151,7 @@ function table(rows) {
           h('td', {}, h('b', {}, r.company), r.region !== 'MA' ? h('div', { class: 'faint' }, r.region) : null),
           h('td', {}, r.name || t('ct.inbox'), r.title ? h('div', { class: 'faint clip' }, r.title) : null),
           h('td', {}, h('div', { class: `mono addr ${off ? 'faint' : ''}` }, r.email || '—'),
-            h('span', { class: 'chip' }, h('span', { class: `dot ${SRC_DOT[r.emailStatus] || ''}` }), t(`ct.src.${r.emailStatus}`))),
+            h('span', { class: 'chip' }, h('span', { class: `dot ${r.risk ? 'madder' : SRC_DOT[r.emailStatus] || ''}` }), t(r.risk ? 'ct.src.risky' : `ct.src.${r.emailStatus}`))),
           h('td', {}, h('span', { class: 'inline nowrap' }, h('span', { class: `dot ${ST_DOT[r.status] || ''}` }), t(`ct.st.${r.status}`))));
       }))));
 }
@@ -137,6 +179,7 @@ function preview(r) {
     h('div', { class: 'ct-preview-head' }, h('h2', {}, r.company), h('span', { class: 'faint' }, r.title || '')),
     h('dl', { class: 'facts' },
       h('dt', {}, t('ct.to')), h('dd', { class: 'mono' }, r.email || '—'),
+      r.phone ? [h('dt', {}, t('ct.phone')), h('dd', { class: 'mono' }, r.phone)] : null,
       h('dt', {}, t('ct.subject')), h('dd', {}, r.subject || '—'),
       h('dt', {}, t('ct.att')), h('dd', {}, t('ct.attValue'))),
     r.text ? h('div', { class: 'letter' }, r.text) : null,
@@ -144,6 +187,8 @@ function preview(r) {
       r.problems?.length ? t('ct.lintBad', { p: r.problems.join(', ') }) : t('ct.lintOk', { n: words })) : null,
     r.ai ? h('div', { class: 'faint' }, t('ct.ai')) : null,
     ['guessed', 'catchall'].includes(r.emailStatus) && !SENT.includes(r.status) ? h('div', { class: 'banner warn' }, t('ct.guessNote')) : null,
+    r.risk ? h('div', { class: 'banner warn' }, t('ct.riskNote')) : null,
+    r.emailStatus === 'unchecked' && !SENT.includes(r.status) ? h('div', { class: 'banner warn' }, t('ct.uncheckedNote')) : null,
     r.reply ? h('div', { class: 'banner' }, h('b', {}, `${t('ct.reply')} · ${r.reply.from}`), h('div', {}, r.reply.subject), h('div', { class: 'faint' }, r.reply.snippet)) : null,
     h('div', { class: 'inline wrap' },
       r.text && !SENT.includes(r.status) ? h('button', { class: 'btn', type: 'button', onclick: () => edit(r) }, t('ct.edit')) : null,

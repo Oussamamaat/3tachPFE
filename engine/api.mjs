@@ -12,6 +12,10 @@ import { PROVIDERS, testLlm } from './llm.mjs';
 import { testKey } from './keys.mjs';
 import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
 import * as out from './outreach/campaign.mjs';
+import { progress, clearProgress } from './progress.mjs';
+import { importFile } from './outreach/import.mjs';
+import * as leads from './outreach/leads.mjs';
+import { isFreeHost } from './outreach/names.mjs';
 import * as track from './track.mjs';
 import { log } from './audit.mjs';
 import fs from 'node:fs';
@@ -50,7 +54,8 @@ export function createApi({ secrets, hooks = {} }) {
   const job = async (name, fn) => {
     if (busy) throw new Error(`busy: ${busy} is running`);
     busy = name;
-    try { return await fn(); } finally { busy = null; }
+    clearProgress();
+    try { return await fn(); } finally { busy = null; clearProgress(); }
   };
   const sendRun = (actor, opts = {}) => job('send', () => out.sendDue({ account: mailAccount(), profile: profile.getProfile(), actor, ...opts }))
     .then((r) => { writeJson('outreach/last-send.json', { at: new Date().toISOString(), ...r }); return r; });
@@ -77,6 +82,9 @@ export function createApi({ secrets, hooks = {} }) {
         secrets: Object.fromEntries(SECRET_NAMES.map((n) => [n, secrets.has(n)])),
       };
     } },
+
+    // What is running right now, for the side bar (asked every second, so it reads no file).
+    progress: { fn: () => (busy ? { job: busy, ...progress() } : null) },
 
     setLang: { fn: ({ lang }) => {
       if (!['fr', 'en'].includes(lang)) throw new Error('lang must be fr or en');
@@ -203,14 +211,38 @@ export function createApi({ secrets, hooks = {} }) {
     findContacts: { fn: ({ max } = {}, ctx) => job('find', async () => {
       const p = profile.getProfile();
       if (!p.targeting?.titles?.length && !p.targeting?.sectors?.length) throw new Error('add who to contact or sectors in your profile first');
-      const a = await out.discover({ profile: p, keys: keys(), max: intIn(max, 1, 60, 40) });
+      const a = await out.discover({ profile: p, keys: keys(), max: intIn(max, 1, 60, 40), llmCfg: optLlm() });
       const b = await out.findEmails({ keys: keys() });
       const c = await out.draftAll({ profile: p, llmCfg: optLlm() });
       audit(ctx.actor, 'find', { ...a, ...b, ...c });
       return { ...a, ...b, ...c, noSerper: !keys().serper };
     }) },
+    // The student's earlier campaign, alumni list or companies to leave out. The file is read here and stays here.
+    importData: { uiOnly: true, fn: ({ name, bytes }, ctx) => {
+      if (!bytes || bytes.length > 8_000_000) throw new Error('file too large');
+      const r = importFile({ name: String(name || '').slice(0, 200), text: Buffer.from(bytes).toString('utf8') }, profile.getProfile());
+      audit(ctx.actor, 'import', r);
+      return r;
+    } },
+    // ---- Leads Claude brings (checked by the app; nothing here sends) ----
+    coverage: { fn: () => leads.coverage(profile.getProfile()) },
+    droppedResults: { fn: () => leads.dropped() },
+    suggestLead: { fn: async (a, ctx) => { const r = await leads.suggestLead(a); audit(ctx.actor, 'lead', { added: r.added }); return r; } },
+    setCompanyDomain: { fn: async (a, ctx) => { const r = await leads.setCompanyDomain(a); audit(ctx.actor, 'domain', { domain: r.domain }); return r; } },
+    addOfferLink: { fn: async (a, ctx) => { const r = await leads.addOfferLink(a, profile.getProfile()); audit(ctx.actor, 'offer_link', { offer: r.id }); return r; } },
+    runSearches: { fn: (a, ctx) => job('find', async () => { const r = await leads.runSearches(a, { profile: profile.getProfile(), keys: keys() }); if (a.confirm) audit(ctx.actor, 'search', r); return r; }) },
     contacts: { fn: ({ status } = {}) => out.contacts().filter((r) => !status || r.status === status) },
     approve: { fn: ({ ids }, ctx) => out.approve(idList(ids), ctx.actor) },
+    // A contact's profile, in the student's browser: the stored link only, and only to LinkedIn (or Google's redirect to it).
+    openProfile: { uiOnly: true, fn: ({ id }) => {
+      const cid = idList([id])[0];
+      let u = null; try { u = new URL(out.contacts().find((r) => r.id === cid)?.url); } catch { /* no link */ }
+      const ok = u?.protocol === 'https:' && !u.username && !u.password
+        && (/(^|\.)linkedin\.com$/.test(u.hostname) || (u.hostname === 'www.google.com' && u.pathname === '/goto'));
+      if (!ok || !hooks.openExternal) throw new Error('this contact has no profile link');
+      hooks.openExternal(u.href);
+      return { ok: true };
+    } },
     exclude: { fn: (a, ctx) => out.exclude(listArgs(a), ctx.actor) },
     include: { fn: (a, ctx) => out.include(listArgs(a), ctx.actor) },
     editDraft: { fn: ({ id, subject, text }, ctx) => { const r = out.editDraft(idList([id])[0], { subject, text }, profile.getProfile()); audit(ctx.actor, 'edit', { contact: r.id }); return r; } },
@@ -234,8 +266,16 @@ export function createApi({ secrets, hooks = {} }) {
       const p = profile.getProfile();
       if (!p.targeting?.keywords?.length && !p.targeting?.sectors?.length) throw new Error('add keywords or sectors in your profile first');
       const r = await harvestRun(p, { only: Array.isArray(only) ? only.filter((x) => typeof x === 'string').slice(0, 10) : null });
-      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length });
-      return { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length };
+      // Addresses the offers publish become contacts (never one already written to, excluded or opted out).
+      const l = out.lists(), known = new Set(out.contacts().map((c) => c.email?.toLowerCase()));
+      let contacts = 0;
+      for (const m of r.mails) {
+        const c = { kind: 'inbox', name: '', title: '', company: m.company, email: m.email, domain: isFreeHost(m.email.split('@')[1]) ? '' : m.email.split('@')[1], emailStatus: 'published', region: 'MA', source: m.url };
+        if (!m.company || known.has(m.email) || l.history.sent.includes(m.email) || l.history.bounced.includes(m.email) || out.isExcluded(c, l) || out.isOptedOut(m.email, l)) continue;
+        known.add(m.email); out.addContact(c); contacts++;
+      }
+      audit(ctx.actor, 'harvest', { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length, contacts });
+      return { found: r.found, kept: r.kept, listed: r.listed, errors: r.errors.length, contacts };
     }) },
     // Re-rank the offers already read for the current profile lists (no network, instant).
     rerankOffers: { fn: () => rerank(profile.getProfile()) },
@@ -254,7 +294,8 @@ export function createApi({ secrets, hooks = {} }) {
     }) },
     openOffer: { fn: ({ id }, ctx) => {
       const o = apps.getOffer(id);
-      if (!isAllowed(o.url) || !hooks.openExternal) throw new Error('this offer link cannot be opened from the app');
+      // an offer Claude added was approved link by link by the student
+      if (!(isAllowed(o.url) || (o.source === 'claude' && o.url.startsWith('https://'))) || !hooks.openExternal) throw new Error('this offer link cannot be opened from the app');
       hooks.openExternal(o.url);
       audit(ctx.actor, 'open_offer', { offer: id });
       return { ok: true };

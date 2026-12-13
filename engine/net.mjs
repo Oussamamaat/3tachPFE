@@ -4,6 +4,7 @@ import { log } from './audit.mjs';
 
 const BASE = [
   'google.serper.dev',
+  'www.google.com', // only to read where a search result's redirect link leads (the profile address)
   'api.quickemailverification.com',
   'api.hunter.io',
   'generativelanguage.googleapis.com',
@@ -12,11 +13,12 @@ const BASE = [
   'api.github.com', 'github.com', 'objects.githubusercontent.com', 'raw.githubusercontent.com',
   // Moroccan boards (auto-apply harvest)
   'www.stagiaires.ma', 'stagiaires.ma', 'www.rekrute.com', 'www.emploi.ma', 'hi-talents.com', 'www.hi-talents.com',
+  'pfedaba.ma', 'joblia.ma', 'www.jobzyn.com', 'pfebooks.com', 'jobs.inwi.ma',
   // ATS public APIs
   'boards-api.greenhouse.io', 'api.lever.co', 'api.ashbyhq.com', 'api.smartrecruiters.com', 'apply.workable.com',
 ];
 // Suffix rules: *.myworkdayjobs.com, company sites discovered by the student, etc. are added at runtime.
-const suffixes = new Set(['.myworkdayjobs.com', '.teamtailor.com']);
+const suffixes = new Set(['.myworkdayjobs.com', '.teamtailor.com', '.talent-soft.com', '.csod.com']);
 const extra = new Set();
 const LOCAL = new Set(['127.0.0.1', 'localhost']); // Ollama only, port-checked below
 
