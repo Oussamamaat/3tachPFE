@@ -1,7 +1,7 @@
 {
   "name": "3tachpfe",
   "productName": "3tachPFE",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Trouve ton PFE: emails aux recruteurs et candidatures automatiques, pour les étudiants de l'ENSMR.",
   "author": "3tachPFE",
   "license": "MIT",

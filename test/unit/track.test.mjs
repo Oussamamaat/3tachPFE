@@ -7,10 +7,11 @@ import path from 'node:path';
 import { setDataDir, writeJson, dir } from '../../engine/store.mjs';
 import * as T from '../../engine/track.mjs';
 import * as C from '../../engine/outreach/campaign.mjs';
+import * as gates from '../../engine/gates.mjs';
 import { createApi, dispatch } from '../../engine/api.mjs';
 
 setDataDir(fs.mkdtempSync(path.join(os.tmpdir(), 'tach-track-')));
-const now = new Date('2026-12-10T10:00:00Z');
+const now = new Date(); // events() looks at the last 7 days: a fixed date fails a week later
 const at = (d) => new Date(now.getTime() - d * 864e5).toISOString();
 const row = (id, extra) => ({ id, kind: 'rh', company: 'Co ' + id, domain: id + '.ma', region: 'MA', email: `rh@${id}.ma`, emailStatus: 'verified', subject: 's', text: 't', problems: [], ...extra });
 writeJson('outreach/contacts.json', [
@@ -44,7 +45,7 @@ test('home events: last 7 days only, replies and interviews first in time order'
   const ev = T.events(new Date(Date.now() + 1000));
   const keys = ev.map((e) => e.key);
   assert.ok(keys.includes('ev.interview') && keys.includes('ev.reply') && keys.includes('ev.bounced') && keys.includes('ev.sent'));
-  assert.ok(!T.events(new Date('2027-03-01')).length, 'old activity drops out');
+  assert.ok(!T.events(new Date(now.getTime() + 60 * 864e5)).length, 'old activity drops out');
 });
 
 test('the API exposes tracking to the app and to Claude, with input checks', async () => {
@@ -53,4 +54,16 @@ test('the API exposes tracking to the app and to Claude, with input checks', asy
   assert.equal(r.rows.length, 4);
   await assert.rejects(dispatch(api, 'markOutcome', { id: '../x', outcome: 'interview' }, 'claude'), /bad ids/);
   assert.equal((await dispatch(api, 'markOutcome', { id: 'c', outcome: 'refused' }, 'claude')).stage, 'refused');
+});
+
+test('daily limits: saved one at a time, enforced by the gates, bad numbers refused', async () => {
+  const api = createApi({ secrets: { has: () => false, get: () => null, set() {}, del() {} } });
+  await dispatch(api, 'setLimits', { caps: { emails_per_day: 2 } }, 'ui');
+  await dispatch(api, 'setLimits', { caps: { applications_per_day: 1 } }, 'ui');
+  assert.deepEqual((await dispatch(api, 'status', {}, 'ui')).caps, { emails_per_day: 2, applications_per_day: 1, per_company_per_day: 4 });
+  const monday = new Date(2026, 11, 7, 10);
+  assert.equal(gates.check('email', { approved: true, sentToday: 1, now: monday }).ok, true);
+  assert.deepEqual(gates.check('email', { approved: true, sentToday: 2, now: monday }).reasons, ['daily_cap']);
+  assert.deepEqual(gates.check('application', { approved: true, sentToday: 1, now: monday }).reasons, ['daily_cap']);
+  for (const bad of [-1, 1.5, 'x', 2001]) await assert.rejects(dispatch(api, 'setLimits', { caps: { emails_per_day: bad } }, 'ui'));
 });

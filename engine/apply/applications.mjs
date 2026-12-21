@@ -53,6 +53,16 @@ export function markApplied(id, actor) {
   return { id, status: 'applied' };
 }
 
+/** Clicked by mistake: the row leaves Tracking and the offer comes back. Only for what the student marked by hand. */
+export function unmarkApplied(id, actor) {
+  const o = getOffer(id), l = ledger(), row = l.find((x) => x.id === id);
+  if (!row || row.channel !== 'web') throw new Error('this application was sent from the app');
+  writeJson('apply/ledger.json', l.filter((x) => x.id !== id));
+  setStatus(id, { status: o.packet ? 'ready' : 'new' });
+  audit(actor, 'applied_undo', { offer: id });
+  return { id };
+}
+
 export function dismiss(id, actor, on = true) {
   const o = getOffer(id);
   if (o.status === 'applied' || o.status === 'emailed') throw new Error('already applied');

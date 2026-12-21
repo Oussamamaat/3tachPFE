@@ -1,6 +1,6 @@
 // Réglages: what is set up, what is missing, and one button per line that reopens the setup at that step.
 // Anything skipped in the wizard ("Plus tard", "Continuer sans CV", "Terminer sans IA") is finished from here.
-import { h, call } from '../dom.js';
+import { h, call, toast, friendly } from '../dom.js';
 import { t } from '../i18n.js';
 
 let profile = null;
@@ -11,7 +11,7 @@ export function render(s, ctx) {
   const importCard = () => {
     const input = h('input', { type: 'file', id: 'histfile', accept: '.csv,.json', class: 'visually-hidden', onchange: async (e) => {
       const f = e.target.files[0]; if (!f) return;
-      try { imported = { ok: true, ...(await call('importData', { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })) }; } catch (err) { imported = { ok: false, msg: err.message }; }
+      try { imported = { ok: true, ...(await call('importData', { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })) }; } catch (err) { imported = { ok: false, msg: friendly(String(err.message || err).replace(/^Error invoking remote method 'api': Error: /, '')) }; }
       draw();
     } });
     return h('section', { class: 'card stack' },
@@ -19,6 +19,20 @@ export function render(s, ctx) {
       h('div', { class: 'inline' }, input, h('label', { class: 'btn', for: 'histfile' }, t('rg.import.btn'))),
       imported ? h('p', { class: imported.ok ? 'ok-text' : 'warn-text', role: 'status' }, imported.ok ? t('rg.import.done', imported) : imported.msg) : null);
   };
+  // Built once, not in draw(): a redraw must not erase a number being typed.
+  const limits = h('form', { class: 'card stack', onsubmit: async (e) => {
+    e.preventDefault();
+    const { from, to, ...rest } = Object.fromEntries(new FormData(e.target));
+    const caps = Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, Number(v)]));
+    try { await call('setLimits', { caps, window: { from, to } }); } catch { return; } // call() already showed the reason
+    toast(t(caps.emails_per_day > 50 ? 'rg.limits.high' : 'rg.limits.saved')); ctx.refresh();
+  } },
+    h('h2', {}, t('rg.limits')), h('p', { class: 'muted' }, t('rg.limits.why')),
+    h('div', { class: 'limits' }, [['emails_per_day', 500], ['per_company_per_day', 50], ['applications_per_day', 200]].map(([k, max]) =>
+      h('label', { class: 'field' }, t(`rg.limits.${k}`), h('input', { type: 'number', name: k, min: 1, max, step: 1, required: true, value: s.caps[k] }))),
+      [['from', 'rg.hours.from'], ['to', 'rg.hours.to']].map(([k, label]) => h('label', { class: 'field' }, t(label), h('input', { type: 'time', name: k, required: true, value: s.window[k] })))),
+    h('p', { class: 'faint' }, t('rg.limits.note')),
+    h('div', { class: 'inline' }, h('button', { class: 'btn', type: 'submit' }, t('rg.limits.save'))));
   const draw = () => {
     const p = profile;
     const items = [
@@ -47,7 +61,7 @@ export function render(s, ctx) {
             t(st === 'ok' ? 'rg.edit' : 'rg.set')));
       })),
       h('div', { class: 'inline' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ctx.setup(0) }, t('rg.all'))),
-      importCard());
+      limits, importCard());
   };
   draw();
   call('getProfile').then((p) => { profile = p; draw(); }).catch(() => {});

@@ -46,6 +46,9 @@ export function go(route) {
   else swap();
 }
 
+// The "new reply" notification opens the app at #suivi: same page, so only the address changes.
+addEventListener('hashchange', () => { const r = location.hash.slice(1); if (known(r) && r !== state.route) go(r); });
+
 /** Reopen the setup at one step (from Réglages, Accueil or an empty screen that needs a key). */
 export async function setup(step) {
   try { await wizard.openAt(step); } catch { return; }
@@ -85,7 +88,7 @@ function sidebar(s) {
     h('div', { class: 'spacer' }),
     jobBox,
     h('div', { class: 'foot' },
-      h('div', { class: 'inline' }, h('span', { class: `dot ${s.autopilot ? 'on' : ''}` }), h('span', {}, t(s.autopilot ? 'pilot.on' : 'pilot.off'))),
+      h('div', { class: 'inline' }, h('span', { class: `dot ${s.paused ? 'saffron' : s.autopilot ? 'on' : ''}` }), h('span', {}, t(s.paused ? 'pilot.paused' : s.autopilot ? 'pilot.on' : 'pilot.off'))),
       h('div', { class: 'langs', role: 'group', 'aria-label': 'Langue / Language' },
         ['fr', 'en'].map((l, i) => [i ? h('span', {}, '·') : null,
           h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: async () => { await call('setLang', { lang: l }).catch(() => {}); refresh(); } }, l.toUpperCase())])),
@@ -101,7 +104,23 @@ function restoreFocus(key) {
     if (focusKey(el) === key) { el.focus({ preventScroll: true }); return; }
   }
 }
+// Screens redraw themselves after each action (and once more when fresh data arrives): the student keeps their place in the
+// list and the control they were on, unless they have moved on meanwhile.
+let lastKey = null, want = null;
+document.addEventListener('focusin', (e) => { lastKey = focusKey(e.target); });
+for (const ev of ['wheel', 'pointerdown', 'keydown']) document.addEventListener(ev, () => { want = null; }, { capture: true, passive: true });
+new MutationObserver(() => {
+  const m = document.getElementById('main');
+  if (want && m && want.route === state.route && Date.now() < want.until && m.scrollTop < want.top) m.scrollTop = want.top;
+  if (document.activeElement === document.body && lastKey && !document.querySelector('dialog[open]')) restoreFocus(lastKey);
+}).observe(document.getElementById('root'), { childList: true, subtree: true });
+
+let drawn = null;
 export async function render() {
+  const before = document.getElementById('main');
+  want = before && drawn === state.route && before.scrollTop ? { route: state.route, top: before.scrollTop, until: Date.now() + 2000 } : null;
+  if (drawn !== state.route) lastKey = focusKey(document.activeElement);
+  drawn = state.route;
   const s = state.status;
   const root = document.getElementById('root');
   const key = focusKey(document.activeElement);

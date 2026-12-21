@@ -1,7 +1,7 @@
 // Offres (auto-apply route): ranked internships for the student's targeting -> packet (letter + CV) -> apply.
 // Layout from Offres.dc.html. Offer text comes from the web: it only reaches the page as text (h() never parses HTML),
 // and links open only through the engine (stored URL, allowlisted host), never from a URL the page holds.
-import { h, call, toast, loadError } from '../dom.js';
+import { h, call, toast, loadError, friendly } from '../dom.js';
 import { t, dateFmt } from '../i18n.js';
 
 const ui = { rows: null, sel: null, busy: '', show: 'open' };
@@ -31,7 +31,7 @@ async function load() {
 async function run(key, method, args, done) {
   ui.busy = key; paint();
   let r = null;
-  try { r = await call(method, args); if (done) toast(t(done, r)); }
+  try { r = await call(method, args); if (done) toast(t(done, r) + (key === 'harvest' && r?.errors ? ` ${t('of.someDown', { n: r.errors })}` : '')); }
   catch { /* toast already shown by call() */ }
   finally { ui.busy = ''; await load(); ctx.refresh(); }
   return r;
@@ -63,13 +63,15 @@ function paint() {
   ].filter(Boolean));
 }
 
+const until = (o) => (o.validThrough && !Number.isNaN(Date.parse(o.validThrough)) ? t('of.until', { d: dateFmt(new Date(o.validThrough), { day: 'numeric', month: 'short' }) }) : '');
+
 function list(rows) {
   if (!rows.length) return h('div', { class: 'card grow-3 muted' }, t('of.none'));
   return h('ul', { class: 'card of-list grow-3', 'aria-label': t('of.list') }, rows.map((o) =>
     h('li', { 'aria-current': String(o.id === ui.sel) },
       h('button', { type: 'button', class: 'of-row', onclick: () => { ui.sel = o.id; paint(); } },
-        h('span', { class: 'of-score serif' }, String(o.score)),
-        h('span', { class: 'grow' }, h('b', {}, o.title), h('br'), h('span', { class: 'faint' }, [o.company, o.location, o.source].filter(Boolean).join(' · '))),
+        h('span', { class: 'of-score serif', title: t('of.scoreWhy') }, String(o.score)),
+        h('span', { class: 'grow' }, h('b', {}, o.title), h('br'), h('span', { class: 'faint' }, [o.company, o.location, until(o)].filter(Boolean).join(' · '))),
         h('span', { class: 'chip nowrap' }, h('span', { class: `dot ${REGION_DOT[o.region] || ''}` }), t(`of.r.${o.region}`)),
         h('span', { class: 'faint of-state nowrap' }, t(`of.st.${o.status}`))))));
 }
@@ -82,7 +84,7 @@ function aside(o) {
   const checks = [
     [!!o.letter && !p?.problems?.length, o.letter ? (p?.problems?.length ? t('of.c.letterBad', { p: p.problems.join(', ') }) : t('of.c.letter')) : t('of.c.noLetter')],
     // files row only once a packet exists (before that the letter row already says nothing is written)
-    p ? [!!p.files?.includes('letter_pdf') && p.files.includes('cv'), p.errors?.length ? t('of.c.files', { e: p.errors[0] })
+    p ? [!!p.files?.includes('letter_pdf') && p.files.includes('cv'), p.errors?.length ? t('of.c.files', { e: friendly(p.errors[0]) })
       : !p.files?.includes('cv') ? t('of.c.noCv') : t('of.c.pdf')] : null,
     [!o.again, o.again ? t('of.c.again') : t('of.c.first')],
   ].filter(Boolean);
@@ -90,38 +92,40 @@ function aside(o) {
   const primary = done ? null
     : !o.letter ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('packet', 'buildPacket', { id: o.id }, 'of.built') }, t(ui.busy === 'packet' ? 'of.building' : 'of.build'))
     : o.email ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: async () => { if (await run('email', 'emailOffer', { id: o.id }, 'of.emailed')) ctx.go('contacts'); } }, t('of.email'))
-    : o.fill?.state === 'ready' ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => send(o) }, t(ui.busy === 'submit' ? 'of.sending' : 'of.send'))
-    : o.fill?.state === 'closed' ? null
+    : o.fill?.state === 'ready' && o.formOpen ? h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => send(o) }, t(ui.busy === 'submit' ? 'of.sending' : 'of.send'))
     : h('button', { class: 'btn btn-primary', type: 'button', disabled: busy, onclick: () => run('fill', 'fillOffer', { id: o.id }, 'of.filled') }, t(ui.busy === 'fill' ? 'of.filling' : o.fill ? 'of.refill' : 'of.fill'));
   return h('aside', { class: 'card ct-preview', 'aria-label': t('of.packet') },
     h('div', {}, h('div', { class: 'eyebrow' }, t('of.packetFrom', { s: o.source })), h('h2', {}, o.title),
-      h('div', { class: 'muted' }, [o.company, o.location, posted].filter(Boolean).join(' · '))),
+      h('div', { class: 'muted' }, [o.company, o.location, posted, until(o)].filter(Boolean).join(' · '))),
     o.letter ? h('div', { class: 'letter' }, o.letter) : h('p', { class: 'muted clip-4' }, o.description.slice(0, 600)),
-    h('div', { class: 'strong' }, t('of.checks')),
-    h('ul', { class: 'checks' }, checks.map(([ok, text]) => h('li', {}, h('span', { class: ok ? 'ok-text' : 'warn-text' }, ok ? '✓' : '!'), ' ', text))),
+    done ? null : h('div', { class: 'strong' }, t('of.checks')),
+    done ? null : h('ul', { class: 'checks' }, checks.map(([ok, text]) => h('li', {}, h('span', { class: ok ? 'ok-text' : 'warn-text' }, ok ? '✓' : '!'), ' ', text))),
     o.email && !done ? h('div', { class: 'banner' }, t('of.hasEmail', { e: o.email })) : null,
     !o.email && !done && o.fill ? fillPanel(o) : null,
     h('div', { class: 'inline wrap' }, primary,
-      o.letter && !done && !o.email ? h('button', { class: 'btn', type: 'button', disabled: busy, onclick: () => run('applied', 'markApplied', { id: o.id }, 'of.marked') }, t('of.markApplied')) : null,
+      !done && !o.email ? h('button', { class: `btn ${o.letter ? '' : 'btn-quiet'}`, type: 'button', disabled: busy, onclick: () => run('applied', 'markApplied', { id: o.id }, 'of.marked') }, t('of.markApplied')) : null,
       o.letter ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('showPacket', { id: o.id }).catch(() => {}) }, t('of.folder')) : null,
-      !done ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }).catch(() => {}) }, t('of.see')) : null,
+      o.status === 'applied' && !['submitted', 'unverified'].includes(o.fill?.state) ? h('button', { class: 'btn btn-quiet', type: 'button', disabled: busy, onclick: () => run('applied', 'unmarkApplied', { id: o.id }) }, t('of.unmark')) : null,
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => call('openOffer', { id: o.id }).catch(() => {}) }, t('of.see')),
       !done ? h('button', { class: 'btn btn-quiet', type: 'button', disabled: busy, onclick: () => run('dismiss', 'dismissOffer', { id: o.id, on: o.status !== 'dismissed' }) }, t(o.status === 'dismissed' ? 'of.restore' : 'of.dismiss')) : null),
-    h('p', { class: 'faint' }, t(o.email ? 'of.footEmail' : 'of.foot')));
+    done ? null : h('p', { class: 'faint' }, t(o.email ? 'of.footEmail' : 'of.foot')));
 }
 
 // What the form fill left: the fields the student answers here (saved and reused on every later form), or what to do in Edge.
 function fillPanel(o) {
   const f = o.fill;
+  if (f.state === 'ready' && !o.formOpen) return h('div', { class: 'banner warn' }, t('of.reopen'));
   if (f.state === 'ready') return h('div', { class: 'banner' }, h('b', {}, t('of.readyTitle', { n: f.fields || 0 })), h('div', {}, t('of.readyBody')),
     o.approved ? h('div', { class: 'faint' }, t('of.approvedNote')) : null);
   if (f.state === 'closed') return h('div', { class: 'banner warn' }, t('of.closed'));
   if (f.reason !== 'missing') return h('div', { class: 'banner warn' }, t(`of.why.${f.reason}`) === `of.why.${f.reason}` ? String(f.reason || '') : t(`of.why.${f.reason}`));
   // A choice field gets the site's own options: a typed answer that matches none of them sent the student round the
   // "missing" loop again on the next fill.
-  const inputs = f.missing.map((m) => ({ m, el: m.options?.length
+  const inputs = f.missing.filter((m) => m.kind !== 'file').map((m) => ({ m, el: m.options?.length
     ? h('select', { 'aria-label': m.label }, h('option', { value: '' }, '—'), m.options.map((x) => h('option', { value: x }, x)))
     : h('input', { type: 'text', maxlength: '2000', 'aria-label': m.label }) }));
   return h('div', { class: 'banner warn stack' }, h('b', {}, t('of.missing', { n: f.missing.length })),
+    f.missing.filter((m) => m.kind === 'file').map((m) => h('div', {}, t('of.attach', { f: m.label.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim() }))),
     inputs.map(({ m, el }) => h('label', { class: 'field' }, h('span', {}, m.label), el)),
     h('div', { class: 'inline wrap' },
       h('button', { class: 'btn', type: 'button', disabled: !!ui.busy, onclick: async () => {

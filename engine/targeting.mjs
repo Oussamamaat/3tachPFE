@@ -9,6 +9,8 @@ export const presets = () => PRESETS;
 
 const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+// whole words: "réseaux" and "bureau" hold "eau"
+const has = (t, s) => new RegExp(`(^|[^a-z0-9])${fold(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`).test(t);
 // A preset is "mentioned" by a text when its name, one of its sectors, or one of its match patterns appears in it.
 export function mentioned(text) {
   const t = fold(text);
@@ -16,9 +18,9 @@ export function mentioned(text) {
   return PRESETS.map((p) => {
     let score = 0;
     if (t.includes(fold(p.fr)) || t.includes(fold(p.en))) score += 5;
-    for (const word of fold(p.fr).replace(/^genie (des |de l'|de la |du |de )?/, '').split(/[\s/]+/)) if (word.length > 3 && t.includes(word)) score += 2;
-    for (const s of p.sectors) if (t.includes(fold(s))) score += 2;
-    for (const re of p.match) { try { if (new RegExp(re, 'i').test(t)) score += 1; } catch {} }
+    for (const word of fold(p.fr).replace(/^genie (des |de l'|de la |du |de )?/, '').split(/[\s/]+/)) if (word.length > 3 && has(t, word)) score += 2;
+    for (const s of p.sectors) if (has(t, s)) score += 2;
+    for (const re of p.match) { try { if (new RegExp(fold(re), 'i').test(t)) score += 1; } catch {} }
     return { p, score };
   }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score)
     // keep only presets close to the best match, so one shared sector word doesn't drag in another field
@@ -35,7 +37,7 @@ export function buildTargeting(course, wish) {
   const fromCourse = mentioned(course);
   const fromWish = mentioned(wish);
   const where = fromWish.length ? fromWish : fromCourse;
-  const named = PRESETS.flatMap((p) => p.sectors).filter((s) => fold(wish).includes(fold(s))); // sectors the student wrote
+  const named = PRESETS.flatMap((p) => p.sectors).filter((s) => has(fold(wish), s)); // sectors the student wrote
   return {
     keywords: uniq([...fromCourse.slice(0, 1).flatMap((p) => p.keywords), ...wishTerms(wish, named)], 20),
     titles: uniq([...where.slice(0, 2).flatMap((p) => p.titles), ...fromCourse.slice(0, 1).flatMap((p) => p.titles.slice(0, 2))], 12),

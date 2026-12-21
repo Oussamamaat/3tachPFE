@@ -34,7 +34,9 @@ export function compileTex(texFile, outDir, { timeout = 180000 } = {}) {
 }
 
 /** The student's .tex CV compiled as is to cv/compiled.pdf (also what the email route attaches). */
-export async function compileCv(profile) {
+let compiling = null; // one at a time: setup and a send may both ask for it
+export function compileCv(profile) { return (compiling ||= compileCvNow(profile).finally(() => { compiling = null; })); }
+async function compileCvNow(profile) {
   if (profile.cv?.type !== 'tex' || !profile.cv.file) return null;
   const src = dir(profile.cv.file);
   const out = dir('cv/compiled.pdf');
@@ -50,7 +52,15 @@ export const packetDir = (offerId) => dir('apply', 'packets', safeId(offerId));
 /** The contact-like view of an offer that the email templates take. Web text is clipped to one line. */
 export function asContact(o) {
   const line = (s, n) => String(s || '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-  return { kind: 'offer', company: line(o.company, 80) || 'votre entreprise', offerTitle: line(o.title, 100), region: regionOf(o), title: '' };
+  // "X recrute des stagiaires…" is a headline, not a job title; a long title is cut between words
+  let title = line(o.title, 300).split(/ \| /)[0].replace(/\s*\((h ?\/ ?f|f ?\/ ?h|m ?\/ ?f|f ?\/ ?m)\)/gi, '').replace(/\s+(h\/f|f\/h|m\/f)$/i, '').trim();
+  if (/\brecrute\b/i.test(title)) title = 'Stage PFE';
+  if (title.length > 100) title = title.slice(0, 100).replace(/\s+\S*$/, '').replace(/[\s,(–-]+$/, '');
+  const region = regionOf(o), about = `${o.title} ${o.description || ''}`;
+  // the letter follows the offer's language: an English offer in France gets an English letter
+  const french = (about.match(/\b(le|la|les|des|du|une|vous|nous|pour|dans|avec|votre)\b/gi) || []).length;
+  const english = (about.match(/\b(the|and|you|your|with|for|will|our|of|to)\b/gi) || []).length;
+  return { kind: 'offer', company: line(o.company, 80) || 'votre entreprise', offerTitle: title, region, lang: region === 'GULF' || english > 2 * french + 3 ? 'en' : 'fr', title: '' };
 }
 
 /** The letter as a LaTeX document; every paragraph is escaped text. */

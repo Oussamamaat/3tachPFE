@@ -216,15 +216,19 @@ export function parseProfile({ title, link, snippet }, { fromPeopleSearch = fals
     const m = snippet.match(/^[^.·]{3,140}\.\s+([^.·]{2,90})/);
     if (m) company = m[1].split(/\s(?:[ÉE]cole|Universit|University|Institut|Facult|ENSMR|ENIM|CPGE|Lyc[ée]e)/)[0].trim();
   }
-  company = company.replace(/\.\.\.$|…$/, '').trim();
+  company = company.replace(/\.\.\.$|…$/, '').replace(/^[\s\-–•|,;:.]+|[\s\-–•|,;:]+$/g, '').trim();
+  if (/\)/.test(company) && !/\(/.test(company)) company = company.replace(/\)/g, '').trim();
+  if (/^(membre|member|mission|projet|stage|formation) /i.test(company)) company = '';
   if (NOT_COMPANY.test(company) || FRAGMENT.test(company) || ROLE.test(company) || !/[a-z]{2}/i.test(company)) company = ''; // also dates like "٢٠٢٠ - ٢٠٢٣"
   if (!company || company.length > 80 || /^confidential|^confidentiel|freelance|ind[ée]pendant|self.employed/i.test(company)) return null;
   return { name: displayName(name), title: headline.replace(/\s*\.\.\.$/, '').slice(0, 120), company, url: link.split('?')[0] === 'https://www.google.com/goto' ? link : link.split('?')[0] };
 }
 
+/** Text to look for the student's subjects in: school names ("École des Mines") and HR phrases ("votre carrière") are not subjects. */
+export const plain = (s) => fold(s).replace(/ecoles? (nationale )?(superieure )?des mines( de \w+)?|\bmines (paris|de rabat|nancy|saint)\w*|(votre|ta|sa|leur|de|en|evolution|gestion des?) carrieres?(?! (a ciel|de (granulat|pierre|calcaire|marbre|gypse|sable)|d.extraction))|carriere (professionnelle|chez|au sein)|espace carrieres?|career\w*/g, ' ');
 /** Does this text talk about what the student wants? (any sector, title or keyword word of the targeting) */
 export function relevant(text, targeting, { titles = true } = {}) {
-  const t = fold(text);
+  const t = plain(text);
   const terms = [...(targeting?.sectors || []), ...(titles ? targeting?.titles || [] : []), ...(targeting?.keywords || [])].map(fold).filter((x) => x.length >= 4);
   // whole words only ("mines" must not match the first name "Elalamine"); singular or plural
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -236,13 +240,17 @@ export function relevant(text, targeting, { titles = true } = {}) {
  * allowFree is set: a recruiting post that itself says "send your CV to x@gmail.com".
  */
 export function publishedEmails(text, { allowFree = false } = {}) {
-  return [...new Set((String(text).match(EMAIL_RE) || []).map((e) => e.toLowerCase().replace(/\.$/, '')))]
-    .filter((e) => (allowFree || !FREE.test(e.split('@')[1])) && !/example|domain\.com|exemple|email\.com|sentry|wixpress|\.(png|jpe?g|gif|svg|webp)$/.test(e));
+  // "for an accommodation because of a disability, write to…": not where applications go
+  const src = String(text), found = [...src.matchAll(new RegExp(EMAIL_RE.source, 'gi'))].filter((m) => !/accommodat|disabilit|handicap/i.test(src.slice(Math.max(0, m.index - 220), m.index)));
+  return [...new Set(found.map((m) => m[0].toLowerCase().replace(/\.$/, '')))]
+    .filter((e) => (allowFree || !FREE.test(e.split('@')[1])) && !/example|domain\.com|exemple|email\.com|sentry|wixpress|^(privacy|dpo|gdpr|rgpd|dataprotection|data[.-]protection|donnees[.-]?perso|no-?reply|ne-?pas-?repondre|accommodat|accessib|disabilit|abuse|postmaster|webmaster|security|legal|press[e]?)|(^|[.-])(support|ask-?hr|help-?desk|customer|service-?client)[a-z]*@|\.(png|jpe?g|gif|svg|webp)$/.test(e));
 }
 export const ASKS_FOR_CV = /(envoy\w* (votre|vos|ton) cv|cv (à|a|au|par mail)|adresse(r)? (votre|vos) (cv|candidature)|send (your|us your) (cv|resume)|candidatures? (à|a)\s)/i;
 
 /** Company name -> domain, from the seed first; otherwise one Serper search for the official website. */
-const words = (s) => fold(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !/^(maroc|morocco|group|groupe|sa|sarl|ltd|inc|the|de|du|des|la|le|et|and|company|corporation)$/.test(w));
+const wordMemo = new Map(); // the same few hundred names are compared thousands of times
+const words = (s) => { let w = wordMemo.get(s); if (!w) { if (wordMemo.size > 20000) wordMemo.clear(); wordMemo.set(s, w = wordsOf(s)); } return w; };
+const wordsOf = (s) => fold(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !/^(maroc|morocco|group|groupe|sa|sarl|ltd|inc|the|de|du|des|la|le|et|and|company|corporation)$/.test(w));
 /** Do two spellings name the same company ("Managem" / "Managem Group")? */
 export function sameName(a, b) {
   const x = words(a), y = words(b);

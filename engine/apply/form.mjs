@@ -23,10 +23,40 @@ const SCAN = () => {
     const s = getComputedStyle(e);
     if (s.display === "none" || s.visibility === "hidden") return ["file", "checkbox", "radio"].includes(e.type) && !!e.closest("form,div")?.offsetParent;
     const r = e.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 || ["checkbox", "radio"].includes(e.type);
+    if (["checkbox", "radio"].includes(e.type)) return true;
+    // pushed off the page: a trap for robots, never shown to a person
+    if (e.type !== "file" && (r.right + scrollX <= 0 || r.bottom + scrollY <= 0)) return false;
+    return r.width > 0 && r.height > 0;
   };
   const byIds = (ids) => (ids || "").split(/\s+/).map((id) => txt(document.getElementById(id))).filter(Boolean).join(" ");
+  const FIELD = "input:not([type=hidden]), select, textarea";
+  const FURNITURE = /^(attach|upload|browse|choose file|select file|parcourir|t[ée]l[ée]charger|joindre|ajouter|enter manually|dropbox|google drive|accepted file|max(imum)? (file )?size|formats? accept)/i;
+  const same = (x, e) => x === e || (!!e.name && x.name === e.name && x.type === e.type);
+  /** The text written just before the field, going outwards; stops at another field, whose question it would be. */
+  const above = (e) => {
+    for (let c = e, i = 0; c && c.parentNode && i < 7; i++) {
+      const a = c.parentNode;
+      if (a.nodeType === 1 && a.matches("fieldset,[role=radiogroup],[role=group]")) {
+        const l = a.getAttribute("aria-label") || byIds(a.getAttribute("aria-labelledby")) || txt(a.querySelector("legend"));
+        if (l) return { text: l, head: false };
+      }
+      for (let p = c.previousSibling; p; p = p.previousSibling) {
+        if (p.nodeType === 3) { const t = p.textContent.replace(/\s+/g, " ").trim(); if (t.length > 2 && !FURNITURE.test(t)) return { text: t, head: false }; continue; }
+        if (p.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName)) continue;
+        const inside = [...(p.matches(FIELD) ? [p] : p.querySelectorAll(FIELD)), ...(p.tagName === "LABEL" && p.control ? [p.control] : [])];
+        if (inside.length) { if (inside.every((x) => same(x, e))) continue; break; }
+        const t = txt(p);
+        if (t.length > 2 && !FURNITURE.test(t) && p.getClientRects().length) return { text: t.slice(0, 700), head: /^H[1-6]$/.test(p.tagName) };
+      }
+      if (a.nodeType === 11) { c = a.host; continue; } // out of a web component
+      if (a === document.body || a.tagName === "FORM") break;
+      c = a;
+    }
+    return null;
+  };
   const question = (e) => {
+    const near = above(e);
+    if (near && !near.head) return near.text;
     // nearest text that reads like a question for grouped inputs
     for (let a = e.parentElement, i = 0; a && i < 6; a = a.parentElement, i++) {
       const lg = a.querySelector(":scope > legend, :scope > label, :scope > [class*=label i], :scope > [class*=question i], :scope > p, :scope > h3, :scope > h4");
@@ -36,9 +66,10 @@ const SCAN = () => {
       }
       // an option's own label ("Beginner" next to its checkbox) is not the question (Greenhouse language-level groups, Mirakl 2026-12-06)
       const optionLabel = lg && lg.tagName === "LABEL" && lg.control && /^(checkbox|radio)$/.test(lg.control.type);
-      if (lg && !optionLabel && !lg.contains(e) && txt(lg).length > 2 && !/^(attach|upload|browse|choose file|select file|parcourir|t[ée]l[ée]charger|joindre|ajouter|enter manually|dropbox|google drive|accepted file|max(imum)? (file )?size|formats? accept)/i.test(txt(lg))) return txt(lg);
+      if (lg && !optionLabel && !lg.contains(e) && txt(lg).length > 2 && !FURNITURE.test(txt(lg))
+        && [...a.querySelectorAll(FIELD)].every((x) => same(x, e))) return txt(lg); // shared with other questions: not this one's
     }
-    return "";
+    return e.placeholder ? "" : near?.text || "";
   };
   const labelOf = (e) => {
     let l = (e.labels && [...e.labels].map(txt).join(" ")) || byIds(e.getAttribute("aria-labelledby")) || e.getAttribute("aria-label") || "";
@@ -74,16 +105,18 @@ const SCAN = () => {
     }
     return l.trim();
   };
-  const req = (e, label) => e.required || e.getAttribute("aria-required") === "true" || /\*\s*$/.test(label) ||
+  const STAR = /[*✱]\s*$|\((obligatoire|required|requis)\)\s*$/i;
+  const req = (e, label) => e.required || e.getAttribute("aria-required") === "true" || STAR.test(label) ||
     [...(e.labels || [])].some((l) => /required/i.test(l.className)); // Ashby marks required with a class
   // pierce open shadow roots (SmartRecruiters oneclick-ui is all web components)
   const els = [];
-  const deep = (root) => { for (const e of root.querySelectorAll("*")) { if (e.matches("input, select, textarea, button[aria-haspopup=listbox]")) els.push(e); if (e.shadowRoot) deep(e.shadowRoot); } };
+  const deep = (root) => { for (const e of root.querySelectorAll("*")) { if (e.matches("input, select, textarea, button[aria-haspopup=listbox]") || (e.getAttribute("role") === "combobox" && !e.querySelector("input, select, button[aria-haspopup=listbox]"))) els.push(e); if (e.shadowRoot) deep(e.shadowRoot); } };
   deep(document);
   const groups = {};
   for (const e of els) {
     const type = (e.getAttribute("type") || e.tagName).toLowerCase();
     if (["hidden", "submit", "button", "image", "reset", "search"].includes(type) && e.tagName !== "BUTTON") continue;
+    const custom = !["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(e.tagName); // <div role=combobox>
     if (e.name === "g-recaptcha-response" || /recaptcha|captcha/i.test(e.id + e.name)) continue;
     if (e.closest("[aria-hidden=true]") && type !== "file") continue;
     if (!visible(e)) continue;
@@ -91,18 +124,24 @@ const SCAN = () => {
     const id = e.dataset.pfe;
     if (type === "radio" || (type === "checkbox" && e.name && document.querySelectorAll(`input[type=checkbox][name="${CSS.escape(e.name)}"]`).length > 1)) {
       const g = e.name || id;
-      const optLabel = (e.labels && txt(e.labels[0])) || e.getAttribute("aria-label") || e.value;
-      if (!groups[g]) { groups[g] = { fid: id, kind: type === "radio" ? "radio" : "checkbox-group", label: question(e) || e.name, required: e.required, options: [], optionIds: [], checked: [] }; out.push(groups[g]); }
+      const optLabel = (e.labels && txt(e.labels[0])) || e.getAttribute("aria-label") || (e.nextSibling?.nodeType === 3 && e.nextSibling.textContent.trim()) || e.value;
+      if (!groups[g]) { groups[g] = { fid: id, kind: type === "radio" ? "radio" : "checkbox-group", label: question(e) || e.name, required: STAR.test(question(e)) || !!e.closest("[aria-required=true]"), options: [], optionIds: [], checked: [] }; out.push(groups[g]); }
+      if (e.required) groups[g].required = true;
+      if (e.dataset.pfeUser) groups[g].user = true;
+      if (e.dataset.pfeSet) groups[g].set = true;
       groups[g].options.push(optLabel); groups[g].optionIds.push(id); if (e.checked) groups[g].checked.push(optLabel);
       continue;
     }
     // file inputs: the id/name ("resume", "cover_letter") is often the only reliable hint
     const label = labelOf(e) + (type === "file" ? ` [${[e.id, e.name, e.getAttribute("data-automation-id")].filter(Boolean).join(" ")}]` : "");
     const combobox = e.getAttribute("role") === "combobox" || e.getAttribute("aria-autocomplete") === "list" || /select__input/.test(e.className) || e.tagName === "BUTTON";
-    const kind = e.tagName === "SELECT" ? "select" : e.tagName === "TEXTAREA" ? "textarea" : e.tagName === "BUTTON" ? "listbox" : type === "file" ? "file" : type === "checkbox" ? "checkbox" : combobox ? "combobox" : "text";
+    const kind = custom ? "listbox" : e.tagName === "SELECT" ? "select" : e.tagName === "TEXTAREA" ? "textarea" : e.tagName === "BUTTON" ? "listbox" : type === "file" ? "file" : type === "checkbox" ? "checkbox" : combobox ? "combobox" : "text";
     out.push({
       fid: id, kind, inputType: type, domId: e.id || undefined, label, required: req(e, label), maxLength: e.maxLength > 0 ? e.maxLength : undefined,
       options: kind === "select" ? [...e.options].map((o) => o.text.trim()).filter(Boolean) : undefined,
+      placeholder: e.placeholder || undefined, user: !!e.dataset.pfeUser, set: !!e.dataset.pfeSet,
+      // chosen by the site, not by the student or the app: a default ("Afghane", "France"), not an answer
+      untouched: kind === "select" && !e.dataset.pfeUser && !e.dataset.pfeSet,
       value: kind === "checkbox" ? e.checked : kind === "listbox" ? txt(e) : e.value || (() => {
         for (let a = e.parentElement || e.getRootNode().host, i = 0; a && i < 6; a = a.parentElement || a.getRootNode().host, i++) {
           const tag = (a.shadowRoot || a).querySelector?.("[class*=tag-label], [class*=tags-list] [class*=tag]");
@@ -214,7 +253,8 @@ async function setValue(page, f, value) {
       if (got === null && f.domId) got = await page.locator(`[id="${f.domId.replace(/"/g, '\\"')}"]`).first().inputValue({ timeout: 2000 }).catch(() => null);
       if (got === null) return false;
       // searchable dropdown that looks like a text box (Workday "Country/Region Phone Code" on HP): typed text only filters a list
-      if (got !== v && (await page.locator("[role=option]:visible").count()) === 0 && /code|country|pays|region/i.test(f.label || "")) {
+      // Enter inside a <form> submits it: only for widgets outside any form
+      if (got !== v && (await page.locator("[role=option]:visible").count()) === 0 && /code|country|pays|region/i.test(f.label || "") && (await loc.evaluate((e) => !e.closest("form")).catch(() => false))) {
         await loc.fill(String(v).split(/[ (]/)[0], { timeout: 2000 }).catch(() => {});
         await loc.press("Enter").catch(() => {});
         await page.waitForTimeout(1200);
@@ -226,7 +266,7 @@ async function setValue(page, f, value) {
         await page.keyboard.press("Escape").catch(() => {});
       }
       // phone widgets reformat ("+212 659-679349"): compare digits
-      return f.inputType === "tel" ? got.replace(/\D/g, "").endsWith(v.replace(/\D/g, "").slice(-9)) : got === v;
+      return f.inputType === "tel" ? got.replace(/\D/g, "").endsWith(v.replace(/\D/g, "").slice(-9)) : got.trim().toLowerCase() === v.trim().toLowerCase(); // sites that write in capitals took the value
     }
     case "select": {
       const opt = pickOption(f.options, value) || value;
@@ -245,13 +285,8 @@ async function setValue(page, f, value) {
         if (pick) { await opts.nth(optTexts.indexOf(pick)).click({ timeout: 4000 }); return true; }
         await page.keyboard.press("Escape").catch(() => {});
       }
-      // free-text autocomplete (e.g. city): keep the first suggestion
-      if (f.kind === "combobox") {
-        await loc.click(); await loc.fill("").catch(() => {}); await loc.pressSequentially(String([].concat(value)[0]).slice(0, 40), { delay: 25 });
-        await page.waitForTimeout(1200);
-        const first = page.locator("[role=option]:visible").first();
-        if (await first.count()) { await first.click({ timeout: 4000 }); return true; }
-      }
+      // no matching suggestion: never the first one by default (it made "Mines de Nancy" out of "Mines de Rabat")
+      if (f.kind === "combobox") await loc.fill("").catch(() => {});
       return false;
     }
     case "radio": case "checkbox-group": {
@@ -335,6 +370,27 @@ async function openCoverLetterText(page) {
   }
 }
 
+const PLACEHOLDER = /^\s*(select|choose|please|s[ée]lectionn|choisi|veuillez|--|—|aucun)/i;
+
+/** While the app types: a form cannot be submitted from the page itself (Enter, a site script). Also notes which choices
+ * the student makes by hand later, to tell them from the site's defaults. */
+export const hold = (page, on) => page.evaluate((on) => {
+  if (!window.__pfeHold) {
+    window.__pfeHold = { on: false };
+    window.addEventListener("submit", (e) => { if (window.__pfeHold.on) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    for (const ev of ["input", "change"]) window.addEventListener(ev, (e) => { const t = e.composedPath()[0]; if (e.isTrusted && !window.__pfeHold.on && t.dataset) t.dataset.pfeUser = "1"; }, true);
+  }
+  window.__pfeHold.on = on;
+}, on).catch(() => {});
+
+/** An application asks who you are: a CV, or an email with a name, phone or message. A search box or newsletter does not. */
+export function isApplication(fields, min = 3) {
+  const has = (re) => fields.some((f) => re.test(f.label || "") || re.test(f.domId || ""));
+  if (fields.some((f) => f.kind === "file")) return true;
+  const mail = fields.some((f) => f.inputType === "email") || has(/e-?mail|courriel/i);
+  return mail && fields.length >= min && has(/\bnom\b|pr[ée]nom|name|phone|t[ée]l[ée]phone|motivation|message/i);
+}
+
 export async function fillForm(page, ctx, { passes = 2 } = {}) {
   const rows = [];
   const done = new Set();
@@ -346,9 +402,14 @@ export async function fillForm(page, ctx, { passes = 2 } = {}) {
     const plan = [], llmQs = [];
     for (const f of fields) {
       // keep what a site pre-filled (e.g. from a profile) unless it's empty
-      if (f.kind !== "file" && f.kind !== "checkbox" && f.kind !== "radio" && f.kind !== "checkbox-group" && f.value && String(f.value).trim() && !/^(select|choose|sélectionner)/i.test(f.value)) {
+      const box = ["checkbox", "radio", "checkbox-group", "file"].includes(f.kind);
+      const full = f.checked ? f.checked.length > 0 : f.kind === "checkbox" ? f.value : !!String(f.value || "").trim();
+      const kept = f.user ? full || !f.required // the student's own choice, an emptied field or an unticked box included
+        : box ? ctx.inPlace && full && (f.set || f.kind === "file")
+        : full && !f.untouched && !(["select", "listbox", "combobox"].includes(f.kind) && PLACEHOLDER.test(f.value)) && !/^\+\d{1,3}$/.test(String(f.value).trim());
+      if (kept) {
         // ctx.inPlace: a refill on the same tab, so the value is the earlier fill's or the student's own edit, kept as is
-        rows.push({ label: f.label, kind: f.kind, value: show(f.value), source: ctx.inPlace ? "already filled (kept)" : "pre-filled by site", ok: true }); done.add(f.fid); continue;
+        rows.push({ label: f.label, kind: f.kind, value: show(f.checked ? f.checked.join(", ") : f.kind === "file" ? String(f.value).split(/[\\/]/).pop() : f.value), source: ctx.inPlace ? "already filled (kept)" : "pre-filled by site", ok: true }); done.add(f.fid); continue;
       }
       const a = ruleAnswer(f, ctx);
       if (a) plan.push({ f, ...a });
@@ -377,10 +438,11 @@ export async function fillForm(page, ctx, { passes = 2 } = {}) {
       if (uploaded && f.kind !== "file") { await page.waitForTimeout(3500); uploaded = false; }
       if (f.kind === "file" && typeof value === "string") uploaded = true;
       done.add(f.fid);
-      if (value === MANUAL) { rows.push({ label: f.label, kind: f.kind, options: f.options, value: null, source: "MANUAL: " + source.replace(/^MANUAL: /, ""), ok: false, required: f.required }); continue; }
+      if (value === MANUAL) { rows.push({ fid: f.fid, label: f.label, kind: f.kind, options: f.options, value: null, source: "MANUAL: " + source.replace(/^MANUAL: /, ""), ok: false, required: f.required }); continue; }
       if (value === SKIP || value == null || value === "") { rows.push({ label: f.label, kind: f.kind, value: null, source: "left empty: " + source, ok: !f.required, required: f.required }); continue; }
       let ok = false, err = null;
       try { ok = await setValue(page, f, value); } catch (e) { err = e.message.split("\n")[0].slice(0, 100); }
+      if (ok) await page.locator(`[data-pfe="${f.fid}"]`).evaluate((e) => { e.dataset.pfeSet = "1"; }, null, { timeout: 1000 }).catch(() => {});
       rows.push({ fid: f.fid, label: f.label, kind: f.kind, options: f.options, value: f.kind === "file" ? String(value).split(/[\\/]/).pop() : show(value), source, ok, ...(err ? { error: err } : {}), required: f.required });
     }
     await page.waitForTimeout(800); // conditional fields appear after answers → second pass picks them up
@@ -419,13 +481,15 @@ export async function captchaVisible(page) {
       return r.width > 30 && r.height > 30 && r.top > -500 && r.left > -500 &&
         (e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true);
     };
-    if ([...document.querySelectorAll("iframe")].some((f) => /captcha-delivery|hcaptcha\.com\/captcha|recaptcha\/(api2|enterprise)\/bframe|challenges\.cloudflare|recaptcha\/(api2|enterprise)\/anchor.*size=normal/.test(f.src) && vis(f))) return true;
+    // a ticked "I am not a robot" leaves its token in the page: nothing more to do
+    const solved = [...document.querySelectorAll("[name=g-recaptcha-response], [name=h-captcha-response], [name=cf-turnstile-response]")].some((e) => e.value);
+    if (!solved && [...document.querySelectorAll("iframe")].some((f) => /captcha-delivery|hcaptcha\.com\/captcha|recaptcha\/(api2|enterprise)\/bframe|challenges\.cloudflare|recaptcha\/(api2|enterprise)\/anchor.*size=normal/.test(f.src) && vis(f))) return true;
     // Cloudflare's full-page check (Indeed 2026-10-30): its widget sits in a closed shadow root, so only the page text shows it
     return /additional verification required|verify you are human|v[ée]rifi(ez|cation)[^.]{0,40}(humain|human)|checking your browser|just a moment\.\.\./i.test(document.body?.innerText?.slice(0, 1500) || "");
   }).catch(() => false);
 }
 
-const CLOSED = /page you are looking for doesn.t exist|no longer (accepting|available|open)|job (is )?(closed|expired)|position (has been )?(filled|closed)|couldn.t find anything here|page (not found|introuvable)|\b404\b|offre (n.est plus|expir[ée]e|cl[ôo]tur[ée]e)|this job (has )?expired|this job ad (has )?expired|job ad has expired|this posting (has )?(expired|been removed)|diese stelle (ist )?(nicht mehr|abgelaufen)|plus disponible|n.existe plus|offre d.emploi a expir[ée]|n.accepte plus (de )?candidatures|has expired on indeed/i;
+export const CLOSED = /page you are looking for doesn.t exist|no longer (accepting|available|open)|job (is )?(closed|expired)|position (has been )?(filled|closed)|couldn.t find anything here|page (not found|introuvable)|^\s*404\b|(error|erreur|page) 404|404 (not found|error|page)|offre (n.est plus|expir[ée]e|cl[ôo]tur[ée]e)|this job (has )?expired|this job ad (has )?expired|job ad has expired|this posting (has )?(expired|been removed)|diese stelle (ist )?(nicht mehr|abgelaufen)|(offre|poste|annonce)[^.\n]{0,40} n.est plus disponible|n.existe plus|offre d.emploi a expir[ée]|n.accepte plus (de )?candidatures|has expired on indeed/i;
 export async function postingClosed(page) {
   const t = await page.evaluate(() => document.body?.innerText?.slice(0, 3000) || "").catch(() => "");
   return CLOSED.test(t);

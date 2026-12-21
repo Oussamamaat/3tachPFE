@@ -13,7 +13,7 @@ import { testKey } from './keys.mjs';
 import { selfTest as mailSelfTest, isEmail } from './mail.mjs';
 import * as out from './outreach/campaign.mjs';
 import { progress, clearProgress } from './progress.mjs';
-import { importFile } from './outreach/import.mjs';
+import { importFile, decodeText } from './outreach/import.mjs';
 import * as leads from './outreach/leads.mjs';
 import { isFreeHost } from './outreach/names.mjs';
 import * as track from './track.mjs';
@@ -21,7 +21,7 @@ import { log } from './audit.mjs';
 import fs from 'node:fs';
 import { isAllowed } from './net.mjs';
 import { harvest as harvestRun, offers as offersList, rerank } from './apply/harvest.mjs';
-import { buildPacket, packetDir } from './apply/packet.mjs';
+import { buildPacket, packetDir, compileCv } from './apply/packet.mjs';
 import * as apps from './apply/applications.mjs';
 import * as run from './apply/run.mjs';
 import { saveLearned, learned } from './apply/answers.mjs';
@@ -33,6 +33,10 @@ const SECRET_NAMES = ['mail_password', 'serper', 'qev', 'hunter', 'llm'];
  * Each method: { fn(args, ctx), uiOnly?: true }. ctx.actor is 'ui' or 'claude'.
  */
 const ymdLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// Pages the app itself never reads but the student may open in their browser: the job sites behind the public job feeds.
+const openable = (o) => { let u; try { u = new URL(o.url); } catch { return false; }
+  return u.protocol === 'https:' && (o.source === 'claude' || o.source === 'greenhouse' || /(^|\.)(smartrecruiters\.com|greenhouse\.io|lever\.co|ashbyhq\.com)$/.test(u.hostname)); };
 
 export function createApi({ secrets, hooks = {} }) {
   const llmCfg = () => {
@@ -57,8 +61,14 @@ export function createApi({ secrets, hooks = {} }) {
     clearProgress();
     try { return await fn(); } finally { busy = null; clearProgress(); }
   };
-  const sendRun = (actor, opts = {}) => job('send', () => out.sendDue({ account: mailAccount(), profile: profile.getProfile(), actor, ...opts }))
-    .then((r) => { writeJson('outreach/last-send.json', { at: new Date().toISOString(), ...r }); return r; });
+  // inboxRead: undefined = read it here first when reminders are due (nobody who answered gets one).
+  const sendRun = (actor, { inboxRead, ...opts } = {}) => job('send', async () => {
+    const account = mailAccount();
+    if (inboxRead === undefined) inboxRead = opts.redirectTo || !out.waiting().followups.length ? true : !!(await out.watch(account).catch(() => null));
+    await compileCv(profile.getProfile()); // a LaTeX CV leaves as a PDF
+    return out.sendDue({ account, profile: profile.getProfile(), actor, inboxRead, ...opts });
+  }).then((r) => { if (!opts.redirectTo) writeJson('outreach/last-send.json', { at: new Date().toISOString(), ...r }); return r; });
+  const sendState = () => out.sendState({ mailbox: !!readJson('prefs.json', {}).mailbox && !!secrets.has('mail_password'), busy: busy === 'send' });
   const m = {
     status: { fn: () => {
       const prefs = readJson('prefs.json', {});
@@ -72,6 +82,8 @@ export function createApi({ secrets, hooks = {} }) {
         lang: prefs.lang || 'fr',
         name: readJson('profile.json', {})?.personal?.first_name || '',
         autopilot: g.autopilot,
+        paused: g.paused,
+        sending: sendState(),
         approvals: { done: g.approvals_done, needed: g.approvals_needed },
         caps: g.caps,
         window: g.window,
@@ -98,10 +110,18 @@ export function createApi({ secrets, hooks = {} }) {
       return gates.saveSettings({ autopilot: !!on }, ctx.actor);
     } },
 
+    // "Pause everything": stops a running batch within seconds. Only the student stops or resumes.
+    setPaused: { uiOnly: true, fn: ({ on }, ctx) => gates.saveSettings({ paused: !!on }, ctx.actor) },
+
     setLimits: { fn: ({ caps, window }, ctx) => {
       const patch = {};
       if (caps) patch.caps = { ...gates.settings().caps, ...pickNumbers(caps, ['emails_per_day', 'applications_per_day', 'per_company_per_day']) };
-      if (window) patch.window = { ...gates.settings().window, ...window };
+      if (window) {
+        const w = { ...gates.settings().window, ...window }, hm = /^([01]\d|2[0-3]):[0-5]\d$/;
+        if (!hm.test(w.from) || !hm.test(w.to) || w.from >= w.to) throw new Error('sending hours must be like 08:30 to 17:30');
+        if (!Array.isArray(w.days) || !w.days.length || !w.days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)) throw new Error('choose at least one day');
+        patch.window = w;
+      }
       return gates.saveSettings(patch, ctx.actor);
     } },
 
@@ -147,6 +167,7 @@ export function createApi({ secrets, hooks = {} }) {
         cv: { type: r.type, file: r.file, adaptable: r.adaptable, original: r.original },
         confirmed: {},
       });
+      compileCv(p).catch((e) => log('warn', 'cv compile failed', { msg: e.message })); // ready before the first email
       return { profile: p, found: q, ai: !!ai, aiError, type: r.type, adaptable: r.adaptable };
     } },
 
@@ -185,12 +206,16 @@ export function createApi({ secrets, hooks = {} }) {
         writeJson('prefs.json', { ...prefs, llm: { ...prefs.llm, model: r.model } });
       }
       // The wizard shows a short reason; the provider's own words go to the log (keys are redacted there).
+      if (r.reason === 'key') secrets.del('llm'); // refused: not kept, like the other keys
       if (!r.ok) log('warn', 'llm test failed', { provider: cfg.provider, reason: r.reason, e: String(r.error || '').slice(0, 200) });
       return r;
     } },
     enrichProfile: { fn: () => profile.enrichWithLlm(llmCfg()) },
 
-    testKey: { fn: ({ name }) => testKey(name, secrets.get(name)) },
+    // A refused key is not kept: the app would show "ready" and every search would fail.
+    testKey: { fn: async ({ name }) => { const r = await testKey(name, secrets.get(name)); if (r.msg === 'refused') secrets.del(name); return r; } },
+    // A LaTeX CV is converted during setup, so a missing photo shows there and not at the first application.
+    prepareCv: { fn: async () => { try { await compileCv(profile.getProfile()); return { ok: true }; } catch (e) { log('warn', 'cv compile failed', { msg: e.message }); return { ok: false }; } } },
 
     setMailbox: { uiOnly: true, fn: ({ kind, address }, ctx) => {
       if (!['ensmr', 'gmail'].includes(kind)) throw new Error('kind must be ensmr or gmail');
@@ -217,10 +242,16 @@ export function createApi({ secrets, hooks = {} }) {
       audit(ctx.actor, 'find', { ...a, ...b, ...c });
       return { ...a, ...b, ...c, noSerper: !keys().serper };
     }) },
+    // The CV or the profile changed: the drafts written before are written again for the student of now.
+    rewriteDrafts: { fn: (_a, ctx) => job('rewrite', async () => {
+      const r = await out.rewriteStale({ profile: profile.getProfile(), llmCfg: optLlm() });
+      audit(ctx.actor, 'rewrite', r);
+      return r;
+    }) },
     // The student's earlier campaign, alumni list or companies to leave out. The file is read here and stays here.
     importData: { uiOnly: true, fn: ({ name, bytes }, ctx) => {
       if (!bytes || bytes.length > 8_000_000) throw new Error('file too large');
-      const r = importFile({ name: String(name || '').slice(0, 200), text: Buffer.from(bytes).toString('utf8') }, profile.getProfile());
+      const r = importFile({ name: String(name || '').slice(0, 200), text: decodeText(bytes) }, profile.getProfile());
       audit(ctx.actor, 'import', r);
       return r;
     } },
@@ -231,8 +262,13 @@ export function createApi({ secrets, hooks = {} }) {
     setCompanyDomain: { fn: async (a, ctx) => { const r = await leads.setCompanyDomain(a); audit(ctx.actor, 'domain', { domain: r.domain }); return r; } },
     addOfferLink: { fn: async (a, ctx) => { const r = await leads.addOfferLink(a, profile.getProfile()); audit(ctx.actor, 'offer_link', { offer: r.id }); return r; } },
     runSearches: { fn: (a, ctx) => job('find', async () => { const r = await leads.runSearches(a, { profile: profile.getProfile(), keys: keys() }); if (a.confirm) audit(ctx.actor, 'search', r); return r; }) },
-    contacts: { fn: ({ status } = {}) => out.contacts().filter((r) => !status || r.status === status) },
-    approve: { fn: ({ ids }, ctx) => out.approve(idList(ids), ctx.actor) },
+    contacts: { fn: ({ status } = {}) => {
+      const all = out.contacts(), first = out.firsts(all), p = profile.getProfile();
+      // first: the one person ticked by default at this company. stale: written for another CV.
+      return all.filter((r) => !status || r.status === status).map((r) => ({ ...r, first: first.has(r.id), stale: out.isStale(r, p) }));
+    } },
+    approve: { fn: ({ ids }, ctx) => out.approve(idList(ids), ctx.actor, profile.getProfile()) },
+    pick: { fn: ({ ids, on }, ctx) => out.pick(idList(ids), on !== false, ctx.actor) },
     // A contact's profile, in the student's browser: the stored link only, and only to LinkedIn (or Google's redirect to it).
     openProfile: { uiOnly: true, fn: ({ id }) => {
       const cid = idList([id])[0];
@@ -247,18 +283,31 @@ export function createApi({ secrets, hooks = {} }) {
     include: { fn: (a, ctx) => out.include(listArgs(a), ctx.actor) },
     editDraft: { fn: ({ id, subject, text }, ctx) => { const r = out.editDraft(idList([id])[0], { subject, text }, profile.getProfile()); audit(ctx.actor, 'edit', { contact: r.id }); return r; } },
     // Starts sending in the background (random gaps of minutes between emails); the gates decide what goes.
-    sendNow: { fn: ({ batch } = {}, ctx) => {
+    sendNow: { fn: async ({ batch } = {}, ctx) => {
       if (busy) throw new Error(`busy: ${busy} is running`);
       mailAccount(); // fail now with a clear message instead of "started" and a silent log line
+      await compileCv(profile.getProfile());
+      if (busy) throw new Error(`busy: ${busy} is running`);
       out.attachment(profile.getProfile()); // same for a missing CV
+      // Say why nothing would leave instead of "started" (a batch carries its own override: the gates decide).
+      const st = sendState();
+      if (typeof batch !== 'string' && ['paused', 'daily_cap', 'outside_window'].includes(st.reason)) return { started: false, ...st };
+      const w = out.waiting();
+      if (typeof batch !== 'string' && !w.approved.length && !w.followups.length && !(w.auto && w.ready.length)) return { started: false, reason: 'nothing' };
       sendRun(ctx.actor, typeof batch === 'string' ? { batch: batch.slice(0, 60) } : {}).catch((e) => log('warn', 'send run failed', { msg: e.message }));
       return { started: true };
     } },
     // Test: up to 3 approved emails are sent to the student's own mailbox, nothing reaches companies.
-    sendTest: { fn: (_a, ctx) => sendRun(ctx.actor, { redirectTo: mailAccount().user, max: 3, gap: [1, 2] }) },
+    sendTest: { fn: async (_a, ctx) => {
+      const r = await sendRun(ctx.actor, { redirectTo: mailAccount().user, max: 3, gap: [1, 2] });
+      if (!r.sent && r.stopped) throw new Error(r.stopped[0] === 'offline' ? 'fetch failed: no connection' : r.stopped[0]);
+      return r;
+    } },
     watchInbox: { fn: (_a, ctx) => job('watch', async () => { const r = await out.watch(mailAccount()); audit(ctx.actor, 'watch', r); return r; }) },
     // ---- Tracking (Phase 3) ----
     track: { fn: () => ({ rows: track.rows(), counts: track.counts() }) },
+    // The email as it was sent, read only when the student opens it.
+    sentText: { fn: ({ id }) => { const r = out.contacts().find((x) => x.id === idList([id])[0]); return { subject: r?.subject || '', text: r?.text || '' }; } },
     markOutcome: { fn: ({ id, outcome }, ctx) => track.markOutcome(apps.OFFER_ID.test(String(id)) ? id : idList([id])[0], outcome ?? null, ctx.actor) },
 
     // ---- Auto-apply (Phase 4a): harvest, packet, then the student applies on the site or by email ----
@@ -270,7 +319,7 @@ export function createApi({ secrets, hooks = {} }) {
       const l = out.lists(), known = new Set(out.contacts().map((c) => c.email?.toLowerCase()));
       let contacts = 0;
       for (const m of r.mails) {
-        const c = { kind: 'inbox', name: '', title: '', company: m.company, email: m.email, domain: isFreeHost(m.email.split('@')[1]) ? '' : m.email.split('@')[1], emailStatus: 'published', region: 'MA', source: m.url };
+        const c = { kind: 'inbox', name: '', title: '', company: m.company, email: m.email, domain: isFreeHost(m.email.split('@')[1]) ? '' : m.email.split('@')[1], emailStatus: 'published', region: m.region || 'MA', source: m.url };
         if (!m.company || known.has(m.email) || l.history.sent.includes(m.email) || l.history.bounced.includes(m.email) || out.isExcluded(c, l) || out.isOptedOut(m.email, l)) continue;
         known.add(m.email); out.addContact(c); contacts++;
       }
@@ -284,7 +333,7 @@ export function createApi({ secrets, hooks = {} }) {
       const companies = apps.appliedCompanies(); // ledger + contacts read once, not once per offer
       return offersList().map((o) => {
         const f = packetDir(o.id) + '/lettre.txt';
-        return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o, companies), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
+        return { ...o, email: apps.offerEmail(o), again: apps.alreadyApplied(o, companies), formOpen: run.formOpen(o.id), letter: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null };
       });
     } },
     buildPacket: { fn: ({ id }, ctx) => job('packet', async () => {
@@ -295,7 +344,7 @@ export function createApi({ secrets, hooks = {} }) {
     openOffer: { fn: ({ id }, ctx) => {
       const o = apps.getOffer(id);
       // an offer Claude added was approved link by link by the student
-      if (!(isAllowed(o.url) || (o.source === 'claude' && o.url.startsWith('https://'))) || !hooks.openExternal) throw new Error('this offer link cannot be opened from the app');
+      if (!(isAllowed(o.url) || openable(o)) || !hooks.openExternal) throw new Error('this offer link cannot be opened from the app');
       hooks.openExternal(o.url);
       audit(ctx.actor, 'open_offer', { offer: id });
       return { ok: true };
@@ -308,6 +357,7 @@ export function createApi({ secrets, hooks = {} }) {
       return { ok: true };
     } },
     markApplied: { fn: ({ id }, ctx) => apps.markApplied(id, ctx.actor) },
+    unmarkApplied: { fn: ({ id }, ctx) => apps.unmarkApplied(id, ctx.actor) },
     dismissOffer: { fn: ({ id, on }, ctx) => apps.dismiss(id, ctx.actor, on !== false) },
     emailOffer: { fn: ({ id }, ctx) => apps.emailOffer(id, profile.getProfile(), { llmCfg: optLlm(), actor: ctx.actor }) },
     // ---- Auto-apply (Phase 4b): fill the form in the app's Edge, the student completes what is missing, gated submit ----
@@ -329,8 +379,9 @@ export function createApi({ secrets, hooks = {} }) {
     autoRun: { uiOnly: true, fn: async () => {
       if (busy || !readJson('prefs.json', {}).onboarded) return { skipped: true };
       const w = await job('watch', () => out.watch(mailAccount())).catch(() => null);
-      const c = out.counts();
-      if (c.approved || (gates.settings().autopilot && c.ready)) await sendRun('ui').catch((e) => log('warn', 'auto send failed', { msg: e.message }));
+      const due = out.waiting();
+      // Not awaited: a batch lasts an hour, the notice of a reply must not wait for it.
+      if (!gates.settings().paused && (due.approved.length || due.followups.length || (due.auto && due.ready.length))) sendRun('ui', { inboxRead: !!w }).catch((e) => { log('warn', 'auto send failed', { msg: e.message }); if (/CV|LaTeX/.test(e.message)) writeJson('outreach/last-send.json', { at: new Date().toISOString(), stopped: ['no_cv'] }); });
       return { watch: w };
     } },
 

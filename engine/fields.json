@@ -12,7 +12,10 @@
         "concentration des minerais",
         "forage",
         "abattage",
-        "carrières"
+        "carrières",
+        "minière",
+        "minerai",
+        "géologie"
       ],
       "match": [
         "\\bmin(e|es|ier|ière|ing)\\b",
@@ -22,7 +25,8 @@
         "concentrat",
         "g[ée]ologie\\s+mini",
         "forage",
-        "dynamitage|abattage"
+        "dynamitage|abattage",
+        "\\bminerais?\\b"
       ],
       "titles": [
         "ingénieur mines",
@@ -50,7 +54,8 @@
         "traitement des eaux",
         "réacteurs",
         "distillation",
-        "Aspen HYSYS"
+        "Aspen HYSYS",
+        "procédés"
       ],
       "match": [
         "proc[ée]d[ée]s",
@@ -59,7 +64,8 @@
         "traitement\\s+des\\s+eaux",
         "r[ée]acteur",
         "distillation",
-        "aspen|hysys"
+        "aspen|hysys",
+        "process (engineer|design|development|intensification)"
       ],
       "titles": [
         "ingénieur procédés",
@@ -95,7 +101,8 @@
         "[ée]olien",
         "thermique",
         "efficacit[ée]\\s+[ée]nerg",
-        "\\benergy\\b"
+        "\\benergy\\b",
+        "\\bsolar\\b|wind (farm|power|turbine)|carbon capture|\\bhvac\\b|\\bcvc\\b"
       ],
       "titles": [
         "ingénieur énergie",
@@ -126,7 +133,8 @@
         "automati(sme|que)",
         "\\bPLC\\b|automate",
         "haute\\s+tension|r[ée]seau\\s+[ée]lectrique",
-        "[ée]lectronique\\s+de\\s+puissance"
+        "[ée]lectronique\\s+de\\s+puissance",
+        "electrical|power electronics"
       ],
       "titles": [
         "ingénieur électrique",
@@ -152,7 +160,8 @@
         "maintenance industrielle",
         "conception mécanique",
         "SolidWorks",
-        "CATIA"
+        "CATIA",
+        "calcul de structure"
       ],
       "match": [
         "m[ée]canique",
@@ -160,7 +169,8 @@
         "maintenance",
         "conception\\s+m[ée]ca",
         "solidworks|catia",
-        "rdm|r[ée]sistance\\s+des\\s+mat"
+        "rdm|r[ée]sistance\\s+des\\s+mat",
+        "mechanical|\\bcfd\\b|finite element|elements finis"
       ],
       "titles": [
         "ingénieur maintenance",
@@ -195,7 +205,8 @@
         "supply\\s+chain|logistique",
         "six\\s+sigma",
         "planification\\s+de\\s+la\\s+production",
-        "qualit[ée]"
+        "qualit[ée]",
+        "\\bmanufacturing\\b|industrial engineer|continuous improvement|amelioration continue"
       ],
       "titles": [
         "responsable amélioration continue",
@@ -255,15 +266,15 @@
         "géologie",
         "géophysique",
         "SIG",
-        "environnement"
+        "génie civil"
       ],
       "match": [
         "g[ée]otechni",
         "hydrog[ée]olog",
         "g[ée]ologie",
         "g[ée]ophysique",
-        "SIG|ArcGIS|QGIS",
-        "environnement"
+        "\\b(SIG|GIS|ArcGIS|QGIS)\\b",
+        "geotechnical|geologist|topograph"
       ],
       "titles": [
         "ingénieur géotechnicien",

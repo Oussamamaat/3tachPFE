@@ -1,6 +1,6 @@
 // Tracking: one list for everything sent (emails and applications), the student's outcome marks,
 // and the "this week" events on the home screen. Reads outreach/contacts.json; writes only the outcome fields.
-import { contacts, update } from './outreach/campaign.mjs';
+import { contacts, update, answered, siteOf } from './outreach/campaign.mjs';
 import { audit } from './audit.mjs';
 import { ledger, markLedger, OFFER_ID } from './apply/applications.mjs';
 
@@ -12,13 +12,14 @@ export function stageOf(r) {
 
 /** Everything sent, newest activity first. note: { key, vars } for the UI to translate. */
 export function rows() {
-  return contacts().filter((r) => r.sentAt).map((r) => {
+  const all = contacts(), done = answered(all);
+  return all.filter((r) => r.sentAt).map((r) => {
     const stage = stageOf(r);
     const last = r.outcomeAt || r.repliedAt || r.followupAt || r.sentAt;
     let note = null;
-    if (stage === 'reply' || stage === 'interview') note = r.reply ? { key: 'tr.n.reply', vars: { from: r.reply.from, subject: r.reply.subject } } : null;
+    if (['reply', 'interview', 'handled', 'refused'].includes(stage)) note = r.reply ? { key: 'tr.n.reply', vars: { from: r.reply.from, subject: r.reply.subject } } : null;
     else if (stage === 'follow') note = { key: 'tr.n.followed', vars: { d: r.followupAt } };
-    else if (stage === 'sent') note = r.status === 'auto_reply' ? { key: 'tr.n.auto' } : r.followupDue ? { key: 'tr.n.followDue', vars: { d: r.followupDue } } : null;
+    else if (stage === 'sent') note = r.status === 'auto_reply' ? { key: 'tr.n.auto' } : r.followupDue && !done.has(siteOf(r)) ? { key: 'tr.n.followDue', vars: { d: r.followupDue } } : null;
     else if (stage === 'bounced') note = { key: 'tr.n.bounced' };
     else if (stage === 'optout') note = { key: 'tr.n.optout' };
     return { id: r.id, route: 'email', company: r.company, who: r.name || '', title: r.title || '', email: r.email, sentAt: r.sentAt, last, stage, note,
@@ -29,13 +30,14 @@ export function rows() {
 
 export function counts(list = rows()) {
   const c = (f) => list.filter(f).length;
-  return { all: list.length, reply: c((r) => ['reply', 'interview'].includes(r.stage)), sent: c((r) => ['sent', 'follow'].includes(r.stage)),
+  return { all: list.length, reply: c((r) => ['reply', 'interview', 'handled'].includes(r.stage)), sent: c((r) => ['sent', 'follow'].includes(r.stage)),
     interview: c((r) => r.stage === 'interview'), refused: c((r) => r.stage === 'refused'), bounced: c((r) => ['bounced', 'optout'].includes(r.stage)) };
 }
 
 /** The student says what a reply was. outcome: 'interview' | 'refused' | null (undo). */
 export function markOutcome(id, outcome, actor) {
-  if (![null, 'interview', 'refused'].includes(outcome)) throw new Error('outcome must be interview, refused or null');
+  // handled: the student has read and dealt with the reply, and it was neither
+  if (![null, 'interview', 'refused', 'handled'].includes(outcome)) throw new Error('outcome must be interview, refused, handled or null');
   if (OFFER_ID.test(id)) {
     const a = markLedger(id, outcome);
     if (!a) throw new Error('nothing was sent to this contact');

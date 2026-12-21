@@ -104,7 +104,6 @@ test('compiled ranking scores exactly like the per-term relevant() rule it repla
     ['Stage PFE – Procédés miniers', 'Usine de flottations, MINES à ciel ouvert'],
     ['Stagiaire PFE Phosphates', 'traitement des minerais et flottation, Elalamine'],
     ['PFE Ingénieur Procédés', 'mine mines minerai'],
-    ['Stage PFE IA', 'rien'],
     ['Internship', 'nothing about it'],
   ];
   for (const [title, description] of cases) {
@@ -113,6 +112,27 @@ test('compiled ranking scores exactly like the per-term relevant() rule it repla
     const want = old(o);
     assert.equal(r ? r.score - 2 : null, want, title); // -2: the Morocco bonus, the same in both
   }
+});
+
+test('only offers in the student\'s field: no other trade, no company name or career talk taken for a subject', () => {
+  const p = { course: 'Génie Énergétique', regions: ['MA', 'EU'], targeting: { titles: [], sectors: ['énergie', 'mines', 'carrières'], keywords: ['photovoltaïque'] } };
+  const o = (title, description = '', company = 'X') => rank({ title, description, company, location: 'Rabat', region: 'MA' }, p);
+  assert.equal(o('Stage PFE – Marketing stratégique', 'énergie photovoltaïque', 'VINCI Energies'), null);
+  assert.equal(o('Développeur Java - Energie - stage', 'photovoltaïque'), null);
+  assert.equal(o('Stage PFE Qualité', 'Rejoignez Atlas Energie. Donnez un élan à votre carrière. École des Mines appréciée.', 'Atlas Energie'), null);
+  assert.ok(o('Stage thermique du bâtiment'), 'the usual words of the course count');
+  assert.ok(o('Offre de stage PFE 2027', 'centrales photovoltaïques'));
+  assert.equal(rank({ title: 'Stage énergie', location: 'Bucharest, Romania', region: '' }, p).region, 'EU');
+  assert.equal(rank({ title: 'Stage énergie', location: 'Buenos Aires Capital, Argentina', region: '' }, p), null);
+  // the same student in marketing keeps marketing offers
+  assert.ok(rank({ title: 'Stage Marketing', location: 'Rabat', region: 'MA' }, { regions: ['MA'], targeting: { keywords: ['marketing'], sectors: [], titles: [] } }));
+});
+
+test('the same offer worded differently on two boards is shown once; internal company codes become names', () => {
+  writeJson('apply/offers.json', {}); 
+  const base = { company: 'alliancewd', location: 'Tanger', region: 'MA', description: 'flottation', source: 'x' };
+  rerank(profile, { raw: { 'a:1': { ...base, id: 'a:1', title: 'Stagiaire Ingénieur PFE en flottation du minerai', fetchedAt: new Date().toISOString() }, 'b:1': { ...base, id: 'b:1', title: 'STAGE FLOTTATION_MINERAI | Tanger', fetchedAt: new Date().toISOString() } } });
+  assert.deepEqual(offers().map((x) => x.company), ['Renault Group']);
 });
 
 test('joblia posts keep the apply link and the address; portal and job pages of the new boards are read', async () => {
@@ -127,7 +147,7 @@ test('joblia posts keep the apply link and the address; portal and job pages of 
   };
   try {
     const r = await harvest({ regions: ['MA'], targeting: { keywords: ['flottation'], sectors: [], titles: [] } }, { only: ['joblia'] });
-    assert.deepEqual(r.mails, [{ company: 'Mine Co', email: 'rh@mine-co.ma', url: 'https://joblia.ma/offres-emploi/stage-pfe-mine-co/' }]);
+    assert.deepEqual(r.mails, [{ company: 'Mine Co', email: 'rh@mine-co.ma', url: 'https://joblia.ma/offres-emploi/stage-pfe-mine-co/', region: 'MA' }]);
     assert.equal(Object.values(readJson('apply/offers.json', {})).find((o) => o.source === 'joblia').applyUrl, 'https://careers.mine.example/apply');
     assert.equal((await ATS.teamtailor('x.teamtailor.com|X'))[0].location, 'Rabat, Morocco');
   } finally { globalThis.fetch = before; }

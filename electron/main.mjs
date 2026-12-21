@@ -8,6 +8,8 @@ import { setDataDir, readJson } from '../engine/store.mjs';
 import { createApi, dispatch } from '../engine/api.mjs';
 import { closeBrowser } from '../engine/apply/browser.mjs';
 import { log } from '../engine/audit.mjs';
+import { refreshRules } from '../engine/apply/harvest.mjs';
+import { getProfile } from '../engine/profile.mjs';
 import { createSecrets } from './secrets.mjs';
 import { startHelper } from '../server/helper.mjs';
 import { writeHelperFiles } from '../mcp/setup.mjs';
@@ -197,6 +199,7 @@ app.whenReady().then(async () => {
   if (MCP > 0) return;
   setDataDir(app.getPath('userData'));
   const secrets = createSecrets();
+  try { refreshRules(getProfile()); } catch (e) { log('warn', 'offers not re-sorted', { msg: e.message }); } // once after an update
   api = createApi({ secrets, hooks: {
     runWorker: runWorkerElectron,
     // The engine already checked the offer URL against the egress allowlist; https only here too.

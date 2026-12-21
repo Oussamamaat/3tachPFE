@@ -27,7 +27,7 @@ export function parseCsv(text) {
 }
 
 const COLS = {
-  email: /^(e-?mail|adresse( e-?mail)?)$/, name: /^(name|nom|full ?name|nom complet|rh full name)$/, company: /^(company|entreprise|societe|employer)$/,
+  email: /^(e-?mails?|adresse( e-?mail| mail| electronique)?|mail|courriel|adresse de messagerie)$/, first: /^(prenoms?|first ?name|given name)$/, last: /^(nom de famille|last ?name|surname|family name)$/, name: /^(name|nom|full ?name|nom complet|rh full name)$/, company: /^(company|entreprise|societe|employer|employeur|organisme|raison sociale|nom de l.entreprise|entreprise actuelle|company name)$/,
   title: /^(title|poste|fonction|headline)$/, url: /^(linkedin|url|profile|profil)$/, status: /^(status|statut)$/,
   reason: /^(reason|bounce_reason|motif)$/, sent: /^(sent_at|date d.envoi)$/, country: /^(country|pays)$/,
 };
@@ -41,16 +41,24 @@ function records(text) {
   }
   const [head = [], ...rows] = parseCsv(t);
   const keys = head.map((h) => Object.keys(COLS).find((k) => COLS[k].test(fold(h))) || fold(h));
-  return rows.map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i] || ''])));
+  // "Nom" beside "Prénom" is the family name only
+  return rows.map((r) => { const o = Object.fromEntries(keys.map((k, i) => [k, r[i] || ''])); return o.first ? { ...o, name: `${o.first} ${o.last || o.name || ''}`.trim() } : o; });
+}
+
+/** Text of a file saved by Excel or anything else: UTF-8, UTF-16, or the Windows encoding French Excel uses for CSV. */
+export function decodeText(bytes) {
+  const b = Buffer.from(bytes);
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1252').decode(b); }
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 function outcome(r) {
   const s = fold(r.status);
   if (/opt.?out|unsubscri|stop/.test(s)) return 'optout';
-  if (/bounce|invalid|fail/.test(s) || r.reason) return 'bounced';
-  if (/repl|repondu/.test(s)) return 'replied';
-  if (/^(sent|followed_up|auto_reply|envoye)/.test(s) || r.sent) return 'sent';
+  if (/bounce|invalid|fail|rejet|introuvable|inexistant|echec/.test(s) || r.reason) return 'bounced';
+  if (/repl|repondu|reponse/.test(s)) return 'replied';
+  if (/^(sent|followed_up|auto_reply|envoye|relanc|refus|entretien|interview|contacte)/.test(s) || r.sent) return 'sent';
   return '';
 }
 
@@ -60,9 +68,11 @@ function history(rows) {
   const done = { sent: new Set(l.history.sent), bounced: new Set(l.history.bounced), optout: new Set(l.optout) };
   const shapes = new Map(); // domain -> { good: Set, bad: Set, dead, replied }
   const out = { sent: 0, bounced: 0 };
+  // In a list of past emails, a status nobody foresaw still means "already written to", unless it says it is only planned.
+  const planned = /^(new|nouveau|ready|pret|draft|brouillon|a |todo|exclu|approuv|approved|$)/;
   for (const r of rows) {
     const email = String(r.email || '').toLowerCase().trim();
-    const what = outcome(r);
+    const what = outcome(r) || (planned.test(fold(r.status)) ? '' : 'sent');
     if (!what || !EMAIL.test(email)) continue;
     if (what === 'bounced') { done.bounced.add(email); out.bounced++; } else { done.sent.add(email); out.sent++; }
     if (what === 'optout') done.optout.add(email);
@@ -132,5 +142,7 @@ export function importFile({ name, text }, profile) {
     writeJson('outreach/contacts.json', all);
     return { sent: 0, bounced: 0, people: 0, excluded: companies.length - l.excluded.companies.length };
   }
+  // only addresses: the safe reading is "already written to"
+  if (has('email')) return { sent: 0, bounced: 0, people: 0, excluded: 0, ...history(rows.map((r) => ({ ...r, status: 'sent' }))) };
   throw new Error('no address, name or company column found in this file');
 }

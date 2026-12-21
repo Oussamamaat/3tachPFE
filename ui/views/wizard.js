@@ -1,4 +1,4 @@
-import { h, call, toast } from '../dom.js';
+import { h, call, toast, friendly } from '../dom.js';
 import { t, getLang } from '../i18n.js';
 import { chipEditor } from '../chips.js';
 
@@ -47,6 +47,8 @@ function foot({ back = true, next, label, enabled = true, skip, skipLabel, why }
     !enabled && why ? h('p', { class: 'faint right' }, why) : null);
 }
 
+/** Opened from Réglages for one thing: back there once it is saved, not through the remaining steps. */
+const after = async (i) => { if (!W.onboarded) return go(i); await ctxRef.refresh(); ctxRef.go('reglages'); };
 let rerender = () => {};
 function go(i) { W.step = i; W.reached = Math.max(W.reached, i); rerender(); }
 
@@ -55,7 +57,7 @@ function status(ok, msg) { return h('span', { class: `test-msg ${ok === true ? '
 const ext = (url, text, cls = 'link') => h('a', { class: cls, href: url, onclick: (e) => { e.preventDefault(); window.tach.openExternal(url); } }, text);
 const errText = (e) => {
   const m = String(e?.message || e || '').replace(/^Error invoking remote method 'api': Error: /, '').slice(0, 160);
-  return /fetch failed|aborted|timeout|timed out|ENOTFOUND|ECONNREFUSED|EAI_AGAIN/i.test(m) ? t('wz.offline') : m;
+  return /fetch failed|aborted|timeout|timed out|ENOTFOUND|ECONNREFUSED|EAI_AGAIN/i.test(m) ? t('wz.offline') : friendly(m);
 };
 
 // I. Language
@@ -77,7 +79,8 @@ function stepCv() {
     msg.replaceChildren(status(null, t('wz.cv.reading')));
     try {
       const r = await call('importCv', { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
-      W.cv = { name: f.name, type: r.type, adaptable: r.adaptable }; W.profile = r.profile; rerender();
+      W.cv = { name: f.name, type: r.type }; W.profile = r.profile; rerender();
+      if (r.type === 'tex') { const cv = W.cv; call('prepareCv').then((x) => { cv.pdf = x.ok; }, () => { cv.pdf = false; }).then(() => { if (W.step === 1) rerender(); }); }
     } catch (err) { msg.replaceChildren(status(false, `${t('wz.cv.failed')} ${errText(err)}`)); }
     e.target.value = ''; // picking the same file again fires change again
   } });
@@ -85,10 +88,9 @@ function stepCv() {
     h('label', { class: 'dropzone', for: 'cvfile' }, input,
       h('b', {}, t(W.cv ? 'wz.cv.replace' : 'wz.cv.pick')), h('span', { class: 'muted' }, t('wz.cv.types'))),
     msg,
-    W.cv ? h('div', { class: `banner ${W.cv.adaptable ? 'ok' : ''}` },
+    W.cv ? h('div', { class: `banner ${W.cv.pdf === false ? 'warn' : ''}`, role: 'status' },
       h('b', { class: 'mono' }, W.cv.name),
-      h('span', { class: 'grow' }, t(W.cv.adaptable ? 'wz.cv.tex' : 'wz.cv.asis'))) : null,
-    W.cv && !W.cv.adaptable ? h('p', { class: 'faint' }, t('wz.cv.overleaf')) : null,
+      h('span', { class: 'grow' }, t(W.cv.type !== 'tex' ? 'wz.cv.asis' : W.cv.pdf === false ? 'wz.cv.texBad' : W.cv.pdf ? 'wz.cv.texOk' : 'wz.cv.tex'))) : null,
     !W.cv ? h('p', { class: 'faint' }, t('wz.cv.skipNote')) : null,
     foot({ next: () => go(2), label: t('wz.cv.next'), enabled: !!W.cv, skip: W.cv ? null : () => go(2), skipLabel: t('wz.cv.skip'), why: t('wz.cv.need') })];
 }
@@ -118,7 +120,7 @@ function stepProfile() {
     [t('wz.p.name'), [inp(p.personal.first_name, (v) => (p.personal.first_name = v), t('wz.p.first'), 'text', 'first'), inp(p.personal.last_name, (v) => (p.personal.last_name = v), t('wz.p.last'), 'text', 'last')]],
     [t('wz.p.email'), [inp(p.personal.email, (v) => (p.personal.email = v), 'email', 'email', 'email')]],
     [t('wz.p.phone'), [inp(p.personal.phone, (v) => (p.personal.phone = v), '+2126…')]],
-    [t('wz.p.school'), [inp(p.school.name, (v) => (p.school.name = v), t('wz.p.schoolName')), inp(p.school.year, (v) => (p.school.year = v), t('wz.p.year'))]],
+    [t('wz.p.school'), [h('b', {}, 'ENSMR'), inp(p.school.year, (v) => (p.school.year = v), t('wz.p.year'))]],
     [t('wz.p.course'), [h('input', { type: 'text', name: 'course', list: 'course-list', value: p.course, placeholder: t('wz.p.course.ph'),
       oninput: (e) => { p.course = e.target.value; }, onchange: suggestIfEmpty }),
       h('datalist', { id: 'course-list' }, W.fields.map((f) => h('option', { value: fieldName(f) })))]],
@@ -155,7 +157,7 @@ function stepProfile() {
     const confirmed = Object.fromEntries(['name', 'email', 'phone', 'school', 'course', 'wish', 'targeting', 'pfe', 'regions', 'project'].map((k) => [k, true]));
     try {
       W.profile = await call('saveProfile', { personal: p.personal, school: p.school, course: p.course, wish: p.wish, targeting: p.targeting, pfe: p.pfe, regions: p.regions, featured_project: p.featured_project, confirmed });
-      go(3);
+      after(3);
     } catch (e) { err.replaceChildren(h('div', { class: 'banner danger' }, t('wz.p.saveFailed', { e: errText(e) }))); }
   };
   return [head(2, t('wz.p.title'), t('wz.p.lede')),
@@ -167,7 +169,7 @@ function stepProfile() {
       return li;
     })),
     err,
-    foot({ next, label: t('wz.p.next') })];
+    foot({ next, label: t(W.onboarded ? 'wz.l.done' : 'wz.p.next') })];
 }
 
 // IV. Mailbox
@@ -179,6 +181,7 @@ function stepMail() {
     const btn = e.currentTarget;
     btn.disabled = true;
     msg.replaceChildren(status(null, t('wz.m.testing')));
+    if (!pw.value && !saved().mail_password) { msg.replaceChildren(status(false, t('wz.m.noPw'))); btn.disabled = false; return; }
     try {
       await call('setMailbox', { kind: W.mailKind, address: addr.value });
       if (pw.value) await call('setSecret', { name: 'mail_password', value: pw.value });
@@ -198,11 +201,12 @@ function stepMail() {
       h('label', { class: 'field', for: 'addr' }, t('wz.m.address'), addr),
       h('h2', {}, t('wz.m.app')),
       h('ol', { class: 'muted steps' },
+        h('li', {}, t('wz.m.app0'), ' ', ext('https://myaccount.google.com/signinoptions/twosv', t('wz.m.app0link'))),
         h('li', {}, t('wz.m.app1a'), ' ', ext('https://myaccount.google.com/apppasswords', 'myaccount.google.com/apppasswords'), ' ', t('wz.m.app1b')),
         h('li', {}, t('wz.m.app2')), h('li', {}, t('wz.m.app3'))),
       h('label', { class: 'field', for: 'pw' }, t('wz.m.pw'), pw),
       h('div', { class: 'inline wrap gap14' }, h('button', { class: 'btn', type: 'button', onclick: test }, t('wz.m.test')), msg)),
-    foot({ next: () => go(4), label: t('wz.m.next'), enabled: stepDone(3), skip: stepDone(3) ? null : () => go(4), why: t('wz.needTest') })];
+    foot({ next: () => after(4), label: t(W.onboarded ? 'wz.l.done' : 'wz.m.next'), enabled: stepDone(3), skip: stepDone(3) ? null : () => after(4), why: t('wz.needTest') })];
 }
 
 // V. Keys
@@ -219,6 +223,7 @@ function stepKeys() {
       return h('section', { class: 'card stack tight' },
         h('div', { class: 'inline spread wrap' }, h('h2', {}, h('span', { class: 'clay' }, `${i + 1}. `), name), h('span', { class: 'faint' }, t(`wz.k.${id}.quota`))),
         h('p', { class: 'muted small' }, t(`wz.k.${id}.why`), ' ', ext(url, host)),
+        h('ol', { class: 'muted steps small' }, t(`wz.k.${id}.how`).split('|').map((x) => h('li', {}, x))),
         h('div', { class: 'inline wrap gap10' }, input,
           h('button', { class: 'btn', type: 'button', onclick: async (e) => {
             const btn = e.currentTarget;
@@ -229,14 +234,14 @@ function stepKeys() {
               input.value = '';
               const r = await call('testKey', { name: id });
               W.tested[id] = r.ok;
-              msg.replaceChildren(status(r.ok, r.ok ? (r.credits != null ? t('wz.k.credits', { n: r.credits }) : t('wz.k.valid')) : t('wz.k.refused')));
+              msg.replaceChildren(status(r.ok, r.ok ? (r.credits != null ? t('wz.k.credits', { n: r.credits }) : t('wz.k.valid')) : t(r.msg === 'unavailable' ? 'wz.k.unavailable' : 'wz.k.refused')));
               if (r.ok) rerender();
             } catch (err) { msg.replaceChildren(status(false, `${t('wz.k.refused')} ${errText(err)}`)); }
             finally { btn.disabled = false; }
           } }, t('wz.test')), msg));
     }),
     h('p', { class: 'faint' }, t('wz.k.note')),
-    foot({ next: () => go(5), label: t('wz.k.next'), enabled: stepDone(4), skip: stepDone(4) ? null : () => go(5), why: t('wz.needTest') })];
+    foot({ next: () => after(5), label: t(W.onboarded ? 'wz.l.done' : 'wz.k.next'), enabled: stepDone(4), skip: stepDone(4) ? null : () => after(5), why: t('wz.needTest') })];
 }
 
 // VI. LLM
@@ -284,6 +289,7 @@ function stepLlm(ctx) {
         } catch (err) { msg.replaceChildren(status(false, `${t('wz.k.refused')} ${errText(err)}`)); }
         finally { btn.disabled = false; }
       } }, t('wz.test')), msg),
+    cur !== 'ollama' ? h('p', { class: 'faint' }, t('wz.l.how')) : null,
     !stepDone(5) ? h('p', { class: 'faint' }, t('wz.l.skipNote')) : null,
     foot({ next: () => finish(ctx), label: t(W.onboarded ? 'wz.l.done' : 'wz.l.finish'), enabled: stepDone(5),
       skip: stepDone(5) ? null : () => finish(ctx), skipLabel: t('wz.l.skip'), why: t('wz.needTest') })];

@@ -5,9 +5,10 @@ import { audit } from './audit.mjs';
 
 export const DEFAULTS = {
   autopilot: false,
+  paused: false, // "Pause everything": nothing leaves, approved or not, follow-ups included
   approvals_needed: 5,
   approvals_done: 0,
-  caps: { emails_per_day: 40, applications_per_day: 10, per_company_per_day: 4 },
+  caps: { emails_per_day: 20, applications_per_day: 10, per_company_per_day: 4 },
   window: { days: [1, 2, 3, 4, 5], from: '08:30', to: '17:30' },
 };
 
@@ -29,7 +30,7 @@ export function overrideGate({ kinds, reason, batch }, actor) {
 export function endBatch(batch) { if (override?.batch === batch) override = null; }
 
 // Hard floors: never overridable.
-const HARD = ['optout', 'captcha', 'duplicate', 'invented'];
+const HARD = ['paused', 'optout', 'captcha', 'duplicate', 'invented'];
 
 /**
  * check('email' | 'application', ctx) -> { ok, reasons[] }
@@ -38,6 +39,7 @@ const HARD = ['optout', 'captcha', 'duplicate', 'invented'];
 export function check(kind, ctx = {}) {
   const s = settings();
   const reasons = [];
+  if (s.paused) reasons.push('paused');
   if (ctx.optedOut) reasons.push('optout');
   if (ctx.duplicate) reasons.push('duplicate');
   if (ctx.captcha) reasons.push('captcha');
@@ -47,11 +49,22 @@ export function check(kind, ctx = {}) {
   const cap = kind === 'email' ? s.caps.emails_per_day : s.caps.applications_per_day;
   if ((ctx.sentToday ?? 0) >= cap) reasons.push('daily_cap');
   if (kind === 'email' && (ctx.sentTodayCompany ?? 0) >= s.caps.per_company_per_day) reasons.push('company_cap');
-  if (!inWindow(s.window, ctx.now ?? new Date())) reasons.push('outside_window');
+  // a form the student approved can leave at any hour: only emails wait for office hours
+  if (!(kind !== 'email' && ctx.approved) && !inWindow(s.window, ctx.now ?? new Date())) reasons.push('outside_window');
 
   const lifted = override && override.batch === ctx.batch ? override.kinds : new Set();
   const left = reasons.filter((r) => HARD.includes(r) || !lifted.has(r));
   return { ok: left.length === 0, reasons: left };
+}
+
+/** When sending can start again: the next opening of the window (after today when today's limit is reached). */
+export function nextOpen(w, now, afterToday = false) {
+  const [h, m] = w.from.split(':').map(Number);
+  for (let i = afterToday ? 1 : 0; i < 8; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, h, m);
+    if (w.days.includes(d.getDay()) && d > now) return d;
+  }
+  return null;
 }
 
 export function inWindow(w, now) {

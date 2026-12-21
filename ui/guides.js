@@ -51,16 +51,15 @@ export const GUIDES = [
       'With an NVIDIA card of 6 GB or more: install Ollama, then type “ollama pull qwen2.5:7b” in a terminal. Nothing leaves your computer.',
       'The AI writes only from your profile. The app checks every text: an address, a link or an invented fact and the text is refused.'] } },
   { id: 'cv', links: [['overleaf.com', 'https://www.overleaf.com']],
-    fr: { title: 'Un CV adapté à chaque offre (LaTeX)', steps: [
-      'Un CV en PDF ou Word est envoyé tel quel. Seuls l’email et la lettre sont adaptés.',
-      'Pour que le CV lui-même soit adapté, il faut sa source LaTeX (.tex). Beaucoup de CV faits sur Overleaf le sont.',
-      'Sur Overleaf, ouvrez votre CV, menu « Menu » → « Download » → « Source ». Dézippez et gardez le fichier .tex principal.',
-      'Dans 3tachPFE, recommencez l’étape « Votre CV » de l’assistant avec ce fichier .tex.'] },
-    en: { title: 'A CV tailored to each offer (LaTeX)', steps: [
-      'A PDF or Word CV is sent as it is. Only the email and the letter are tailored.',
-      'For the CV itself to be tailored, the app needs its LaTeX source (.tex). Most CVs made on Overleaf are.',
-      'On Overleaf, open your CV, “Menu” → “Download” → “Source”. Unzip it and keep the main .tex file.',
-      'In 3tachPFE, redo the “Your CV” step of the setup with this .tex file.'] } },
+    fr: { title: 'Un CV en LaTeX (.tex)', steps: [
+      'Le CV part tel quel, quel que soit son format. Seuls l’email et la lettre sont écrits pour chaque entreprise.',
+      'Un fichier .tex est converti en PDF par l’application. Il doit tenir dans un seul fichier, sans photo à côté.',
+      'Sinon, téléchargez le PDF depuis Overleaf et importez-le.',
+    ] },
+    en: { title: 'A LaTeX CV (.tex)', steps: [
+      'The CV leaves as it is, whatever its format. Only the email and the letter are written for each company.',
+      'A .tex file is converted to PDF by the app. It must be a single file, with no photo beside it.',
+      'Otherwise, download the PDF from Overleaf and import that.'] } },
   { id: 'first', links: [],
     fr: { title: 'Votre première campagne d’emails', steps: [
       'Contacts → « Trouver des contacts » : l’application trouve des entreprises et des personnes de votre domaine, devine et vérifie leurs adresses, puis rédige un email pour chacune (1 à 3 minutes).',
@@ -93,12 +92,12 @@ export const GUIDES = [
     fr: { title: 'Le pilote automatique', steps: [
       'Il se débloque après 5 approbations : vous avez vu ce que l’application écrit.',
       'Activé, il envoie les emails vérifiés et les relances, lit la boîte mail toutes les 10 minutes et vous prévient quand quelqu’un répond.',
-      'Il respecte les plafonds (40 emails par jour au début, 4 par entreprise) et la fenêtre d’envoi (jours ouvrés, heures de bureau).',
+      'Il respecte les limites (20 emails par jour et 4 par entreprise au début, à changer dans Réglages) et la fenêtre d’envoi (jours ouvrés, heures de bureau).',
       'L’application doit rester ouverte, ou réduite près de l’horloge. Personne ayant demandé à ne plus être contacté ne l’est jamais.'] },
     en: { title: 'Autopilot', steps: [
       'It unlocks after 5 approvals: you have seen what the app writes.',
       'When on, it sends verified emails and follow-ups, reads the mailbox every 10 minutes and tells you when someone replies.',
-      'It keeps to the caps (40 emails a day at first, 4 per company) and the sending window (weekdays, office hours).',
+      'It keeps to the limits (20 emails a day and 4 per company at first, changed in Settings) and the sending window (weekdays, office hours).',
       'The app must stay open, or minimized near the clock. Anyone who asked not to be contacted never is.'] } },
   { id: 'claude', links: [['claude.com/product/claude-code', 'https://claude.com/product/claude-code']],
     fr: { title: 'Travailler avec Claude', steps: [

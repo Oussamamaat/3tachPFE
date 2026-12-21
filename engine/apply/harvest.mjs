@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import { request, isAllowed } from '../net.mjs';
 import { readJson, writeJson } from '../store.mjs';
 import { report } from '../progress.mjs';
-import { fold, emailsInPage, publishedEmails } from '../outreach/find.mjs';
+import { mentioned } from '../targeting.mjs';
+import { fold, emailsInPage, publishedEmails, plain } from '../outreach/find.mjs';
 
 const SOURCES = JSON.parse(fs.readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; 3tachPFE/0.1; student internship search)' };
@@ -16,9 +17,11 @@ export const INTERN_TITLE = /\b(stage|stages|stagiaire|stagiaires|pfe|intern(?![
 async function text(url, opts = {}) {
   const r = await request(url, { headers: UA, timeout: 30000, ...opts });
   if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
-  return (await r.text()).slice(0, 3_000_000);
+  return (await r.text()).slice(0, 15_000_000);
 }
 async function json(url, opts) { try { return JSON.parse(await text(url, opts)); } catch { return null; } }
+// A site's own list: a refusal is an error the run reports, not "no offers".
+const listOf = async (url, opts) => JSON.parse(await text(url, opts));
 
 // HTML entities: numeric ones, accented letters (&eacute; = e + acute accent: French boards write accents this way) and common signs.
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»',
@@ -147,7 +150,7 @@ const MA = {
     let xml = '';
     for (const where of ['', '&search_location=Maroc']) xml += await text(`https://pfebooks.com/?feed=job_feed&posts_per_page=${cfg.max_items ?? 300}${where}`);
     return rssItems(xml).map((it) => {
-      const body = textOf(xmlTag(it, 'content:encoded'));
+      const body = [textOf(xmlTag(it, 'content:encoded') || xmlTag(it, 'description')).replace(/\[[^\]]{0,3}\]\s*$/, ''), decode(xmlTag(it, 'job_listing:job_category'))].filter(Boolean).join(' · ');
       const location = decode(xmlTag(it, 'job_listing:location'));
       const due = body.match(/(?:date limite|deadline)[^0-9]{0,20}(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/i);
       return { id: `pfb:${(xmlTag(it, 'guid').match(/p=(\d+)/) || [])[1] || xmlTag(it, 'link')}`, company: decode(xmlTag(it, 'job_listing:company')),
@@ -258,7 +261,7 @@ export const ATS = {
   // List first (titles only, small), then the full text of the internships only: `?content=true` on boards like Stripe or
   // GitLab is several MB for a handful of internships.
   greenhouse: async (slug, cache = {}) => {
-    const list = (await json(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs`))?.jobs || [];
+    const list = (await listOf(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs`))?.jobs || [];
     const out = [];
     let fetched = 0;
     for (const j of list) {
@@ -274,17 +277,17 @@ export const ATS = {
     }
     return out;
   },
-  lever: async (slug) => { const d = await json(`https://api.lever.co/v0/postings/${slug}?mode=json`); return Array.isArray(d) ? d.filter((j) => intern(j.text)).map((j) => ({
+  lever: async (slug) => { const d = await listOf(`https://api.lever.co/v0/postings/${slug}?mode=json`); return Array.isArray(d) ? d.filter((j) => intern(j.text)).map((j) => ({
     id: `lv:${slug}:${j.id}`, company: slug, title: j.text, location: [].concat(j.categories?.location || []).join(', '), url: j.hostedUrl,
     description: (j.descriptionPlain || strip(j.description)).slice(0, 5000), postedAt: j.createdAt ? new Date(+j.createdAt).toISOString() : null, source: 'lever', region: '' })) : []; },
-  ashby: async (slug) => ((await json(`https://api.ashbyhq.com/posting-api/job-board/${slug}?includeCompensation=false`))?.jobs || []).filter((j) => intern(j.title)).map((j) => ({
+  ashby: async (slug) => ((await listOf(`https://api.ashbyhq.com/posting-api/job-board/${slug}?includeCompensation=false`))?.jobs || []).filter((j) => intern(j.title)).map((j) => ({
     id: `as:${slug}:${j.id}`, company: j.company || slug, title: j.title, location: j.location || '', url: j.jobUrl, description: (j.descriptionPlain || '').slice(0, 5000),
     postedAt: j.publishedAt || null, source: 'ashby', region: '' })),
   // The list has no description: without one, an internship could only match on its title. Read the posting's text
   // (once, cached) so keywords and sectors count like on the other sources.
   smartrecruiters: async (entry, cache = {}) => {
     const [slug, country] = entry.split('@');
-    const d = await json(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=100${country ? `&country=${country}` : ''}`);
+    const d = await listOf(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=100${country ? `&country=${country}` : ''}`);
     const out = [];
     let fetched = 0;
     for (const j of d?.content || []) {
@@ -310,7 +313,7 @@ export const ATS = {
     const H = { 'Content-Type': 'application/json', Accept: 'application/json', ...UA };
     const seen = new Map();
     for (const term of ['intern', 'stage', 'internship']) {
-      const d = await json(`${base}/wday/cxs/${t}/${site}/jobs`, { method: 'POST', headers: H, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: term }) });
+      const d = await listOf(`${base}/wday/cxs/${t}/${site}/jobs`, { method: 'POST', headers: H, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: 0, searchText: term }) });
       for (const p of d?.jobPostings || []) if (p.externalPath && INTERN_TITLE.test(p.title)) seen.set(p.externalPath, p);
     }
     const out = [];
@@ -331,23 +334,41 @@ export const ATS = {
 };
 
 // ---------- region of an offer, from its location text ----------
-const GULF = /(united arab emirates|uae|dubai|abu dhabi|saudi|riyadh|jeddah|qatar|doha|kuwait|bahrain|oman|muscat)/i;
+// whole words: "Romania" holds "oman", "Capital" holds "ital"
+const GULF = /\b(united arab emirates|uae|dubai|abu dhabi|saudi|riyadh|jeddah|qatar|doha|kuwait|bahrain|oman|muscat)\b/i;
 const AFRICA = /(senegal|sénégal|dakar|c[ôo]te d.ivoire|abidjan|cameroon|cameroun|gabon|nigeria|kenya|ghana|tunisi|alg[ée]ri|egypt|south africa|mali|burkina|rwanda|ethiopia)/i;
-const EU = /(france|paris|lyon|germany|deutschland|berlin|munich|belgium|belgique|brussels|netherlands|amsterdam|spain|españa|madrid|barcelona|italy|ital|portugal|lisbon|switzerland|suisse|zurich|gen[eè]ve|austria|ireland|dublin|sweden|denmark|finland|norway|poland|czech|luxembourg|europe)/i;
+const EU = /\b(france|paris|lyon|germany|deutschland|berlin|munich|belgium|belgique|brussels|netherlands|amsterdam|spain|espa[ñn]a|espagne|madrid|barcelona|italy|italia|italie|milan|rome|portugal|lisbon|switzerland|suisse|zurich|gen[eè]ve|austria|österreich|autriche|ireland|dublin|sweden|denmark|finland|norway|poland|pologne|czech\w*|romania|roumanie|hungary|luxembourg|united kingdom|england|scotland|london|slovakia|slovaquie|bulgaria|estonia|latvia|lithuania|greece|croatia|slovenia|serbia|europe)\b|(^|, ?)(FR|DE|BE|NL|ES|IT|PT|CH|AT|IE|SE|DK|FI|NO|PL|CZ|LU|RO|HU|GB|UK)$/i;
 export function regionOf(o) {
-  if (o.region === 'MA' || /maroc|morocco|casablanca|rabat|tanger|marrakech|f[eè]s|agadir|k[ée]nitra|kenitra|safi|khouribga|jorf|el jadida|benguerir|ouarzazate|oujda|mohammedia|settat|nador/i.test(o.location)) return 'MA';
+  if (o.region === 'MA' || /\b(maroc|morocco|casablanca|rabat|tanger|tangier|marrakech|f[eè]s|mekn[eè]s|agadir|k[ée]nitra|safi|khouribga|jorf|el jadida|benguerir|ouarzazate|oujda|mohammedia|settat|nador)\b/i.test(o.location)) return 'MA';
   if (GULF.test(o.location) || ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'].includes(o.region)) return 'GULF';
   if (AFRICA.test(o.location)) return 'AFRICA';
-  if (EU.test(o.location) || ['FR', 'DE', 'BE', 'NL', 'ES', 'IT', 'PT', 'CH', 'AT', 'IE', 'SE', 'DK', 'FI', 'NO', 'PL', 'CZ', 'LU'].includes(o.region)) return 'EU';
+  if (EU.test(o.location) || ['FR', 'DE', 'BE', 'NL', 'ES', 'IT', 'PT', 'CH', 'AT', 'IE', 'SE', 'DK', 'FI', 'NO', 'PL', 'CZ', 'LU', 'RO', 'HU', 'GB', 'SK', 'BG', 'EE', 'GR', 'HR', 'SI'].includes(o.region)) return 'EU';
   return '';
 }
 
 // The student's terms compiled once per run (same rule as outreach/find.mjs relevant(): whole words, accents and case
 // folded, singular or plural, terms of 4+ letters), instead of one RegExp and one fold of a 5,000-character
 // description per term and per offer.
+const QUARRY = /\bcarrieres? (a ciel|de (granulat|pierre|calcaire|marbre|gypse|sable)|d.extraction)|(mines?|exploitation) (et|de) (la )?carrieres?\b/; // not "votre carrière"
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const termRe = (x) => { const f = fold(x); return f.length >= 4 ? new RegExp(`(^|[^a-z0-9])${esc(f.replace(/[sx]$/, ''))}[sx]?([^a-z0-9]|$)`) : null; };
+const termRe = (x) => { const f = fold(x); if (f === 'carrieres') return QUARRY; return f.length >= 3 ? new RegExp(`(^|[^a-z0-9])${esc(f.replace(/[sx]$/, ''))}[sx]?([^a-z0-9]|$)`) : null; };
 const hits = (res, text) => res.reduce((n, re) => n + (re && re.test(text) ? 1 : 0), 0);
+
+// Another trade in the title: a marketing or Java internship at an energy company is not an energy internship. A trade
+// the student wrote in their own lists is theirs.
+const TRADES = [
+  /marketing|communicat|social media|community manager|evenementiel|graphi(ste|c)|copywrit|content (manager|creat)|relation client|customer/,
+  /ressources humaines|human resources|\brh\b|\bhr\b|recrut(ement|eur)|recruit|talent|sourc(er|ing)|payroll/,
+  /jurid|juriste|legal|\blaw\b|\bdroit\b|\bavocat/, /comptab|accounting|audit|controlling|controle (de gestion|interne)|financ|tresorerie|fiscal|\btax\b|investment|\bbank/,
+  /achat|acheteu|purchas|procurement|commercial|\bsales\b|vente|business develop|aussendienst/,
+  /develop(peur|per|peuse)|full ?-?stack|front ?-?end|back ?-?end|\bjava\b|javascript|angular|react\b|devops|software|logiciel|data (scien|engine|anal|platform|&)|(machine|deep) learning|\bia\b|\bai\b|\bgenai\b|cyber|salesforce|\bsap\b|\bsql\b|cloud/,
+  /assistan\w* (de direction|administrati)|secretar|traduct|translat|journalis|assurance (vie|h|f)|expert assurance|insurance/,
+];
+// not a final-year engineering internship, or one that needs a language the student has not listed
+const LEVEL = /\balternance|apprenti|\btechnicien|\bbts\b|bac ?\+ ?[23]\b(?!.*bac ?\+ ?5)|berufs/;
+const GERMANIC = /praktik|werkstudent|stageplaats|afstudeer|\([mwfdx]\s?[/|]\s?[mwfdx]\s?[/|]\s?[dx]\)|\bim raum\b/i;
+// Company names as people know them: some job sites only give an internal code. Used in letters, so it must be right.
+export const companyName = (c) => SOURCES.names?.[c] || (/^[a-z]{4,}$/.test(c || '') ? c[0].toUpperCase() + c.slice(1) : c);
 
 /**
  * Keep and rank: an internship, in one of the student's regions, about what the student wants. Higher = better.
@@ -360,17 +381,32 @@ export function ranker(profile, now = Date.now()) {
   const titles = (t.titles || []).map(termRe);
   const others = [...(t.sectors || []), ...(t.keywords || [])].map(termRe);
   const all = [...titles, ...others];
+  // specific words prove the subject; a sector alone ("industrie", "énergie") is in every company's introduction
+  const sharp = [...(t.titles || []), ...(t.keywords || [])].map(termRe);
+  const own = fold([profile.course, profile.wish, ...(t.sectors || []), ...(t.keywords || [])].join(' | '));
+  const foreign = TRADES.filter((re) => !re.test(own));
+  // the usual words of the student's course ("thermique", "electrotech…"), from the field list
+  const field = mentioned([profile.course, ...(t.keywords || [])].filter(Boolean).join(', ')).slice(0, 2).flatMap((p) => p.match).map((m) => new RegExp(fold(m), 'i'));
+  const languages = fold([...(profile.languages || [])].map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
   return (o) => {
     const region = regionOf(o);
     if (!regions.includes(region)) return null;
     // boards mix jobs and internships: the title must say it is one (hi-talents lists internships only)
     if (!INTERN_TITLE.test(o.title) && o.source !== 'hi-talents') return null;
     if (o.validThrough && Date.parse(o.validThrough) < now) return null;
-    const inText = hits(all, fold(`${o.title} ${o.description || ''}`));
-    if (!inText) return null;
-    const ti = fold(o.title);
+    // the company's own name is not a subject: "VINCI Energies" also hires in marketing
+    const clean = (s) => { const x = plain(s), co = fold(companyName(o.company)); return co.length > 3 ? x.split(co).join(' ') : x; };
+    const ti = clean(o.title), text = clean(`${o.title} ${o.description || ''}`);
+    // a campaign ("X recrute 25 stagiaires en qualité, finance…") names several trades: the student's own is enough
+    if (foreign.some((re) => re.test(ti)) && !(/\brecrute\b/.test(ti) && hits(all, ti))) return null;
+    if (LEVEL.test(ti) && !LEVEL.test(own)) return null;
+    if (GERMANIC.test(o.title) && !/allemand|german|deutsch|neerlandais|dutch/.test(languages)) return null;
+    const inText = hits(all, text);
+    const byField = !hits(all, ti) && field.some((re) => re.test(ti)); // "thermique", "énergétique": the course's usual words
+    if (!inText && !byField) return null;
+    if (!hits(all, ti) && !byField && !hits(sharp, text) && !field.some((re) => re.test(text))) return null;
     const age = o.postedAt ? (now - Date.parse(o.postedAt)) / 864e5 : 99;
-    const score = 3 * hits(titles, ti) + 2 * hits(others, ti) + Math.min(6, inText) + (region === 'MA' ? 2 : 0) + (age <= 14 ? 1 : 0);
+    const score = (byField ? 2 : 0) + 3 * hits(titles, ti) + 2 * hits(others, ti) + Math.min(6, inText) + (region === 'MA' ? 2 : 0) + (age <= 14 ? 1 : 0);
     return { score, region };
   };
 }
@@ -406,6 +442,7 @@ export function rerank(profile, { raw = loadRaw(), now = Date.now() } = {}) {
   for (const id of new Set([...Object.keys(store), ...Object.keys(raw)])) {
     const prev = store[id];
     const { fetchedAt, ...o } = raw[id] || prev;
+    o.company = companyName(o.company);
     const r = score(o);
     const stale = !raw[id] && prev && now - Date.parse(prev.firstSeen || 0) > RAW_TTL;
     if (r && !stale) { store[id] = { ...prev, ...o, ...r, status: prev?.status || 'new', firstSeen: prev?.firstSeen || at }; listed++; }
@@ -427,7 +464,7 @@ export async function pool(tasks, n) {
  * Sources run in parallel (`concurrency` at once), but every host is still read one request at a time with the same
  * delays as before: the boards' politeness rules do not change, the run just stops waiting on ~100 hosts in a row.
  */
-export async function harvest(profile, { only = null, log = () => {}, concurrency = 6 } = {}) {
+export async function harvest(profile, { only = null, log = () => {}, concurrency = 6, slowDown = 20000 } = {}) {
   const seen = readJson('apply/seen.json', {});
   const raw = loadRaw();
   const words = slugWords(profile.targeting);
@@ -445,12 +482,25 @@ export async function harvest(profile, { only = null, log = () => {}, concurrenc
   // The remote-first foreign boards carry IT posts: not worth the wait for another field looking only in Morocco.
   const abroad = regions.some((r) => r !== 'MA') || /informatique|logiciel|software|data|d[ée]veloppeur|esn|cloud|devops|r[ée]seau|cyber|t[ée]l[ée]com/i
     .test([...(profile.targeting?.sectors || []), ...(profile.targeting?.keywords || []), ...(profile.targeting?.titles || [])].join(' '));
+  // Every Workday company sits behind one server that limits requests: one queue, the companies read longest ago first,
+  // and once it says "too many requests" twice the rest waits for the next run (their known offers stay listed).
+  const lastRead = readJson('apply/workday-read.json', {});
+  let limited = 0;
+  const workday = async (slug) => {
+    if (limited > 1) return [];
+    try { const r = await ATS.workday(slug, raw); lastRead[slug] = Date.now(); return r; } catch (e) {
+      if (!/HTTP 429/.test(e.message)) throw e;
+      if (++limited > 1) throw new Error('too many requests, the rest is read next time');
+      await sleep(slowDown);
+      return workday(slug);
+    }
+  };
   for (const api of ['talentsoft', 'teamtailor', 'cornerstone', 'workday', 'smartrecruiters', 'greenhouse', 'lever', 'ashby']) {
     if (only && !only.includes(api)) continue;
     if (!abroad && ['greenhouse', 'lever', 'ashby'].includes(api)) continue;
-    for (const slug of SOURCES[api] || []) {
-      const host = api === 'workday' ? `workday:${String(slug).split('|').slice(0, 2).join('.')}` : ['talentsoft', 'teamtailor', 'cornerstone'].includes(api) ? String(slug).split('|')[0] : api;
-      add(host, `${api}:${String(slug).split('|')[0]}`, () => ATS[api](slug, raw));
+    for (const slug of api === 'workday' ? [...SOURCES.workday].sort((a, b) => (lastRead[a] || 0) - (lastRead[b] || 0)) : SOURCES[api] || []) {
+      const host = ['talentsoft', 'teamtailor', 'cornerstone'].includes(api) ? String(slug).split('|')[0] : api;
+      add(host, `${api}:${String(slug).split('|')[0]}`, () => (api === 'workday' ? workday(slug) : ATS[api](slug, raw)));
     }
   }
   const total = [...hosts.values()].reduce((n, list) => n + list.length, 0);
@@ -462,11 +512,12 @@ export async function harvest(profile, { only = null, log = () => {}, concurrenc
   pruneRaw(raw);
   writeJson('apply/raw.json', raw);
   writeJson('apply/seen.json', seen);
+  writeJson('apply/workday-read.json', lastRead);
   const score = ranker(profile);
   const kept = got.filter((o) => score(o)).length;
   const { listed } = rerank(profile, { raw });
   // company addresses published by the offers that match: they go to Contacts without any search
-  const mails = got.filter((o) => score(o)).flatMap((o) => publishedEmails(o.description).filter((e) => !/@(joblia|pfebooks|pfedaba|jobzyn|stagiaires|rekrute)\./.test(e)).slice(0, 2).map((email) => ({ company: o.company, email, url: o.url })));
+  const mails = got.filter((o) => score(o)).flatMap((o) => publishedEmails(o.description).filter((e) => !/@(joblia|pfebooks|pfedaba|jobzyn|stagiaires|rekrute)\./.test(e)).slice(0, 2).map((email) => ({ company: o.company, email, url: o.url, region: regionOf(o) })));
   return { found: got.length, kept, listed, errors, mails };
 }
 
@@ -474,5 +525,16 @@ export async function harvest(profile, { only = null, log = () => {}, concurrenc
 export function offers() {
   const all = Object.values(readJson('apply/offers.json', {})).sort((a, b) => b.score - a.score || String(b.postedAt).localeCompare(String(a.postedAt)));
   const seen = new Set();
-  return all.filter((o) => { const k = fold(`${o.company}|${o.title}`).replace(/[^a-z0-9|]/g, ''); return !seen.has(k) && seen.add(k); });
+  // the same offer on two boards, worded a little differently ("Stagiaire Ingénieur PFE en Thermique du Bâtiment")
+  const key = (o) => `${fold(o.company).replace(/[^a-z0-9]/g, '')}|${[...new Set(fold(o.title).split('|')[0].split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^(stages?|stagiaires?|pfe|intern|internship|ingenieure?|des|les|une?|sur|pour|and|the|for|mois|maroc|morocco|20\d\d)$/.test(w)))].sort().join(' ')}`;
+  return all.filter((o) => { const k = key(o); if (seen.has(k) && o.status === 'new') return false; seen.add(k); return true; });
 }
+
+/** Offers kept by an older version of the matching rules are sorted again once, from what was already read. */
+export function refreshRules(profile) {
+  if (readJson('apply/rules.json', {}).v === RULES || !Object.keys(readJson('apply/raw.json', {})).length) return;
+  if (!profile.targeting?.keywords?.length && !profile.targeting?.sectors?.length) return;
+  rerank(profile);
+  writeJson('apply/rules.json', { v: RULES });
+}
+const RULES = 3;

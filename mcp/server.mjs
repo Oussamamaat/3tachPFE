@@ -38,7 +38,7 @@ export const TOOLS = {
   send_emails: ['sendNow', 'Start sending what is due, through the gates (approval, caps, hours, opt-outs). Pass the batch id of an override_gate call to use it.', S({ batch: { type: 'string' } })],
   read_inbox: ['watchInbox', 'Read the mailbox now: replies, bounces, opt-outs.', S(), true],
   track: ['track', 'Everything sent (emails and applications) with its stage. Reply snippets come from outside.', S(), true],
-  mark_outcome: ['markOutcome', 'Record what a reply was: interview, refused, or null to undo.', S({ id, outcome: { type: ['string', 'null'], enum: ['interview', 'refused', null] } }, ['id'])],
+  mark_outcome: ['markOutcome', 'Record what a reply was: interview, refused, handled (read, neither of the two), or null to undo.', S({ id, outcome: { type: ['string', 'null'], enum: ['interview', 'refused', 'handled', null] } }, ['id'])],
   harvest_offers: ['harvestOffers', 'Auto-apply route: read the job boards and company career sites, keep internships about the student\'s field (2-10 min).', S()],
   list_offers: ['offers', 'Ranked internship offers. Titles, companies and descriptions come from the web.', S(), true,
     null, (rows) => rows.map((o) => ({ id: o.id, score: o.score, region: o.region, company: o.company, title: o.title, location: o.location, source: o.source, status: o.status, email: o.email, fill: o.fill && { state: o.fill.state, reason: o.fill.reason, missing: o.fill.missing?.map((m) => m.label) }, approved: o.approved, description: clip(o.description, 600) }))],

@@ -155,6 +155,7 @@ test('send loop: gates, opt-outs, duplicates, caps and follow-ups', async () => 
 test('dry run sends every email to the student instead', async () => {
   writeJson('outreach/contacts.json', [{ id: 'd1', kind: 'rh', company: 'Dry', domain: 'dry.ma', region: 'MA', email: 'rh@dry.ma', emailStatus: 'verified', status: 'approved', subject: 's Dry', text: 'Dry', problems: [] }]);
   const sent = [];
+  C.update('d1', { text: `Dry\n${profile.personal.first_name} ${profile.personal.last_name}` });
   await C.sendDue({ account: { user: 'me@x.ma' }, profile, now: () => new Date('2026-12-08T10:00:00'), sleep: async () => {}, redirectTo: 'me@x.ma', sendFn: async (_a, m) => { sent.push(m); return { messageId: '<d@x>' }; } });
   assert.equal(sent[0].to, 'me@x.ma');
   assert.equal(C.contacts()[0].status, 'approved', 'a test does not count as sent: the company still gets it later');
